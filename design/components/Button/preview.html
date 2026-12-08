@@ -1,0 +1,58 @@
+<!-- @dsCard group="Actions" height=700 subtitle="Kinds, sizes, states, chips, segments, form, pagination" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);padding:var(--space-4)}
+.sec{margin-bottom:var(--space-4)}
+.k{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:var(--space-2)}
+.row{display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:center}
+button,a.btn{font-family:var(--font-mono)}
+.btn{display:inline-flex;align-items:center;gap:12px;font:700 14px/16px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:0 24px;height:48px;border:var(--stroke-heavy) solid var(--rule);background:var(--ink);color:var(--ground);box-shadow:var(--shadow-hard-sm);cursor:pointer;text-decoration:none;transition:transform 120ms cubic-bezier(.2,0,0,1),box-shadow 120ms cubic-bezier(.2,0,0,1)}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--red)}
+.btn:active{transform:translate(4px,4px);box-shadow:none}
+.btn:focus-visible,.chip:focus-visible,.seg button:focus-visible,.lnk:focus-visible,.sq:focus-visible,input:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+.btn.accent{background:var(--red);color:var(--on-red)}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.btn.s{height:36px;padding:0 14px;font-size:12px;box-shadow:3px 3px 0 var(--rule)}
+.btn.l{height:64px;padding:0 36px;font-size:16px;box-shadow:var(--shadow-hard)}
+.btn[disabled]{background:var(--slab);color:var(--ink-muted);box-shadow:none;cursor:not-allowed;transform:none}
+.btn .ar{display:inline-block;transition:transform 240ms cubic-bezier(.2,0,0,1)}
+.btn:hover .ar{transform:translateX(6px)}
+.btn.load{position:relative;overflow:hidden}
+.btn.load::after{content:"";position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--mark);transform-origin:left;animation:ld 1500ms steps(12,end) infinite}
+.lnk{font:700 14px/16px var(--font-mono);letter-spacing:1px;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:var(--stroke-heavy) solid var(--red-text);padding-bottom:2px;display:inline-flex;gap:8px}
+.lnk:hover{background:var(--mark);color:var(--on-mark)}
+.lnk .ar{transition:transform 240ms cubic-bezier(.2,0,0,1)}.lnk:hover .ar{transform:translateX(4px)}
+.sq{width:48px;height:48px;border:var(--stroke-heavy) solid var(--rule);background:var(--surface);color:var(--ink);font:700 20px/1 var(--font-mono);cursor:pointer;box-shadow:var(--shadow-hard-sm)}
+.sq:hover{background:var(--ink);color:var(--ground)}
+.chip{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;padding:8px 14px;border:var(--stroke-rule) solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.chip:hover{background:var(--mark);color:var(--on-mark)}
+.seg{display:inline-flex;border:var(--stroke-heavy) solid var(--rule);background:var(--surface)}
+.seg button{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;padding:12px 18px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button+button{border-left:var(--stroke-rule) solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.form{display:flex;max-width:520px;box-shadow:var(--shadow-hard)}
+.form input{flex:1;min-width:0;height:56px;padding:0 16px;font:400 16px/24px var(--font-mono);border:var(--stroke-heavy) solid var(--rule);border-right:0;background:var(--surface);color:var(--ink);border-radius:0}
+.form input::placeholder{color:var(--ink-muted)}
+.form .btn{height:56px;box-shadow:none;border-left-width:var(--stroke-heavy)}
+.form .btn:hover{transform:none;background:var(--red);color:var(--on-red)}
+.pg{display:flex;gap:var(--space-2);align-items:center}
+.pg .sq{width:44px;height:44px;font-size:14px;box-shadow:none}
+.pg .sq[aria-current="page"]{background:var(--ink);color:var(--ground)}
+.note{font:400 13px/20px var(--font-mono);color:var(--ink-muted);margin-top:var(--space-2)}
+@keyframes ld{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.btn,.btn .ar,.lnk .ar{transition:none}.btn.load::after{animation:none;transform:none}}
+</style></head><body>
+<div class="sec"><div class="k">Kinds</div><div class="row"><button class="btn">Read the explainer</button><button class="btn accent">Subscribe</button><button class="btn ghost">Pitch a piece</button><button class="btn" disabled>Closed</button><button class="btn load" aria-busy="true">Sending</button></div></div>
+<div class="sec"><div class="k">Sizes</div><div class="row"><button class="btn s">Small</button><button class="btn">Medium</button><button class="btn l accent">Large</button></div></div>
+<div class="sec"><div class="k">With arrow, text link, square icon</div><div class="row"><a class="btn" href="#">Read more <span class="ar">&rarr;</span></a><a class="lnk" href="#">All Law Explained <span class="ar">&rarr;</span></a><button class="sq" aria-label="Open menu">+</button><button class="sq" aria-label="Close">&times;</button></div></div>
+<div class="sec"><div class="k">Filter chips (multi) and segmented control (single)</div><div class="row"><div class="row" style="gap:8px" id="chips"><button class="chip" aria-pressed="true">All</button><button class="chip" aria-pressed="false">Explainer</button><button class="chip" aria-pressed="false">Analysis</button><button class="chip" aria-pressed="false">Opinion</button><button class="chip" aria-pressed="false">Guide</button></div><div class="seg" id="seg"><button aria-pressed="true">Concrete</button><button aria-pressed="false">Night</button></div></div></div>
+<div class="sec"><div class="k">Newsletter form</div><form class="form" onsubmit="return false"><input type="email" placeholder="you@example.com" aria-label="Email address"><button class="btn accent">Subscribe</button></form></div>
+<div class="sec"><div class="k">Pagination</div><div class="pg"><button class="sq" aria-label="Previous page">&larr;</button><button class="sq" aria-current="page">1</button><button class="sq">2</button><button class="sq">3</button><button class="sq" aria-label="Next page">&rarr;</button></div><p class="note">Hover: 2px shift, shadow turns red. Press: shadow collapses. Focus: 4px outline. Loading: a yellow bar fills in 12 steps.</p></div>
+<script>
+document.getElementById('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
+document.getElementById('seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')});
+</script>
+</body></html>

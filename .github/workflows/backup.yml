@@ -1,0 +1,31 @@
+name: backup
+on:
+  schedule:
+    - cron: "17 3 * * *" # every night, 03:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Install the Postgres client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Export
+        env:
+          NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_SANITY_PROJECT_ID }}
+          NEXT_PUBLIC_SANITY_DATASET: production
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_BACKUP_TOKEN }}
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+        run: bun run backup
+      # Kept as a private workflow artifact for 30 days. The files contain unpublished drafts and the
+      # (encrypted) identity vault: do not make this repository public. See BACKUP-AND-RESTORE.md.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: erga-omnes-backup
+          path: backups/
+          retention-days: 30
+          if-no-files-found: error

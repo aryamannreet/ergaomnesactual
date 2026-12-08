@@ -1,0 +1,30 @@
+<!-- @dsCard height=320 -->
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+body{background:var(--ground);width:960px;height:320px;position:relative;overflow:hidden}
+svg{position:absolute;left:0;top:0}
+.t{position:absolute;left:40px;bottom:40px;width:440px}
+.n{font:400 112px/.95 var(--font-display);letter-spacing:-3px;color:var(--ink)}
+.g{font:400 14px/20px var(--font-mono);color:var(--ink-muted);margin-top:16px}
+.ink{fill:var(--ink)}.red{fill:var(--red)}.mark{fill:var(--mark)}.slab{fill:var(--slab)}
+.ring{fill:none;stroke:var(--ground);stroke-width:36}
+.dot{fill:var(--red)}
+</style></head><body>
+<svg width="960" height="320" viewBox="0 0 960 320" xmlns="http://www.w3.org/2000/svg">
+<!-- Derivation
+blocks: ink 280x248 (480,0), red 200x160 (760,0), mark 200x88 (760,160), slab 240x72 (480,248), ink 240x72 (720,248); all square, radius-none.
+arrangement: one tall ink slab with satellites stacked on its right, a two-tone strip along the base, all bleeding off the top and right edges.
+pattern: oversized glyph as a shape; the logo's ring (ground stroke, 36px) and dot (red, r44) clipped by the ink block, because the brand's one pictorial idea is the ring and dot.
+scales: spacing 8px multiples and 40px inset (space-5), radius-none everywhere, ring and dot from radius-round. -->
+<defs><clipPath id="c"><rect x="480" y="0" width="280" height="248"/></clipPath></defs>
+<rect class="ink" x="480" y="0" width="280" height="248"/>
+<rect class="red" x="760" y="0" width="200" height="160"/>
+<rect class="mark" x="760" y="160" width="200" height="88"/>
+<rect class="slab" x="480" y="248" width="240" height="72"/>
+<rect class="ink" x="720" y="248" width="240" height="72"/>
+<g clip-path="url(#c)"><circle class="ring" cx="640" cy="124" r="120"/><circle class="dot" cx="640" cy="124" r="44"/></g>
+</svg>
+<div class="t"><div class="n">Erga<br>Omnes</div><div class="g">Law, thought and action, owed to everyone.</div></div>
+</body></html>

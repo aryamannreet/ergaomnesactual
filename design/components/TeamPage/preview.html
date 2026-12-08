@@ -1,0 +1,109 @@
+<!-- @dsCard group="Team" height=1980 width=1200 subtitle="Core team with photos, editors, advisers, filterable contributors" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);width:1200px;padding:var(--space-5) 0 var(--space-6)}
+.k{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase}
+.tag{display:inline-block;padding:4px 8px;border:var(--stroke-rule) solid var(--rule);box-shadow:var(--shadow-hard-sm);background:var(--ink);color:var(--ground)}
+.head{border-top:var(--stroke-block) solid var(--rule);margin-top:var(--space-3);padding-top:var(--space-4);margin-bottom:var(--space-6)}
+h1{font:400 80px/76px var(--font-display);letter-spacing:-2px;max-width:900px;margin-bottom:var(--space-3)}
+.lede{font:400 24px/34px var(--font-serif);max-width:720px}
+h2{font:400 36px/40px var(--font-display);letter-spacing:-.5px;border-top:var(--stroke-block) solid var(--rule);padding-top:var(--space-3);margin-bottom:var(--space-4);display:flex;justify-content:space-between;align-items:baseline}
+h2 span{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-muted)}
+section{margin-bottom:var(--space-6)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4)}
+.card{background:var(--surface);border:var(--stroke-heavy) solid var(--rule);box-shadow:var(--shadow-hard);display:flex;flex-direction:column}
+.ph{aspect-ratio:4/5;border-bottom:var(--stroke-heavy) solid var(--rule);background:var(--slab);display:grid;place-items:center;position:relative;overflow:hidden;transition:background 120ms cubic-bezier(.2,0,0,1)}
+.ph svg{width:55%;height:auto;filter:grayscale(1) contrast(1.35)}
+.card:hover .ph{background:var(--red)}
+.card:hover .ph svg{mix-blend-mode:multiply}
+.ph .cap{position:absolute;left:8px;bottom:8px;font:700 11px/14px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--ink);background:var(--ground);padding:2px 6px;border:var(--stroke-rule) solid var(--rule)}
+.in{padding:var(--space-4);border-top:var(--stroke-block) solid var(--rule)}
+.card.sm .in{padding:var(--space-3)}
+h3{font:400 28px/30px var(--font-display);letter-spacing:-.5px}
+.card.sm h3{font-size:22px;line-height:24px}
+.role{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--red-text);margin:var(--space-1) 0 var(--space-3)}
+.in p{font:400 16px/26px var(--font-serif);margin-bottom:var(--space-3)}
+.card.sm .in p{font:400 14px/22px var(--font-serif)}
+.lnk{font:700 12px/16px var(--font-mono);letter-spacing:1px;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:var(--stroke-rule) solid var(--rule);margin-right:var(--space-3)}
+.lnk:hover{background:var(--mark);color:var(--on-mark)}
+.lnk:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+.adv{border:var(--stroke-heavy) solid var(--rule);background:var(--slab);padding:var(--space-4)}
+.adv h3{font-size:24px;line-height:28px}
+.adv p{font:400 14px/22px var(--font-mono);margin-top:var(--space-1);color:var(--ink)}
+.chips{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-4)}
+.chip{font:700 12px/14px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:10px 14px;border:var(--stroke-rule) solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+.chip:hover{box-shadow:var(--shadow-hard-sm)}
+.chip:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+.row{display:grid;grid-template-columns:2fr 1.2fr 1fr 2.4fr;gap:var(--space-4);align-items:baseline;padding:var(--space-3) 0;border-bottom:var(--stroke-hair) solid var(--rule)}
+.row.h{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-muted);border-bottom:var(--stroke-heavy) solid var(--rule)}
+.row .n{font:400 22px/24px var(--font-display)}
+.row .p{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase}
+.row .c{font:400 14px/22px var(--font-mono)}
+.row .t{font:400 16px/24px var(--font-serif)}
+.row:hover:not(.h){background:var(--mark);color:var(--on-mark)}
+.count{font:400 13px/20px var(--font-mono);color:var(--ink-muted);margin-top:var(--space-3)}
+.join{background:var(--red);color:var(--on-red);border:var(--stroke-heavy) solid var(--rule);box-shadow:var(--shadow-hard);padding:var(--space-5);display:grid;grid-template-columns:1fr auto;gap:var(--space-4);align-items:center}
+.join h3{font:400 48px/46px var(--font-display);letter-spacing:-1px}
+.join p{font:400 18px/28px var(--font-serif);margin-top:var(--space-2)}
+.btn{font:700 14px/16px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:16px 24px;min-height:48px;border:var(--stroke-heavy) solid var(--rule);background:var(--ink);color:var(--ground);box-shadow:4px 4px 0 var(--ground);cursor:pointer}
+.sample{font:400 12px/16px var(--font-mono);color:var(--ink-muted);margin-top:var(--space-4)}
+@media (prefers-reduced-motion:reduce){.ph{transition:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="p" viewBox="0 0 60 60"><circle cx="30" cy="22" r="11" fill="#6b6b64"/><path d="M8 58a22 22 0 0 1 44 0Z" fill="#6b6b64"/></symbol></defs></svg>
+
+<div class="k"><span class="tag">The team</span></div>
+<div class="head"><h1>The people behind Erga Omnes</h1><p class="lede">Students who read the sources, check the claims and put their names on the work. Contributors keep the rights to everything they write.</p></div>
+
+<section><h2>Founding team <span>3 people</span></h2>
+<div class="grid3">
+  <article class="card"><div class="ph"><svg viewBox="0 0 60 60"><use href="#p"/></svg><span class="cap">Photo 4:5</span></div><div class="in"><h3>Name Surname</h3><div class="role">Founder and Editor-in-Chief</div><p>Placeholder bio of two sentences: what they study, what they care about, and what they edit.</p><a class="lnk" href="#">All pieces</a><a class="lnk" href="#">LinkedIn</a></div></article>
+  <article class="card"><div class="ph"><svg viewBox="0 0 60 60"><use href="#p"/></svg><span class="cap">Photo 4:5</span></div><div class="in"><h3>Name Surname</h3><div class="role">Managing Editor</div><p>Placeholder bio of two sentences: what they study, what they care about, and what they edit.</p><a class="lnk" href="#">All pieces</a><a class="lnk" href="#">LinkedIn</a></div></article>
+  <article class="card"><div class="ph"><svg viewBox="0 0 60 60"><use href="#p"/></svg><span class="cap">Photo 4:5</span></div><div class="in"><h3>Name Surname</h3><div class="role">Fact-check and Legal Review Lead</div><p>Placeholder bio of two sentences: what they study, what they care about, and what they check.</p><a class="lnk" href="#">All pieces</a><a class="lnk" href="#">LinkedIn</a></div></article>
+</div></section>
+
+<section><h2>Editors and leads <span>4 people</span></h2>
+<div class="grid4">
+  <article class="card sm"><div class="ph"><svg viewBox="0 0 60 60"><use href="#p"/></svg></div><div class="in"><h3>Name Surname</h3><div class="role">Law Explained</div><p>One-line bio placeholder.</p></div></article>
+  <article class="card sm"><div class="ph"><svg viewBox="0 0 60 60"><use href="#p"/></svg></div><div class="in"><h3>Name Surname</h3><div class="role">Ideas</div><p>One-line bio placeholder.</p></div></article>
+  <article class="card sm"><div class="ph"><svg viewBox="0 0 60 60"><use href="#p"/></svg></div><div class="in"><h3>Name Surname</h3><div class="role">Power and Politics</div><p>One-line bio placeholder.</p></div></article>
+  <article class="card sm"><div class="ph"><svg viewBox="0 0 60 60"><use href="#p"/></svg></div><div class="in"><h3>Name Surname</h3><div class="role">Action and Design</div><p>One-line bio placeholder.</p></div></article>
+</div></section>
+
+<section><h2>Advisers <span>No photos required</span></h2>
+<div class="grid3">
+  <div class="adv"><h3>Name Surname</h3><p>Faculty adviser / Institution</p></div>
+  <div class="adv"><h3>Name Surname</h3><p>Practitioner adviser / Organization</p></div>
+  <div class="adv"><h3>Name Surname</h3><p>Media-law adviser / Chambers</p></div>
+</div></section>
+
+<section><h2>Contributors <span id="cnt">8 shown</span></h2>
+<div class="chips" id="chips"><button class="chip" aria-pressed="true" data-p="all">All</button><button class="chip" aria-pressed="false" data-p="Law Explained">Law Explained</button><button class="chip" aria-pressed="false" data-p="Ideas">Ideas</button><button class="chip" aria-pressed="false" data-p="Power and Politics">Power and Politics</button><button class="chip" aria-pressed="false" data-p="Action">Action</button></div>
+<div class="row h"><div>Name</div><div>Section</div><div>Pieces</div><div>Latest piece</div></div>
+<div id="list">
+  <div class="row" data-p="Law Explained"><div class="n">Contributor One</div><div class="p">Law Explained</div><div class="c">4 pieces</div><div class="t">Placeholder piece title</div></div>
+  <div class="row" data-p="Ideas"><div class="n">Contributor Two</div><div class="p">Ideas</div><div class="c">2 pieces</div><div class="t">Placeholder piece title</div></div>
+  <div class="row" data-p="Power and Politics"><div class="n">Contributor Three</div><div class="p">Power and Politics</div><div class="c">3 pieces</div><div class="t">Placeholder piece title</div></div>
+  <div class="row" data-p="Action"><div class="n">Contributor Four</div><div class="p">Action</div><div class="c">1 piece</div><div class="t">Placeholder piece title</div></div>
+  <div class="row" data-p="Law Explained"><div class="n">Contributor Five</div><div class="p">Law Explained</div><div class="c">2 pieces</div><div class="t">Placeholder piece title</div></div>
+  <div class="row" data-p="Ideas"><div class="n">Contributor Six</div><div class="p">Ideas</div><div class="c">1 piece</div><div class="t">Placeholder piece title</div></div>
+  <div class="row" data-p="Power and Politics"><div class="n">Contributor Seven</div><div class="p">Power and Politics</div><div class="c">2 pieces</div><div class="t">Placeholder piece title</div></div>
+  <div class="row" data-p="Action"><div class="n">Contributor Eight</div><div class="p">Action</div><div class="c">1 piece</div><div class="t">Placeholder piece title</div></div>
+</div>
+<div class="count">Sorted by most recent piece. In the live site this list grows with every published article and needs no manual edit.</div>
+</section>
+
+<div class="join"><div><h3>Write for Erga Omnes.</h3><p>You keep your copyright. You are free to publish elsewhere. We edit, fact-check and credit every piece.</p></div><button class="btn">Pitch a piece</button></div>
+<p class="sample">Sample layout. Names, roles and photos are placeholders.</p>
+
+<script>
+var chips=document.getElementById('chips'),rows=[].slice.call(document.querySelectorAll('#list .row')),cnt=document.getElementById('cnt');
+chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;
+ [].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});
+ var p=b.dataset.p,n=0;rows.forEach(function(r){var show=p==='all'||r.dataset.p===p;r.style.display=show?'':'none';if(show)n++});
+ cnt.textContent=n+' shown';});
+</script>
+</body></html>

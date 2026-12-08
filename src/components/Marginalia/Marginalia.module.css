@@ -1,0 +1,65 @@
+/* Notes in the margin. Source: design/components/Marginalia (preview + README); wipe uses 16 steps per motion.md. */
+.note {
+  border: var(--stroke-rule) solid var(--rule);
+  background: var(--surface);
+  padding: var(--space-3);
+  transition: transform var(--motion-base) var(--ease-weighted), box-shadow var(--motion-base) var(--ease-weighted);
+}
+.note[data-linked="true"], .note:target { transform: translateX(-8px); box-shadow: var(--shadow-red); }
+.note:focus-visible { outline: var(--stroke-heavy) solid var(--focus); outline-offset: var(--stroke-heavy); }
+
+.toggle { display: none; }
+.glossLabel { display: block; font: var(--text-label); font-size: 11px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--red-text); margin-bottom: 6px; }
+.glossTerm { font: var(--text-h4); letter-spacing: var(--tracking-h4); margin-bottom: 6px; }
+.glossText { font: var(--text-body-small); letter-spacing: var(--tracking-body-small); }
+.glossLink { display: inline-block; margin-top: var(--space-2); font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink); border-bottom: var(--stroke-rule) solid var(--rule); text-decoration: none; }
+.glossLink:hover { background: var(--mark); color: var(--on-mark); }
+
+/* Source tab: number and short source, in the margin. */
+.source {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--slab);
+  border: var(--stroke-rule) solid var(--rule);
+  font: var(--text-caption); letter-spacing: var(--tracking-caption);
+  overflow-wrap: anywhere;
+}
+.source b { font-weight: 700; margin-right: 4px; }
+.source[data-linked="true"] { background: var(--mark); color: var(--on-mark); }
+.source a { color: inherit; text-decoration: none; }
+
+/* In the text: a term with a red underline and a lettered superscript. */
+.term {
+  position: relative; isolation: isolate;
+  color: inherit; text-decoration: none;
+  border-bottom: var(--stroke-rule) solid var(--red-text);
+}
+.term sup { font: var(--text-label); font-size: 10px; line-height: 1; color: var(--red-text); margin-left: 2px; letter-spacing: 0; }
+.term::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--mark); transform: scaleX(0); transform-origin: left;
+  transition: transform var(--motion-base) steps(16, end);
+}
+.term[data-linked="true"]::before, .term:focus-visible::before { transform: scaleX(1); }
+.term[data-linked="true"], .term[data-linked="true"] sup { color: var(--on-mark); }
+
+/* Citation number in the text, linking down to the record. */
+.ref { font: var(--text-label); font-size: 11px; line-height: 1; letter-spacing: 0; color: var(--red-text); text-decoration: none; padding: 0 1px; vertical-align: super; }
+.ref:hover, .ref[data-linked="true"] { background: var(--mark); color: var(--on-mark); }
+
+/* Narrow screens: no margin. Notes become expanders under the paragraph; source tabs become inline tags. */
+@media (max-width: 999px) {
+  .note { transform: none !important; box-shadow: none !important; padding: 0; margin-top: var(--space-2); }
+  .toggle {
+    display: block; width: 100%; text-align: left; cursor: pointer;
+    padding: 10px 12px; background: var(--mark); color: var(--on-mark); border: 0;
+    font: var(--text-label); font-size: 11px; letter-spacing: var(--tracking-label); text-transform: uppercase;
+  }
+  .toggle:focus-visible { outline: var(--stroke-heavy) solid var(--focus); outline-offset: var(--stroke-heavy); }
+  .noteBody { display: none; padding: var(--space-3); }
+  .note[data-open="true"] .noteBody { display: block; }
+  .source { display: inline-block; margin: var(--space-2) var(--space-2) 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .note, .term::before { transition: none; }
+}

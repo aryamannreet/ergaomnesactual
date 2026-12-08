@@ -1,0 +1,73 @@
+<!-- @dsCard group="Motion" height=640 subtitle="Weighted and composed; replay to see each move" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);padding:var(--space-4)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4)}
+.top p{font:400 13px/20px var(--font-mono);color:var(--ink-muted)}
+.btn{font:700 14px/16px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:12px 20px;border:var(--stroke-heavy) solid var(--rule);background:var(--ink);color:var(--ground);box-shadow:var(--shadow-hard-sm);cursor:pointer}
+.btn:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-4)}
+.cell{border:var(--stroke-heavy) solid var(--rule);background:var(--surface);padding:var(--space-4);min-height:170px;overflow:hidden}
+.wide{grid-column:1/-1}
+.k{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:var(--space-3);color:var(--ink-muted)}
+.h{font:400 34px/36px var(--font-display);letter-spacing:-1px}
+.lede{font:400 17px/26px var(--font-serif);margin-top:var(--space-2)}
+.tag{display:inline-block;font:700 11px/14px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;padding:3px 6px;border:var(--stroke-rule) solid var(--rule);background:var(--red);color:var(--on-red);margin-bottom:var(--space-2)}
+.rule{height:var(--stroke-block);background:var(--rule);transform-origin:left;margin-bottom:var(--space-3);transform:scaleX(0)}
+.hlw{position:relative;display:inline-block}
+.hlw::before{content:"";position:absolute;left:-4px;right:-4px;top:6px;bottom:2px;background:var(--mark);transform-origin:left;transform:scaleX(0)}
+.hlw>span{position:relative;color:var(--ink)}
+.go .hlw::before{animation:wipe 720ms steps(16,end) forwards}
+.go .hlw>span{animation:ontop 720ms steps(16,end) forwards}
+.go .rule{animation:wipe 900ms steps(24,end) forwards}
+.seq>*{opacity:1}
+.go .seq>*{animation:settle 480ms cubic-bezier(.16,1,.3,1) both}
+.go .seq>:nth-child(2){animation-delay:80ms}.go .seq>:nth-child(3){animation-delay:160ms}.go .seq>:nth-child(4){animation-delay:240ms}
+.go .card{animation:settle 480ms cubic-bezier(.16,1,.3,1) both}
+.card{border:var(--stroke-heavy) solid var(--rule);background:var(--ground);padding:var(--space-3);box-shadow:var(--shadow-hard);font:400 15px/22px var(--font-serif)}
+.press{display:inline-block;font:700 14px/16px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:16px 24px;border:var(--stroke-heavy) solid var(--rule);background:var(--red);color:var(--on-red);box-shadow:var(--shadow-hard-sm);cursor:pointer;transition:transform 120ms cubic-bezier(.2,0,0,1),box-shadow 120ms cubic-bezier(.2,0,0,1)}
+.press:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--rule)}
+.press:active{transform:translate(4px,4px);box-shadow:none}
+.mg{display:grid;grid-template-columns:1fr 150px;gap:var(--space-3);align-items:start;font:400 15px/24px var(--font-serif)}
+.term{font:inherit;background:none;border:0;border-bottom:var(--stroke-rule) solid var(--red-text);color:var(--ink);cursor:pointer;padding:0;position:relative;isolation:isolate}
+.term::before{content:"";position:absolute;inset:0;background:var(--mark);transform-origin:left;transform:scaleX(0);z-index:-1;transition:transform 240ms steps(6,end)}
+.term:hover::before,.term:focus-visible::before,.term.on::before{transform:scaleX(1)}
+.term:hover,.term.on{color:var(--on-mark)}
+.term:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+.nt{border:var(--stroke-rule) solid var(--rule);background:var(--surface);padding:var(--space-2);font:400 12px/17px var(--font-serif);transition:transform 240ms cubic-bezier(.2,0,0,1),box-shadow 240ms cubic-bezier(.2,0,0,1)}
+.nt b{display:block;font:700 11px/14px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--red-text);margin-bottom:4px}
+.nt.on{transform:translateX(-8px);box-shadow:var(--shadow-red);border-color:var(--rule)}
+.tick{overflow:hidden;white-space:nowrap;background:var(--ink);color:var(--ground);font:400 13px/20px var(--font-mono);padding:8px 0}
+.tick div{display:inline-block;animation:tick 60s linear infinite}
+.tick:hover div{animation-play-state:paused}
+.cut{position:relative;height:56px;border:var(--stroke-rule) solid var(--rule);overflow:hidden;background:var(--surface)}
+.cut i{position:absolute;inset:0;background:var(--red);transform:translateX(-101%)}
+.go .cut i{animation:cutx 1300ms cubic-bezier(.7,0,.2,1) forwards}
+@keyframes settle{from{transform:translateY(32px);box-shadow:16px 16px 0 var(--rule)}to{transform:none}}
+@keyframes wipe{to{transform:scaleX(1)}}
+@keyframes ontop{to{color:var(--on-mark)}}
+@keyframes cutx{0%{transform:translateX(-101%)}45%{transform:translateX(0)}55%{transform:translateX(0)}100%{transform:translateX(101%)}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.go .seq>*,.go .card,.go .hlw::before,.go .rule,.go .hlw>span,.go .cut i,.tick div{animation:none}.hlw::before,.rule{transform:none}.hlw>span{color:var(--on-mark)}.press,.nt,.term::before{transition:none}}
+</style></head><body>
+<div class="top"><p>Weight, then rest. Nothing bounces; every move settles.</p><button class="btn" id="replay">Replay</button></div>
+<div class="grid" id="stage">
+  <div class="cell"><div class="k">Entrance sequence / 480ms, 80ms apart</div><div class="seq"><div><span class="tag">Analysis</span></div><div class="rule" style="transform:scaleX(1)"></div><div class="h">Owed to everyone</div><div class="lede">Label, rule, headline, standfirst.</div></div></div>
+  <div class="cell"><div class="k">Settle / 480ms</div><div class="card">A block rises into place and its shadow tightens.</div></div>
+  <div class="cell"><div class="k">Highlighter wipe / 720ms, 16 steps</div><div class="h">The <span class="hlw"><span>ruling</span></span> matters</div></div>
+  <div class="cell"><div class="k">Rule draw / 900ms, 24 steps</div><div class="rule"></div><div class="h">Headline</div></div>
+  <div class="cell"><div class="k">Press / 120ms. Hover and click</div><span class="press" tabindex="0">Subscribe</span></div>
+  <div class="cell"><div class="k">Margin note link / 240ms. Hover the term</div><div class="mg"><p>The court issued <button class="term" id="t">provisional measures</button> within weeks.</p><div class="nt" id="n"><b>Gloss a</b>Interim orders made while the case is decided.</div></div></div>
+  <div class="cell wide"><div class="k">Red cut / 640ms, page transition</div><div class="cut"><i></i></div></div>
+  <div class="cell wide" style="padding:0"><div class="k" style="padding:var(--space-3) var(--space-4) 0">Citation ticker / 60s loop, pauses on hover</div><div class="tick"><div>UN Charter art. 51 &nbsp;/&nbsp; Rome Statute art. 8 &nbsp;/&nbsp; Geneva Convention IV &nbsp;/&nbsp; VCLT art. 53 &nbsp;/&nbsp; UN Charter art. 51 &nbsp;/&nbsp; Rome Statute art. 8 &nbsp;/&nbsp; Geneva Convention IV &nbsp;/&nbsp; VCLT art. 53 &nbsp;/&nbsp;</div></div></div>
+</div>
+<script>
+var s=document.getElementById('stage'),t=document.getElementById('t'),n=document.getElementById('n');
+function play(){s.classList.remove('go');void s.offsetWidth;s.classList.add('go');}
+document.getElementById('replay').addEventListener('click',play);play();
+['mouseenter','focus'].forEach(function(e){t.addEventListener(e,function(){n.classList.add('on')})});
+['mouseleave','blur'].forEach(function(e){t.addEventListener(e,function(){n.classList.remove('on')})});
+</script>
+</body></html>

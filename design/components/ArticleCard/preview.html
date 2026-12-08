@@ -1,0 +1,30 @@
+<!-- @dsCard group="Editorial" height=420 subtitle="Lead card and standard card" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);padding:var(--space-4)}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--space-4)}
+.card{background:var(--surface);border:var(--stroke-heavy) solid var(--rule);box-shadow:var(--shadow-hard);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform 120ms cubic-bezier(.2,0,0,1),box-shadow 120ms cubic-bezier(.2,0,0,1)}
+.card:hover{transform:translate(4px,4px);box-shadow:4px 4px 0 var(--red)}
+.card:active{transform:translate(8px,8px);box-shadow:none}
+.card:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+.img{height:140px;border-bottom:var(--stroke-heavy) solid var(--rule);background:var(--red);position:relative;overflow:hidden}
+.img.slab{background:var(--slab)}
+.img svg{width:100%;height:100%;display:block;filter:grayscale(1) contrast(1.35);mix-blend-mode:multiply}
+.img.slab svg{mix-blend-mode:normal}
+.body{padding:var(--space-4);border-top:var(--stroke-block) solid var(--rule)}
+.tag{display:inline-block;font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;padding:4px 8px;border:var(--stroke-rule) solid var(--rule);margin-bottom:var(--space-3)}
+.analysis{background:var(--red);color:var(--on-red)}.explainer{background:var(--ink);color:var(--ground)}
+h3{font:400 28px/30px var(--font-display);letter-spacing:-.5px;margin-bottom:var(--space-2)}
+.lead h3{font-size:36px;line-height:38px}
+p{font:400 16px/26px var(--font-serif);margin-bottom:var(--space-3)}
+.meta{font:400 13px/20px var(--font-mono);color:var(--ink-muted)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="s" viewBox="0 0 240 140"><rect width="240" height="140" fill="#7a8a99"/><rect x="0" y="100" width="240" height="40" fill="#8c8c84"/><rect x="30" y="30" width="180" height="16" fill="#b08a5a"/><g fill="#d9c7a3"><rect x="44" y="46" width="12" height="54"/><rect x="80" y="46" width="12" height="54"/><rect x="116" y="46" width="12" height="54"/><rect x="152" y="46" width="12" height="54"/><rect x="188" y="46" width="12" height="54"/></g><rect x="20" y="100" width="200" height="8" fill="#55554f"/></symbol></defs></svg>
+<div class="grid">
+  <a class="card lead" href="#"><div class="img"><svg><use href="#s"/></svg></div><div class="body"><span class="tag analysis">Analysis</span><h3>What the court actually ordered</h3><p>A plain reading of the operative paragraphs, and what they leave open.</p><div class="meta">08 DEC 2026 / 7 MIN / AUTHOR NAME</div></div></a>
+  <a class="card" href="#"><div class="img slab"><svg><use href="#s"/></svg></div><div class="body"><span class="tag explainer">Explainer</span><h3>Reading a UN resolution</h3><p>The four parts every resolution has, and where the force hides.</p><div class="meta">01 DEC 2026 / 5 MIN</div></div></a>
+</div>
+</body></html>

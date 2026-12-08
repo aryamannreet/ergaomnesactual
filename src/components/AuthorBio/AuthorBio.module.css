@@ -1,0 +1,36 @@
+.bio {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: var(--stroke-heavy) solid var(--rule);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-hard);
+}
+.photo { align-self: start; border: var(--stroke-heavy) solid var(--rule); background: var(--slab); transition: background var(--motion-fast) var(--ease-weighted); }
+.photo > * { border: 0 !important; box-shadow: none !important; }
+.bio:hover .photo { background: var(--red); }
+.bio:hover .photo img { mix-blend-mode: multiply; }
+.markBlock { display: grid; place-items: center; min-height: 140px; color: var(--ink); background: var(--slab); }
+.name { font: var(--text-h3); letter-spacing: var(--tracking-h3); }
+.role { margin: var(--space-1) 0 var(--space-3); font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--red-text); }
+.text { font: var(--text-body-small); letter-spacing: var(--tracking-body-small); margin-bottom: var(--space-3); max-width: 60ch; }
+.links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.link {
+  font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase;
+  color: var(--ink); text-decoration: none; border-bottom: var(--stroke-rule) solid var(--rule);
+}
+.link:hover { background: var(--mark); color: var(--on-mark); }
+
+.byList { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.by { display: flex; gap: var(--space-3); align-items: center; }
+.avatar { width: 56px; height: 56px; flex: none; border: var(--stroke-heavy) solid var(--rule); background: var(--slab); overflow: hidden; }
+.avatarMark { min-height: 0; width: 100%; height: 100%; }
+.byName { font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.byName a { color: inherit; text-decoration: none; border-bottom: var(--stroke-rule) solid var(--rule); }
+.byName a:hover { background: var(--mark); color: var(--on-mark); }
+.byMeta { font: var(--text-caption); letter-spacing: var(--tracking-caption); color: var(--ink-muted); }
+
+@media (max-width: 600px) { .bio { grid-template-columns: 1fr; } .photo { max-width: 140px; } }
+@media (prefers-reduced-motion: reduce) { .photo { transition: none; } }

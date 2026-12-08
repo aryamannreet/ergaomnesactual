@@ -1,0 +1,86 @@
+<!-- @dsCard group="Writing" height=1560 width=1200 subtitle="Long paper: abstract, status trail, cite and export, versions, reviewers" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);width:1200px;padding:var(--space-5) 0 var(--space-6)}
+.k{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase}
+.tag{display:inline-block;padding:4px 8px;border:var(--stroke-rule) solid var(--rule);background:var(--surface);box-shadow:var(--shadow-hard-sm)}
+.head{border-top:var(--stroke-block) solid var(--rule);margin-top:var(--space-3);padding-top:var(--space-4)}
+h1{font:400 56px/56px var(--font-display);letter-spacing:-1px;max-width:900px;margin-bottom:var(--space-3)}
+.auth{display:flex;gap:var(--space-4);margin-bottom:var(--space-4);flex-wrap:wrap}
+.a{display:flex;gap:var(--space-2);align-items:center}
+.av{width:48px;height:48px;border:var(--stroke-heavy) solid var(--rule);background:var(--slab)}
+.a b{font:700 13px/18px var(--font-mono);letter-spacing:1px;text-transform:uppercase;display:block}
+.a span{font:400 12px/16px var(--font-mono);color:var(--ink-muted)}
+.trail{display:grid;grid-template-columns:repeat(4,1fr);border:var(--stroke-heavy) solid var(--rule);margin:var(--space-4) 0;background:var(--surface)}
+.step{padding:var(--space-3);border-left:var(--stroke-heavy) solid var(--rule)}
+.step:first-child{border-left:0}
+.step .k{margin-bottom:var(--space-1)}
+.step .d{font:400 12px/16px var(--font-mono);color:var(--ink-muted)}
+.step.done{background:var(--ink);color:var(--ground)}.step.done .d{color:var(--ground)}
+.step.now{background:var(--mark);color:var(--on-mark)}.step.now .d{color:var(--on-mark)}
+.cols{display:grid;grid-template-columns:200px 1fr 300px;gap:var(--space-5);align-items:start}
+.rail h4,.panel h4{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;border-top:var(--stroke-heavy) solid var(--rule);padding-top:var(--space-2);margin-bottom:var(--space-2)}
+.rail{position:sticky;top:var(--space-4)}
+.rail ol{list-style:none;padding:0;margin-bottom:var(--space-4)}
+.rail li{font:400 13px/20px var(--font-mono);padding:4px 0}
+.rail li.on{background:var(--mark);color:var(--on-mark);padding:4px 6px}
+.abs{border:var(--stroke-heavy) solid var(--rule);background:var(--surface);box-shadow:var(--shadow-hard);padding:var(--space-4);margin-bottom:var(--space-4)}
+.abs .k{margin-bottom:var(--space-2)}
+.abs p{font:400 18px/29px var(--font-serif)}
+.kw{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-top:var(--space-3)}
+.kw span{font:400 12px/16px var(--font-mono);border:var(--stroke-hair) solid var(--rule);padding:2px 6px}
+.text h2{font:400 36px/40px var(--font-display);letter-spacing:-.5px;border-top:var(--stroke-block) solid var(--rule);padding-top:var(--space-3);margin:var(--space-5) 0 var(--space-3)}
+.text p{font:400 19px/30px var(--font-serif);margin-bottom:var(--space-3)}
+sup a{font:700 12px/1 var(--font-mono);color:var(--red-text);text-decoration:none}
+.panel{margin-bottom:var(--space-4)}
+.btn{display:block;width:100%;text-align:left;font:700 13px/16px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:14px;border:var(--stroke-heavy) solid var(--rule);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-hard-sm);margin-bottom:var(--space-3);cursor:pointer}
+.btn.acc{background:var(--red);color:var(--on-red)}
+.btn:hover{background:var(--ink);color:var(--ground)}
+.btn.acc:hover{background:var(--ink)}
+.btn:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+.meta{border:var(--stroke-heavy) solid var(--rule);background:var(--surface)}
+.meta div{display:flex;justify-content:space-between;gap:var(--space-2);padding:10px 12px;font:400 13px/20px var(--font-mono);border-top:var(--stroke-hair) solid var(--rule)}
+.meta div:first-child{border-top:0}
+.meta b{font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:12px}
+pre{font:400 12px/18px var(--font-mono);background:var(--ink);color:var(--ground);padding:var(--space-3);overflow:hidden;white-space:pre-wrap;border:var(--stroke-heavy) solid var(--rule)}
+.ver{list-style:none;padding:0}
+.ver li{font:400 13px/20px var(--font-mono);padding:8px 0;border-top:var(--stroke-hair) solid var(--rule)}
+.ver b{display:inline-block;min-width:28px}
+.rv{border:var(--stroke-heavy) solid var(--rule);background:var(--slab);padding:var(--space-3);font:400 13px/20px var(--font-mono)}
+.sample{font:400 12px/16px var(--font-mono);color:var(--ink-muted);margin-top:var(--space-5)}
+</style></head><body>
+<div class="k"><span class="tag">Paper</span></div>
+<div class="head">
+  <h1>Placeholder paper title that names its question</h1>
+  <div class="auth"><div class="a"><div class="av"></div><div><b>Author One</b><span>Contributor / Law</span></div></div><div class="a"><div class="av"></div><div><b>Author Two</b><span>Contributor / Politics</span></div></div></div>
+</div>
+<div class="trail" aria-label="Review status">
+  <div class="step done"><div class="k">Submitted</div><div class="d">14 OCT 2026</div></div>
+  <div class="step done"><div class="k">Under review</div><div class="d">2 reviewers / 3 weeks</div></div>
+  <div class="step done"><div class="k">Revised</div><div class="d">v2 / 24 NOV 2026</div></div>
+  <div class="step now"><div class="k">Published</div><div class="d">08 DEC 2026</div></div>
+</div>
+
+<div class="cols">
+  <aside class="rail"><h4>Contents</h4><ol><li class="on">Abstract</li><li>1 Introduction</li><li>2 Framework</li><li>3 Analysis</li><li>4 Conclusion</li><li>References</li><li>Reviews and versions</li></ol></aside>
+  <div>
+    <div class="abs"><div class="k">Abstract</div><p>Placeholder abstract of about two hundred words in the real paper: the question, the sources, the method, the main finding and its limits. It is written so that a reader can decide whether to read on.</p><div class="kw"><span>erga omnes</span><span>standing</span><span>ICJ</span><span>treaty interpretation</span></div></div>
+    <div class="text">
+      <h2>1 Introduction</h2>
+      <p>Placeholder body text in the serif at 19px with 30px leading. Long papers use numbered headings, footnote numbers<sup><a href="#">1</a></sup> and the same marginalia as articles on wide screens.</p>
+      <h2>2 Framework</h2>
+      <p>Placeholder body text. Each numbered heading has an anchor so any section can be cited and linked directly.<sup><a href="#">2</a></sup></p>
+    </div>
+  </div>
+  <aside>
+    <div class="panel"><button class="btn acc">Download PDF</button><button class="btn">Cite: BibTeX</button><button class="btn">Cite: RIS</button></div>
+    <div class="panel"><h4>Record</h4><div class="meta"><div><b>Version</b><span>v2</span></div><div><b>Words</b><span>6,800</span></div><div><b>Reviewers</b><span>2</span></div><div><b>Licence</b><span>Author keeps rights</span></div><div><b>DOI</b><span>Assigned on archiving</span></div></div></div>
+    <div class="panel"><h4>Cite this paper</h4><pre>Author One and Author Two (2026). Placeholder paper title. Erga Omnes, v2.</pre></div>
+    <div class="panel"><h4>Versions</h4><ul class="ver"><li><b>v2</b> 08 DEC 2026 / Added a section on regional courts</li><li><b>v1</b> 24 NOV 2026 / First published</li></ul></div>
+    <div class="panel"><h4>Reviewed by</h4><div class="rv">Reviewer One and Reviewer Two, student reviewers. Reviews are credited, and the reviewers' comments can be published with the author's permission.</div></div>
+  </aside>
+</div>
+<p class="sample">Sample layout with placeholder text.</p>
+</body></html>

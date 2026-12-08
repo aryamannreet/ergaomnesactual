@@ -1,0 +1,34 @@
+<!-- @dsCard group="Imagery" height=330 subtitle="Mono, halftone, red overprint, mark crop" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);padding:var(--space-4)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4)}
+.frame{position:relative;border:var(--stroke-heavy) solid var(--rule);box-shadow:var(--shadow-hard-sm);background:var(--slab);overflow:hidden;aspect-ratio:4/3}
+.frame svg{display:block;width:100%;height:100%}
+.mono svg,.halftone svg,.red svg,.markcrop svg{filter:grayscale(1) contrast(1.35) brightness(.95)}
+.halftone::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;background:radial-gradient(circle,var(--rule) 1.2px,transparent 1.6px) 0 0/6px 6px;opacity:.55}
+.red{background:var(--red)}
+.red svg{mix-blend-mode:multiply}
+.markcrop::after{content:"";position:absolute;left:0;right:0;bottom:12%;height:28%;background:var(--mark);mix-blend-mode:multiply}
+.cap{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;margin-top:var(--space-3)}
+.sub{font:400 13px/20px var(--font-mono);color:var(--ink-muted);margin-top:var(--space-1)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="scene" viewBox="0 0 240 180">
+  <rect width="240" height="180" fill="#5b8fb9"/>
+  <rect x="0" y="130" width="240" height="50" fill="#8c8c84"/>
+  <rect x="30" y="40" width="180" height="20" fill="#b08a5a"/>
+  <rect x="24" y="30" width="192" height="12" fill="#8a6a3f"/>
+  <g fill="#d9c7a3"><rect x="42" y="60" width="14" height="70"/><rect x="72" y="60" width="14" height="70"/><rect x="102" y="60" width="14" height="70"/><rect x="132" y="60" width="14" height="70"/><rect x="162" y="60" width="14" height="70"/><rect x="192" y="60" width="14" height="70"/></g>
+  <rect x="24" y="130" width="192" height="8" fill="#6b6b64"/><rect x="14" y="138" width="212" height="8" fill="#55554f"/><rect x="4" y="146" width="232" height="8" fill="#43433e"/>
+  <rect x="112" y="92" width="16" height="38" fill="#2a2018"/>
+</symbol></defs></svg>
+<div class="grid">
+  <div><div class="frame mono"><svg><use href="#scene"/></svg></div><div class="cap">Mono</div><div class="sub">Default</div></div>
+  <div><div class="frame halftone"><svg><use href="#scene"/></svg></div><div class="cap">Halftone</div><div class="sub">6px dot screen</div></div>
+  <div><div class="frame red"><svg><use href="#scene"/></svg></div><div class="cap">Red overprint</div><div class="sub">Lead story</div></div>
+  <div><div class="frame markcrop"><svg><use href="#scene"/></svg></div><div class="cap">Mark crop</div><div class="sub">Opinion</div></div>
+</div>
+</body></html>

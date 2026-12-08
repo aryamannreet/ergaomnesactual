@@ -1,0 +1,35 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { Button } from "../Button";
+import { CheckField, ErrorSummary, Honeypot, TextField, formStyles as s } from "../forms/fields";
+import { formValues, useSubmit } from "../forms/useSubmit";
+import { Challenge } from "../forms/Challenge";
+
+export type NewsletterLabels = {
+  email: string; consent: string; submit: string; sending: string; required: string; summary: string; honeypot: string; privacy: string;
+  successHeading: string; successText: string;
+};
+
+/** Double opt-in signup: the server asks Buttondown to send a confirmation email; nobody is subscribed until they click it. */
+export function NewsletterForm({ L, errors: E, formErrors, id = "nl" }: { L: NewsletterLabels; errors: Record<string, string>; formErrors: Record<string, string>; id?: string }) {
+  const { state, errors, formError, submit } = useSubmit<{ ok: boolean }>("/api/newsletter");
+  const done = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (state === "done") done.current?.focus(); }, [state]);
+
+  if (state === "done") {
+    return <div className={s.success} role="status"><h2 tabIndex={-1} ref={done}>{L.successHeading}</h2><p>{L.successText}</p></div>;
+  }
+  const items = Object.entries(errors).map(([k, c]) => ({ id: `f-${k}`, text: `${k === "email" ? L.email : L.consent}: ${E[c] ?? E.required}` }));
+  return (
+    <form className={s.form} noValidate onSubmit={(e) => { e.preventDefault(); void submit(formValues(e.currentTarget)); }} aria-label={L.submit} id={id}>
+      {state === "error" && <ErrorSummary heading={L.summary} items={items} general={formError && !items.length ? formErrors[formError] : undefined} />}
+      <Honeypot label={L.honeypot} />
+      <TextField name="email" type="email" label={L.email} required requiredLabel={L.required} autoComplete="email" maxLength={254} error={errors.email} errors={E} />
+      <CheckField name="consent" label={L.consent} error={errors.consent} errors={E} />
+      <p className={s.hint}>{L.privacy}</p>
+      <Challenge state={state} />
+      <div><Button type="submit" kind="accent" size="l" arrow loading={state === "sending"}>{state === "sending" ? L.sending : L.submit}</Button></div>
+    </form>
+  );
+}

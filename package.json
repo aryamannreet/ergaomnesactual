@@ -1,0 +1,42 @@
+{
+  "name": "erga-omnes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tokens": "bun scripts/build-tokens.ts",
+    "seed": "bun scripts/seed.ts",
+    "predev": "bun scripts/build-tokens.ts",
+    "prebuild": "bun scripts/build-tokens.ts",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:leak": "bun tests/security/leak-crawl.ts",
+    "audit": "bun audit",
+    "test:e2e": "playwright test",
+    "backup": "bun scripts/backup.ts"
+  },
+  "dependencies": {
+    "@sanity/vision": "^6.28.0",
+    "next": "^16.5.1",
+    "next-sanity": "^13.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.28.0",
+    "styled-components": "^6.7.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.1",
+    "typescript": "^6",
+    "vitest": "^5.1.2"
+  }
+}

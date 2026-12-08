@@ -1,0 +1,181 @@
+{
+  "manifestVersion": 3,
+  "name": "Erga Omnes Design System",
+  "namespace": "ErgaOmnes",
+  "files": [
+    "admin-and-security.md",
+    "assets/Logos/README.md",
+    "authors.md",
+    "components/ArticleCard/README.md",
+    "components/ArticlePage/README.md",
+    "components/AuthorBio/README.md",
+    "components/Button/README.md",
+    "components/Citations/README.md",
+    "components/Gallery/README.md",
+    "components/ImageTreatment/README.md",
+    "components/Logo/README.md",
+    "components/Marginalia/README.md",
+    "components/Masthead/README.md",
+    "components/Motion/README.md",
+    "components/Notice/README.md",
+    "components/PaperPage/README.md",
+    "components/PullQuote/README.md",
+    "components/SocialCard/README.md",
+    "components/Tag/README.md",
+    "components/TeamPage/README.md",
+    "components/WriteForUs/README.md",
+    "components/WritingIndex/README.md",
+    "dynamic-site.md",
+    "gallery.md",
+    "imagery.md",
+    "layout.md",
+    "motion.md",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "ArticleCard",
+      "group": "Editorial",
+      "summary": "The Article Card is the unit of the home page and archive: a bordered block holding a treated image, a label, a headline, a dek and a metadata line."
+    },
+    {
+      "name": "ArticlePage",
+      "group": "Article",
+      "summary": "The Article Page is the template for every piece: a header, a hero image, a sticky left rail, the reading column, a margin column for explained terms, then not…"
+    },
+    {
+      "name": "AuthorBio",
+      "group": "Article",
+      "summary": "The Author Bio introduces the person behind a piece, in two forms: the full block at the end of an article, and the compact byline under the title."
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Buttons are square blocks with a thick border, uppercase mono text and a hard offset shadow."
+    },
+    {
+      "name": "Citations",
+      "group": "Article page",
+      "summary": "The Citations block, titled \"The record\", lists every source behind an article so a reader can check the work."
+    },
+    {
+      "name": "Gallery",
+      "group": "Gallery",
+      "summary": "The Gallery shows photography, posters, zines, illustration, video and documents from activism, so Erga Omnes can publish evidence and expression as well as wr…"
+    },
+    {
+      "name": "ImageTreatment",
+      "group": "Imagery",
+      "summary": "Image Treatment turns any photograph into one of four fixed looks so every image in Erga Omnes belongs to the same record."
+    },
+    {
+      "name": "Logo",
+      "group": "Identity",
+      "summary": "The Logo is the mark (a block with a ring and dot cut out) and the wordmark \"Erga Omnes\" with a ring-and-dot \"O\"."
+    },
+    {
+      "name": "Marginalia",
+      "group": "Article page",
+      "summary": "Marginalia are the notes in the article's right margin: plain-language explanations of terms from the article, and the sources behind its claims, placed beside…"
+    },
+    {
+      "name": "Masthead",
+      "group": "Editorial",
+      "summary": "The Masthead is the top of every page: the mark and name on the left, uppercase mono navigation on the right, a thick rule underneath, and a one-line citation…"
+    },
+    {
+      "name": "Motion",
+      "group": "Motion",
+      "summary": "Motion shows the eight signature moves of Erga Omnes live: the entrance sequence, settle, highlighter wipe, rule draw, press, margin note link, red cut and the…"
+    },
+    {
+      "name": "Notice",
+      "group": "Article",
+      "summary": "A Notice is a bordered block that tells the reader something about the piece itself: a correction, an editor's note, a disclosure or a disclaimer."
+    },
+    {
+      "name": "PaperPage",
+      "group": "Writing",
+      "summary": "The Paper Page presents a long, peer-reviewed piece with everything an academic reader expects: abstract, status trail, citation export, versions and reviewer…"
+    },
+    {
+      "name": "PullQuote",
+      "group": "Editorial",
+      "summary": "The Pull Quote lifts one sentence from an article and sets it between sections."
+    },
+    {
+      "name": "SocialCard",
+      "group": "Social",
+      "summary": "The Social Card is the 4:5 carousel template for Instagram and LinkedIn: a cover, content slides and a final call to action."
+    },
+    {
+      "name": "Tag",
+      "group": "Editorial",
+      "summary": "The Tag marks what kind of piece the reader is looking at: Explainer, Analysis, Opinion or Guide."
+    },
+    {
+      "name": "TeamPage",
+      "group": "Team",
+      "summary": "The Team Page shows everyone behind Erga Omnes: the founding team with photos, editors and leads, advisers, and a filterable list of all contributors."
+    },
+    {
+      "name": "WriteForUs",
+      "group": "Authors",
+      "summary": "The Write For Us page exists to bring in more authors, especially people who have never published."
+    },
+    {
+      "name": "WritingIndex",
+      "group": "Writing",
+      "summary": "The Writing Index is the single page where all published work lives, split into two tabs: Articles (short, weekly) and Papers (long, peer reviewed)."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "mark-ink.svg",
+        "mark-reversed.svg",
+        "mark-red.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/mark-ink.svg",
+          "id": "1d752613a20a2f269fc36c76438b6c33"
+        },
+        {
+          "path": "assets/Logos/mark-reversed.svg",
+          "id": "405088333ae946c1322e9cf0238e4894"
+        },
+        {
+          "path": "assets/Logos/mark-red.svg",
+          "id": "d4734819222cd2c8397a8edd8dc78e9c"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Logos/mark-ink.svg": {
+        "store": "blob",
+        "id": "1d752613a20a2f269fc36c76438b6c33",
+        "bytes": 320,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/mark-red.svg": {
+        "store": "blob",
+        "id": "d4734819222cd2c8397a8edd8dc78e9c",
+        "bytes": 320,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/mark-reversed.svg": {
+        "store": "blob",
+        "id": "405088333ae946c1322e9cf0238e4894",
+        "bytes": 320,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 960
+  }
+}

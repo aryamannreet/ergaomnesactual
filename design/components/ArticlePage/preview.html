@@ -1,0 +1,157 @@
+<!-- @dsCard group="Article" height=2380 width=1200 subtitle="Full article anatomy: marginalia, sources, notes, author" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);width:1200px;padding:var(--space-5) 0 var(--space-6)}
+a{color:var(--red-text)}
+.mono{font-family:var(--font-mono)}
+.crumb{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:var(--space-3)}
+.tag{display:inline-block;font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;padding:4px 8px;border:var(--stroke-rule) solid var(--rule);box-shadow:var(--shadow-hard-sm);background:var(--ink);color:var(--ground)}
+.head{border-top:var(--stroke-block) solid var(--rule);margin-top:var(--space-3);padding-top:var(--space-4);display:grid;grid-template-columns:1fr 320px;gap:var(--space-5)}
+h1{font:400 56px/56px var(--font-display);letter-spacing:-1px;margin-bottom:var(--space-3)}
+.lede{font:400 24px/34px var(--font-serif);max-width:760px}
+.by{display:flex;gap:var(--space-3);align-items:center;margin:var(--space-4) 0}
+.av{width:56px;height:56px;border:var(--stroke-heavy) solid var(--rule);background:var(--slab);display:grid;place-items:center}
+.by b{font:700 13px/20px var(--font-mono);letter-spacing:1px;text-transform:uppercase}
+.by span{display:block;font:400 13px/20px var(--font-mono);color:var(--ink-muted)}
+.stamp{border:var(--stroke-heavy) solid var(--rule);background:var(--surface);padding:var(--space-3);align-self:start;box-shadow:var(--shadow-hard-sm)}
+.stamp .k{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:var(--space-2)}
+.stamp p{font:400 13px/20px var(--font-mono);color:var(--ink-muted)}
+.hero{margin:var(--space-4) 0 var(--space-1);border:var(--stroke-heavy) solid var(--rule);box-shadow:var(--shadow-hard);background:var(--red);height:380px;overflow:hidden}
+.hero svg{width:100%;height:100%;display:block;filter:grayscale(1) contrast(1.35);mix-blend-mode:multiply}
+.cred{font:400 13px/20px var(--font-mono);color:var(--ink-muted);margin-bottom:var(--space-6)}
+.body{display:grid;grid-template-columns:160px 640px 320px;column-gap:var(--space-5);row-gap:var(--space-4);align-items:start}
+.rail{grid-row:1/-1;grid-column:1}
+.rail .in{position:sticky;top:var(--space-4)}
+.rail h4{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;border-top:var(--stroke-heavy) solid var(--rule);padding-top:var(--space-2);margin-bottom:var(--space-2)}
+.rail ol{list-style:none;padding:0;margin-bottom:var(--space-4)}
+.rail li{font:400 13px/20px var(--font-mono);padding:4px 0}
+.rail li.on{background:var(--mark);color:var(--on-mark);padding:4px 6px}
+.rail .b{display:block;width:100%;text-align:left;font:700 12px/14px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:10px;border:var(--stroke-rule) solid var(--rule);background:var(--surface);color:var(--ink);margin-bottom:var(--space-2);cursor:pointer}
+.rail .b:hover{background:var(--ink);color:var(--ground)}
+.rail .b:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+.main{grid-column:2}
+.note{grid-column:3}
+.main h2{font:400 36px/40px var(--font-display);letter-spacing:-.5px}
+.main p{font:400 19px/30px var(--font-serif)}
+.term{font:inherit;color:inherit;background:none;border:0;border-bottom:var(--stroke-rule) solid var(--red-text);padding:0;cursor:help}
+.g{font:700 11px/1 var(--font-mono);color:var(--red-text);margin-left:2px;vertical-align:super}
+.term:hover,.term.on,.term:focus-visible{background:var(--mark);color:var(--on-mark);outline:none}
+sup a{font:700 12px/1 var(--font-mono);text-decoration:none;color:var(--red-text);padding:0 2px}
+sup a:hover{background:var(--ink);color:var(--ground)}
+.mn{background:var(--surface);border:var(--stroke-rule) solid var(--rule);padding:var(--space-3);transition:background 240ms cubic-bezier(.2,0,0,1),transform 240ms cubic-bezier(.2,0,0,1),box-shadow 240ms cubic-bezier(.2,0,0,1)}
+.mn.on{background:var(--mark);color:var(--on-mark);transform:translateX(-8px);box-shadow:var(--shadow-red)}
+.mn.on .src{color:var(--on-mark)}
+.mn .k{font:700 11px/14px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:var(--space-2)}
+.mn .t{font:400 20px/22px var(--font-display);margin-bottom:var(--space-2)}
+.mn p{font:400 15px/23px var(--font-serif)}
+.mn .src{font:400 12px/18px var(--font-mono);color:var(--ink-muted);margin-top:var(--space-2)}
+.pq{border-top:var(--stroke-block) solid var(--rule);padding-top:var(--space-3);margin:var(--space-3) 0}
+.pq blockquote{font:italic 700 36px/40px var(--font-serif);letter-spacing:-.5px}
+.pq .hl{background:var(--mark);color:var(--on-mark);padding:0 4px}
+.notes h2,.src-h h2,.bio-h h2{font:400 28px/32px var(--font-display);border-top:var(--stroke-block) solid var(--rule);padding-top:var(--space-3);margin-bottom:var(--space-3)}
+.nt{border:var(--stroke-heavy) solid var(--rule);padding:var(--space-3) var(--space-4);margin-bottom:var(--space-3)}
+.nt .k{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:var(--space-2)}
+.nt p{font:400 16px/26px var(--font-serif)}
+.nt.dis{background:var(--surface)}
+.nt.dcl{background:var(--ink);color:var(--ground)}
+.nt.dcl p{font:400 14px/22px var(--font-mono)}
+.src-list{list-style:none;padding:0}
+.src-list li{display:grid;grid-template-columns:40px 1fr auto;gap:var(--space-3);padding:var(--space-3) 0;border-bottom:var(--stroke-hair) solid var(--rule);align-items:start}
+.src-list .n{font:700 14px/22px var(--font-mono);background:var(--ink);color:var(--ground);text-align:center}
+.src-list .c{font:400 14px/22px var(--font-mono)}
+.chip{font:700 11px/14px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;padding:3px 6px;border:var(--stroke-rule) solid var(--rule);margin-right:var(--space-2);background:var(--slab)}
+.lnk{font:700 12px/16px var(--font-mono);letter-spacing:1px;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:var(--stroke-rule) solid var(--rule);white-space:nowrap}
+.lnk:hover{background:var(--mark);color:var(--on-mark)}
+.verified{font:400 13px/20px var(--font-mono);color:var(--ink-muted);margin-top:var(--space-3)}
+.bio{display:grid;grid-template-columns:160px 1fr;gap:var(--space-4);border:var(--stroke-heavy) solid var(--rule);background:var(--surface);box-shadow:var(--shadow-hard);padding:var(--space-4)}
+.bio .ph{height:200px;border:var(--stroke-heavy) solid var(--rule);background:var(--slab);display:grid;place-items:center}
+.bio h3{font:400 28px/30px var(--font-display);letter-spacing:-.5px}
+.bio .r{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--red-text);margin:var(--space-1) 0 var(--space-3)}
+.bio p{font:400 16px/26px var(--font-serif);margin-bottom:var(--space-3)}
+.bio .links{display:flex;gap:var(--space-3);flex-wrap:wrap}
+.log{font:400 14px/22px var(--font-mono);color:var(--ink-muted);margin-top:var(--space-5)}
+.cta{margin-top:var(--space-6);background:var(--red);color:var(--on-red);border:var(--stroke-heavy) solid var(--rule);box-shadow:var(--shadow-hard);padding:var(--space-5);display:grid;grid-template-columns:1fr auto;gap:var(--space-4);align-items:center}
+.cta h3{font:400 40px/40px var(--font-display);letter-spacing:-1px}
+.cta form{display:flex}
+.cta input{font:400 16px/20px var(--font-mono);padding:14px;border:var(--stroke-heavy) solid var(--rule);background:var(--surface);color:var(--ink);width:260px}
+.cta input:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+.cta button{font:700 14px/16px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:14px 20px;border:var(--stroke-heavy) solid var(--rule);border-left:0;background:var(--ink);color:var(--ground);cursor:pointer}
+.sample{font:400 12px/16px var(--font-mono);color:var(--ink-muted);margin-top:var(--space-4)}
+@media (prefers-reduced-motion:reduce){.mn{transition:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="s" viewBox="0 0 240 140"><rect width="240" height="140" fill="#7a8a99"/><rect y="100" width="240" height="40" fill="#8c8c84"/><rect x="30" y="30" width="180" height="16" fill="#b08a5a"/><g fill="#d9c7a3"><rect x="44" y="46" width="12" height="54"/><rect x="80" y="46" width="12" height="54"/><rect x="116" y="46" width="12" height="54"/><rect x="152" y="46" width="12" height="54"/><rect x="188" y="46" width="12" height="54"/></g><rect x="20" y="100" width="200" height="8" fill="#55554f"/></symbol>
+<symbol id="p" viewBox="0 0 60 60"><circle cx="30" cy="22" r="11" fill="#6b6b64"/><path d="M8 58a22 22 0 0 1 44 0Z" fill="#6b6b64"/></symbol></defs></svg>
+
+<div class="crumb">Law Explained / Article</div>
+<span class="tag">Explainer</span>
+<div class="head">
+  <div>
+    <h1>What &ldquo;owed to everyone&rdquo; means in law</h1>
+    <p class="lede">A short guide to obligations that every state has a stake in, and to the two ideas people keep confusing.</p>
+    <div class="by"><div class="av"><svg width="40" height="40"><use href="#p"/></svg></div><div><b>By Author Name</b><span>Founding editor / 08 Dec 2026 / 7 min read</span></div></div>
+  </div>
+  <div class="stamp"><div class="k">Record</div><p>Citations checked against primary sources on 08 Dec 2026. Reviewed by a second reader. 3 terms explained in the margin.</p></div>
+</div>
+<div class="hero"><svg><use href="#s"/></svg></div>
+<div class="cred">Image: placeholder illustration / Credit and licence go here</div>
+
+<div class="body">
+  <aside class="rail"><div class="in">
+    <h4>On this page</h4>
+    <ol><li class="on">01 Origins</li><li>02 The two ideas</li><li>03 What it changes</li><li>04 Notes</li><li>05 The record</li><li>06 Author</li></ol>
+    <h4>Use it</h4>
+    <button class="b">Cite this piece</button><button class="b">Copy link</button><button class="b">Print</button>
+  </div></aside>
+
+  <div class="main" style="grid-row:1"><h2 id="o">Origins</h2></div>
+  <div class="main" style="grid-row:2"><p>The Latin phrase <button class="term" data-n="n1">erga omnes</button><span class="g">a</span> means &ldquo;towards all&rdquo;. In international law it describes obligations that a state owes not to one other state but to the international community as a whole.<sup><a href="#c1">1</a></sup> The idea entered the mainstream in 1970, when the International Court of Justice separated obligations owed to everyone from those owed to a single state.</p></div>
+  <div class="note" style="grid-row:2"><div class="mn" id="n1"><div class="k"><span>Gloss a</span><span>Glossary</span></div><div class="t">Erga omnes</div><p>Latin for &ldquo;towards all&rdquo;. An obligation owed erga omnes is owed to the international community as a whole, so every state has a legal interest in its protection.</p><div class="src">[1] Barcelona Traction, ICJ, 1970 / In the glossary</div></div></div>
+
+  <div class="main" style="grid-row:3"><p>Not every such obligation is a peremptory norm, or <button class="term" data-n="n2">jus cogens</button><span class="g">b</span>.<sup><a href="#c2">2</a></sup> A peremptory norm is one from which no state may depart by treaty, and the Vienna Convention says a treaty that conflicts with one is void. The two ideas often overlap, but they answer different questions: who may complain, and what may be agreed.</p></div>
+  <div class="note" style="grid-row:3"><div class="mn" id="n2"><div class="k"><span>Gloss b</span><span>Glossary</span></div><div class="t">Jus cogens</div><p>A peremptory norm of general international law, accepted by the international community as one from which no derogation is permitted.</p><div class="src">[2] VCLT art. 53 / In the glossary</div></div></div>
+
+  <div class="main pq" style="grid-row:4"><blockquote>They answer different questions: <span class="hl">who may complain</span>, and what may be agreed.</blockquote></div>
+
+  <div class="main" style="grid-row:5"><h2 id="w">What it changes</h2></div>
+  <div class="main" style="grid-row:6"><p>In practice, erga omnes status matters most for <button class="term" data-n="n3">standing</button><span class="g">c</span>: whether a state that was not directly injured can bring a case.<sup><a href="#c3">3</a></sup> Courts have treated the question differently depending on the treaty and the forum, so check the instrument before assuming the answer.</p></div>
+  <div class="note" style="grid-row:6"><div class="mn" id="n3"><div class="k"><span>Gloss c</span><span>Glossary</span></div><div class="t">Standing</div><p>The right of a party to bring a claim before a court or tribunal. Without it, a case is dismissed before the merits are heard.</p><div class="src">Also called locus standi / In the glossary</div></div></div>
+
+  <div class="main notes" style="grid-row:7;margin-top:var(--space-5)">
+    <h2 id="nt">Notes on this piece</h2>
+    <div class="nt dis"><div class="k">Disclosure</div><p>The author has no financial or institutional link to any party discussed. Written as part of the Erga Omnes launch series.</p></div>
+    <div class="nt dcl"><div class="k">Disclaimer</div><p>General information for students, not legal advice. Opinions in Opinion pieces are the author's own. Spotted an error? corrections@ergaomnes.in</p></div>
+  </div>
+
+  <div class="main src-h" style="grid-row:8;margin-top:var(--space-4)">
+    <h2 id="src">The record</h2>
+    <ol class="src-list">
+      <li id="c1"><span class="n">1</span><div class="c"><span class="chip">Case</span>Barcelona Traction, Light and Power Company, Limited (Belgium v. Spain), Second Phase, Judgment, I.C.J. Reports 1970, p. 3, paras 33 to 34.</div><a class="lnk" href="#">Primary source</a></li>
+      <li id="c2"><span class="n">2</span><div class="c"><span class="chip">Treaty</span>Vienna Convention on the Law of Treaties (1969), art. 53.</div><a class="lnk" href="#">Primary source</a></li>
+      <li id="c3"><span class="n">3</span><div class="c"><span class="chip">Case</span>Questions relating to the Obligation to Prosecute or Extradite (Belgium v. Senegal), Judgment, I.C.J. Reports 2012, p. 422.</div><a class="lnk" href="#">Primary source</a></li>
+    </ol>
+    <p class="verified">Checked against primary sources on 08 Dec 2026 by the editor and a second reader.</p>
+  </div>
+
+  <div class="main bio-h" style="grid-row:9;margin-top:var(--space-5)">
+    <h2 id="au">About the author</h2>
+    <div class="bio"><div class="ph"><svg width="90" height="90"><use href="#p"/></svg></div>
+      <div><h3>Author Name</h3><div class="r">Founding editor / Law Explained</div><p>Placeholder biography of two or three sentences: what they study, what they write about, and any link to the subject.</p><div class="links"><a class="lnk" href="#">All pieces</a><a class="lnk" href="#">LinkedIn</a><a class="lnk" href="#">Email</a></div></div></div>
+    <div class="log">Corrections and updates: none to date. Any change to this piece is logged here with its date.</div>
+  </div>
+</div>
+
+<div class="cta"><h3>One explainer a week, in your inbox.</h3><form onsubmit="return false"><input type="email" placeholder="you@example.com" aria-label="Email address"><button>Subscribe</button></form></div>
+<p class="sample">Sample copy for layout only. Check every citation before publishing real articles.</p>
+
+<script>
+document.querySelectorAll('.term').forEach(function(t){
+  var n=document.getElementById(t.dataset.n);
+  function on(){t.classList.add('on');n.classList.add('on')}
+  function off(){t.classList.remove('on');n.classList.remove('on')}
+  t.addEventListener('mouseenter',on);t.addEventListener('mouseleave',off);t.addEventListener('focus',on);t.addEventListener('blur',off);
+});
+</script>
+</body></html>

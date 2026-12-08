@@ -1,0 +1,110 @@
+<!-- @dsCard group="Authors" height=1900 width=1200 subtitle="Write for us: three tracks, five steps, wanted topics, pitch form, rights" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);width:1200px;padding:var(--space-5) 0 var(--space-6)}
+.k{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase}
+.hero{background:var(--red);color:var(--on-red);border:var(--stroke-heavy) solid var(--rule);box-shadow:var(--shadow-hard);padding:var(--space-6) var(--space-5);margin-bottom:var(--space-6);display:grid;grid-template-columns:1.4fr 1fr;gap:var(--space-5);align-items:end}
+.hero h1{font:400 96px/88px var(--font-display);letter-spacing:-3px}
+.hero p{font:400 20px/30px var(--font-serif);margin-bottom:var(--space-3)}
+.btn{font:700 14px/16px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:16px 24px;min-height:48px;border:var(--stroke-heavy) solid var(--rule);background:var(--ink);color:var(--ground);box-shadow:4px 4px 0 var(--ground);cursor:pointer}
+.btn:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+h2{font:400 36px/40px var(--font-display);letter-spacing:-.5px;border-top:var(--stroke-block) solid var(--rule);padding-top:var(--space-3);margin-bottom:var(--space-4)}
+section{margin-bottom:var(--space-6)}
+.tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
+.tr{background:var(--surface);border:var(--stroke-heavy) solid var(--rule);box-shadow:var(--shadow-hard);padding:var(--space-4);display:flex;flex-direction:column}
+.tr .n{font:400 64px/56px var(--font-display);color:var(--red-text);letter-spacing:-2px;margin-bottom:var(--space-2)}
+.tr h3{font:400 26px/30px var(--font-display);margin-bottom:var(--space-2)}
+.tr p{font:400 16px/26px var(--font-serif);margin-bottom:var(--space-3)}
+.tr ul{list-style:none;padding:0;margin-top:auto}
+.tr li{font:400 13px/20px var(--font-mono);padding:6px 0;border-top:var(--stroke-hair) solid var(--rule)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);border:var(--stroke-heavy) solid var(--rule);background:var(--surface)}
+.s{padding:var(--space-3);border-left:var(--stroke-heavy) solid var(--rule)}
+.s:first-child{border-left:0}
+.s .num{font:400 36px/36px var(--font-display)}
+.s .k{margin:var(--space-2) 0 var(--space-1)}
+.s p{font:400 14px/22px var(--font-serif)}
+.s .t{font:700 12px/16px var(--font-mono);color:var(--red-text);margin-top:var(--space-2)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
+.wanted{display:grid;gap:var(--space-3)}
+.w{background:var(--surface);border:var(--stroke-heavy) solid var(--rule);padding:var(--space-3);display:grid;grid-template-columns:1fr auto;gap:var(--space-3);align-items:center}
+.w h4{font:400 20px/24px var(--font-display)}
+.w .m{font:400 12px/18px var(--font-mono);color:var(--ink-muted);margin-top:var(--space-1)}
+.claim{font:700 12px/14px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:10px 14px;border:var(--stroke-rule) solid var(--rule);background:var(--mark);color:var(--on-mark);cursor:pointer}
+.claim:hover{background:var(--ink);color:var(--ground)}
+.claim:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+.get{list-style:none;padding:0}
+.get li{padding:var(--space-3) 0;border-top:var(--stroke-hair) solid var(--rule);font:400 17px/26px var(--font-serif)}
+.get li b{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;display:block;margin-bottom:2px}
+form{background:var(--surface);border:var(--stroke-heavy) solid var(--rule);box-shadow:var(--shadow-hard);padding:var(--space-4);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+label{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;display:block;margin-bottom:var(--space-1)}
+input,select,textarea{width:100%;font:400 15px/22px var(--font-mono);padding:12px;border:var(--stroke-heavy) solid var(--rule);background:var(--ground);color:var(--ink)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid var(--focus);outline-offset:2px}
+.full{grid-column:1/-1}
+.help{font:400 12px/18px var(--font-mono);color:var(--ink-muted);margin-top:4px}
+.rad{border:var(--stroke-heavy) solid var(--rule);background:var(--ground);padding:var(--space-3)}
+.rad legend{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;padding:0 6px}
+.rad label{display:flex;gap:var(--space-2);align-items:center;font:400 15px/22px var(--font-serif);letter-spacing:0;text-transform:none;margin:var(--space-2) 0}
+.rad input{width:22px;height:22px;flex:none}
+.chk{display:flex;gap:var(--space-2);align-items:flex-start;font:400 14px/22px var(--font-serif)}
+.chk input{width:24px;height:24px;flex:none}
+.dash{border:var(--stroke-heavy) solid var(--rule);background:var(--slab);padding:var(--space-4)}
+.dash .k{margin-bottom:var(--space-3)}
+.pipe{display:flex;gap:0}
+.pipe span{flex:1;font:700 11px/14px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:10px 6px;border:var(--stroke-rule) solid var(--rule);background:var(--surface);text-align:center;margin-left:-2px}
+.pipe span.done{background:var(--ink);color:var(--ground)}.pipe span.now{background:var(--mark);color:var(--on-mark)}
+.rights{background:var(--ink);color:var(--ground);border:var(--stroke-heavy) solid var(--rule);padding:var(--space-4);margin-top:var(--space-4)}
+.rights p{font:400 14px/22px var(--font-mono)}
+.sample{font:400 12px/16px var(--font-mono);color:var(--ink-muted);margin-top:var(--space-4)}
+</style></head><body>
+<div class="hero"><h1>Write for Erga Omnes.</h1><div><p>You keep your copyright and you can publish anywhere else. We edit, check and credit every piece. First time writing? Start here.</p><button class="btn">Pitch a piece</button></div></div>
+
+<section><h2>Three ways in</h2>
+<div class="tracks">
+  <div class="tr"><div class="n">01</div><h3>Your first piece</h3><p>For new writers. Short, edited with a mentor, and published with your name and bio.</p><ul><li>700 to 1,000 words</li><li>Mentor assigned</li><li>Reply in 5 days</li></ul></div>
+  <div class="tr"><div class="n">02</div><h3>Regular contributor</h3><p>For writers with a published piece. Pitch any time, claim a wanted topic, write one a month or whenever you like.</p><ul><li>700 to 1,500 words</li><li>Direct line to a section editor</li><li>Portfolio page</li></ul></div>
+  <div class="tr"><div class="n">03</div><h3>Paper author</h3><p>For longer work. Two student reviewers, a revision round and a permanent citation.</p><ul><li>4,000 words and up</li><li>Peer review, credited</li><li>PDF and citation export</li></ul></div>
+</div></section>
+
+<section><h2>How it works</h2>
+<div class="steps">
+  <div class="s"><div class="num">1</div><div class="k">Pitch</div><p>Send 100 words: your angle and your sources.</p><div class="t">You: 10 min</div></div>
+  <div class="s"><div class="num">2</div><div class="k">Reply</div><p>An editor answers yes, not yet, or try this angle.</p><div class="t">Us: within 5 days</div></div>
+  <div class="s"><div class="num">3</div><div class="k">Draft</div><p>Write with the template and style guide. A mentor is on call.</p><div class="t">You: 2 weeks</div></div>
+  <div class="s"><div class="num">4</div><div class="k">Edit and check</div><p>Edit, fact-check against primary sources, second read.</p><div class="t">Us: 1 week</div></div>
+  <div class="s"><div class="num">5</div><div class="k">Publish</div><p>Scheduled, shared, and added to your portfolio page.</p><div class="t">Us: on your date</div></div>
+</div></section>
+
+<section><div class="cols">
+  <div><h2>Topics we want</h2><div class="wanted">
+    <div class="w"><div><h4>Placeholder wanted topic</h4><div class="m">Law Explained / 900 words / by 12 JAN</div></div><button class="claim">Claim</button></div>
+    <div class="w"><div><h4>Placeholder wanted topic</h4><div class="m">Ideas / 1,200 words / by 19 JAN</div></div><button class="claim">Claim</button></div>
+    <div class="w"><div><h4>Placeholder wanted topic</h4><div class="m">Action / Guide / by 26 JAN</div></div><button class="claim">Claim</button></div>
+  </div></div>
+  <div><h2>What you get</h2><ul class="get">
+    <li><b>A byline and bio</b>On every piece and on your own author page.</li>
+    <li><b>Your rights</b>You keep copyright. Our licence is non-exclusive.</li>
+    <li><b>A mentor</b>An editor on your first piece and a monthly writing workshop.</li>
+    <li><b>Recognition</b>A certificate after three pieces, a reference letter on request, and the annual best-of issue.</li>
+    <li><b>Your numbers</b>A private dashboard of reads and shares.</li>
+  </ul></div>
+</div></section>
+
+<section><h2>Send your pitch</h2>
+<form onsubmit="return false">
+  <div><label for="n">Name</label><input id="n" placeholder="Your name"></div>
+  <div><label for="e">Email</label><input id="e" type="email" placeholder="you@example.com"></div>
+  <div><label for="tk">Track</label><select id="tk"><option>Your first piece</option><option>Regular contributor</option><option>Paper author</option></select></div>
+  <div><label for="s">Section</label><select id="s"><option>Law Explained</option><option>Ideas</option><option>Power and Politics</option><option>Action</option></select></div>
+  <fieldset class="full rad"><legend>How should we credit you?</legend><label><input type="radio" name="cr" checked>My real name</label><label><input type="radio" name="cr">A pen name</label><label><input type="radio" name="cr">Anonymous contributor</label><div class="help">You can change this until your piece is published. The editors still need to know who you are; only the Editor-in-Chief and admins can see it.</div></fieldset>
+  <div class="full"><label for="t">Working title</label><input id="t" placeholder="A claim, not a topic"></div>
+  <div class="full"><label for="p">Your pitch</label><textarea id="p" rows="4" placeholder="Your angle and the sources you will use"></textarea><div class="help">100 words is plenty. Not sure? Send it anyway.</div></div>
+  <div class="full chk"><input type="checkbox" id="r"><label for="r" style="font:400 14px/22px var(--font-serif);letter-spacing:0;text-transform:none">I understand I keep my copyright and give Erga Omnes a non-exclusive licence to publish my work.</label></div>
+  <div class="full"><button class="btn" style="box-shadow:var(--shadow-hard-sm)">Send pitch</button></div>
+</form>
+<div class="dash" style="margin-top:var(--space-4)"><div class="k">After you send it: your pitch tracker</div><div class="pipe"><span class="done">Received</span><span class="done">In review</span><span class="now">Accepted</span><span>Draft due</span><span>Editing</span><span>Scheduled</span><span>Published</span></div></div>
+<div class="rights"><p>Your photo, name and bio appear only with your consent, and you can change or remove them at any time. We store your email to reply to you and for nothing else.</p></div>
+</section>
+<p class="sample">Sample layout. Wanted topics, timings and perks are placeholders to adjust before launch.</p>
+</body></html>

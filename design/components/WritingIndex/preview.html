@@ -1,0 +1,75 @@
+<!-- @dsCard group="Writing" height=1180 width=1200 subtitle="Writing page: Articles and Papers tabs, filters, search" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);width:1200px;padding:var(--space-5) 0 var(--space-6)}
+.k{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase}
+.head{border-top:var(--stroke-block) solid var(--rule);padding-top:var(--space-4);margin-bottom:var(--space-5);display:grid;grid-template-columns:1fr 360px;gap:var(--space-5);align-items:end}
+h1{font:400 80px/76px var(--font-display);letter-spacing:-2px}
+.lede{font:400 20px/30px var(--font-serif)}
+.tabs{display:flex;border:var(--stroke-heavy) solid var(--rule);width:max-content;margin-bottom:var(--space-4);box-shadow:var(--shadow-hard-sm)}
+.tab{font:700 14px/16px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:16px 28px;background:var(--surface);color:var(--ink);border:0;cursor:pointer;min-height:48px}
+.tab+.tab{border-left:var(--stroke-heavy) solid var(--rule)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--ground)}
+.tab:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+.tab small{font:400 12px/16px var(--font-mono);margin-left:8px;opacity:.9}
+.bar{display:flex;gap:var(--space-3);justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:var(--space-5)}
+.chips{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.chip{font:700 12px/14px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:10px 14px;border:var(--stroke-rule) solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+.chip:focus-visible,.search input:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+.search input{font:400 14px/20px var(--font-mono);padding:10px 14px;border:var(--stroke-heavy) solid var(--rule);background:var(--surface);color:var(--ink);width:280px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
+.card{background:var(--surface);border:var(--stroke-heavy) solid var(--rule);box-shadow:var(--shadow-hard);display:flex;flex-direction:column}
+.card .img{height:130px;border-bottom:var(--stroke-heavy) solid var(--rule);background:var(--slab)}
+.card .img.r{background:var(--red)}
+.in{padding:var(--space-4);border-top:var(--stroke-block) solid var(--rule)}
+.tag{display:inline-block;font:700 11px/14px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;padding:3px 6px;border:var(--stroke-rule) solid var(--rule);margin-bottom:var(--space-3)}
+.t-ex{background:var(--ink);color:var(--ground)}.t-an{background:var(--red);color:var(--on-red)}.t-op{background:var(--mark);color:var(--on-mark)}.t-gu{background:var(--slab)}
+h3{font:400 24px/28px var(--font-display);letter-spacing:-.5px;margin-bottom:var(--space-2)}
+.in p{font:400 15px/24px var(--font-serif);margin-bottom:var(--space-3)}
+.meta{font:400 13px/20px var(--font-mono);color:var(--ink-muted)}
+.paper{display:grid;grid-template-columns:140px 1fr 220px;gap:var(--space-4);padding:var(--space-4) 0;border-top:var(--stroke-heavy) solid var(--rule)}
+.paper:last-child{border-bottom:var(--stroke-heavy) solid var(--rule)}
+.paper .n{font:400 56px/50px var(--font-display);color:var(--red-text);letter-spacing:-2px}
+.paper h3{font-size:30px;line-height:34px}
+.paper .abs{font:400 16px/26px var(--font-serif);margin:var(--space-2) 0 var(--space-3);max-width:620px}
+.kw{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.kw span{font:400 12px/16px var(--font-mono);border:var(--stroke-hair) solid var(--rule);padding:2px 6px;background:var(--surface)}
+.side{border-left:var(--stroke-heavy) solid var(--rule);padding-left:var(--space-3)}
+.st{font:700 12px/16px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;padding:4px 8px;border:var(--stroke-rule) solid var(--rule);display:inline-block;margin-bottom:var(--space-2)}
+.st.pub{background:var(--ink);color:var(--ground)}.st.rev{background:var(--mark);color:var(--on-mark)}
+.lnk{font:700 12px/16px var(--font-mono);letter-spacing:1px;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:var(--stroke-rule) solid var(--rule);display:inline-block;margin:var(--space-1) 0}
+.lnk:hover{background:var(--mark);color:var(--on-mark)}
+.pipe{margin-top:var(--space-5);border:var(--stroke-heavy) solid var(--rule);background:var(--slab);padding:var(--space-4)}
+.pipe .k{margin-bottom:var(--space-2)}
+.pipe p{font:400 15px/24px var(--font-serif)}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="head"><h1>Writing</h1><p class="lede">Short pieces every week, and longer papers that have been through peer review. Both are checked against primary sources.</p></div>
+
+<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-t="a">Articles<small>148</small></button><button class="tab" role="tab" aria-selected="false" data-t="p">Papers<small>12</small></button></div>
+<div class="bar"><div class="chips"><button class="chip" aria-pressed="true">All</button><button class="chip" aria-pressed="false">Law Explained</button><button class="chip" aria-pressed="false">Ideas</button><button class="chip" aria-pressed="false">Power and Politics</button><button class="chip" aria-pressed="false">Action</button></div><div class="search"><input type="search" placeholder="Search titles, terms, citations" aria-label="Search writing"></div></div>
+
+<div id="a">
+  <div class="grid">
+    <article class="card"><div class="img r"></div><div class="in"><span class="tag t-an">Analysis</span><h3>Placeholder article title that states a claim</h3><p>A one or two sentence dek that says what the reader will learn.</p><div class="meta">08 DEC 2026 / 7 MIN</div></div></article>
+    <article class="card"><div class="img"></div><div class="in"><span class="tag t-ex">Explainer</span><h3>Placeholder article title</h3><p>A one or two sentence dek that says what the reader will learn.</p><div class="meta">01 DEC 2026 / 5 MIN</div></div></article>
+    <article class="card"><div class="img"></div><div class="in"><span class="tag t-op">Opinion</span><h3>Placeholder article title</h3><p>A one or two sentence dek that says what the reader will learn.</p><div class="meta">24 NOV 2026 / 6 MIN</div></div></article>
+  </div>
+</div>
+
+<div id="p" hidden>
+  <div class="paper"><div class="n">12</div><div><div class="k" style="color:var(--ink-muted)">Paper / International Law</div><h3>Placeholder paper title that names its question</h3><div class="meta">Author One, Author Two</div><p class="abs">Placeholder abstract of about forty words: the question, the method, the main finding and why it matters to a reader who has not seen the paper.</p><div class="kw"><span>erga omnes</span><span>standing</span><span>ICJ</span></div></div><div class="side"><span class="st pub">Published</span><div class="meta">08 DEC 2026 / v2<br>6,800 words / 2 reviewers</div><a class="lnk" href="#">Read</a><br><a class="lnk" href="#">PDF</a></div></div>
+  <div class="paper"><div class="n">11</div><div><div class="k" style="color:var(--ink-muted)">Paper / Legal Philosophy</div><h3>Placeholder paper title that names its question</h3><div class="meta">Author Three</div><p class="abs">Placeholder abstract of about forty words: the question, the method, the main finding and why it matters to a reader who has not seen the paper.</p><div class="kw"><span>legitimacy</span><span>positivism</span></div></div><div class="side"><span class="st pub">Published</span><div class="meta">17 NOV 2026 / v1<br>5,200 words / 2 reviewers</div><a class="lnk" href="#">Read</a><br><a class="lnk" href="#">PDF</a></div></div>
+  <div class="paper"><div class="n">13</div><div><div class="k" style="color:var(--ink-muted)">Paper / Politics</div><h3>Placeholder paper title in review</h3><div class="meta">Author Four</div><p class="abs">Papers under review are listed so authors and readers can see the pipeline. Only the abstract is public.</p></div><div class="side"><span class="st rev">Under review</span><div class="meta">Submitted 02 DEC 2026<br>Reviewers assigned</div></div></div>
+</div>
+
+<div class="pipe"><div class="k">How papers are published</div><p>Submitted, under review by two student reviewers, revised, then published with reviewer credit. Every status change is dated and public.</p></div>
+<script>
+var tabs=document.querySelectorAll('.tab');
+tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});document.getElementById('a').hidden=b.dataset.t!=='a';document.getElementById('p').hidden=b.dataset.t!=='p';});});
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')})})});
+</script>
+</body></html>

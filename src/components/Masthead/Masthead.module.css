@@ -1,0 +1,83 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--stroke-heavy) solid var(--rule);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font: 400 28px/1 var(--font-display);
+  letter-spacing: -1px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.nav a {
+  padding: var(--space-2);
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  border: var(--stroke-rule) solid transparent;
+}
+.nav a:hover { background: var(--ink); color: var(--ground); }
+.nav a[aria-current="page"] { background: var(--mark); color: var(--on-mark); border-color: var(--rule); }
+
+.ticker {
+  position: relative;
+  background: var(--ink);
+  color: var(--ground);
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: var(--stroke-heavy) solid var(--rule);
+}
+.track {
+  display: flex;
+  width: max-content;
+  padding: var(--space-2) 0;
+  font: var(--text-caption);
+  animation: tick var(--ticker-duration) linear infinite;
+}
+.half { display: flex; flex-shrink: 0; min-width: 100vw; }
+.item { margin-right: var(--space-5); color: inherit; text-decoration: none; }
+a.item:hover { text-decoration: underline; }
+.item b { color: var(--mark); font-weight: 700; margin-right: var(--space-2); }
+
+.ticker:hover .track,
+.ticker:focus-within .track,
+.ticker[data-paused="true"] .track { animation-play-state: paused; }
+
+.pause {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  padding: 0 var(--space-3);
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--ground);
+  border: 0;
+  border-left: var(--stroke-rule) solid var(--ground);
+  border-radius: var(--radius-none);
+  cursor: pointer;
+}
+.pause:hover { background: var(--mark); color: var(--on-mark); }
+.pause:focus-visible { outline-color: var(--mark); outline-offset: calc(-1 * var(--stroke-heavy)); }
+
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Reduced motion: no animation; the band scrolls by hand and the duplicate half is dropped. */
+@media (prefers-reduced-motion: reduce) {
+  .ticker { overflow-x: auto; }
+  .track { animation: none; }
+  .half[aria-hidden="true"] { display: none; }
+  .pause { display: none; }
+}

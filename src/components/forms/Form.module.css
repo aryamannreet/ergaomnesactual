@@ -1,0 +1,40 @@
+/* Form kit. Inputs: stroke-heavy border, square corners, 4px focus outline from base.css. Values from tokens only. */
+.form { display: grid; gap: var(--space-4); max-width: 720px; }
+.field { display: grid; gap: var(--space-2); border: 0; padding: 0; min-width: 0; }
+.label, .legend { font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink); padding: 0; }
+.req { color: var(--red-text); margin-left: var(--space-1); }
+.hint { font: var(--text-caption); letter-spacing: var(--tracking-caption); color: var(--ink-muted); }
+.input, .area, .select {
+  width: 100%; min-height: 48px; padding: var(--space-2) var(--space-3);
+  font: var(--text-body); color: var(--ink); background: var(--surface);
+  border: var(--stroke-heavy) solid var(--rule); border-radius: var(--radius-none);
+}
+.area { min-height: 160px; resize: vertical; }
+.input[aria-invalid="true"], .area[aria-invalid="true"], .select[aria-invalid="true"] { border-color: var(--red-text); box-shadow: var(--shadow-hard-sm); }
+.error { font: var(--text-body-small); color: var(--red-text); font-weight: 700; }
+.counter { font: var(--text-caption); letter-spacing: var(--tracking-caption); color: var(--ink-muted); }
+.counter[data-over="true"] { color: var(--red-text); font-weight: 700; }
+
+.radios { display: grid; gap: var(--space-3); }
+.radio { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; padding: var(--space-3); background: var(--surface); border: var(--stroke-heavy) solid var(--rule); cursor: pointer; }
+.radio:has(input:checked) { background: var(--ink); color: var(--ground); box-shadow: var(--shadow-hard-sm); }
+.radio:has(input:focus-visible) { outline: var(--stroke-heavy) solid var(--focus); outline-offset: var(--stroke-heavy); }
+.radio input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--red); }
+.radioTitle { font: var(--text-h4); letter-spacing: var(--tracking-h4); }
+.radioText { font: var(--text-body-small); margin-top: var(--space-1); }
+
+.check { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; font: var(--text-body-small); }
+.check input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--red); }
+
+.summary { border: var(--stroke-heavy) solid var(--rule); background: var(--surface); padding: var(--space-3) var(--space-4); box-shadow: var(--shadow-hard-sm); }
+.summary h2 { font: var(--text-h4); letter-spacing: var(--tracking-h4); margin-bottom: var(--space-2); }
+.summary ul { margin: 0; padding-left: var(--space-4); }
+.summary a { color: var(--red-text); }
+.success { border: var(--stroke-heavy) solid var(--rule); background: var(--surface); padding: var(--space-4); box-shadow: var(--shadow-hard); display: grid; gap: var(--space-3); max-width: 720px; }
+.success h2 { font: var(--text-h2); letter-spacing: var(--tracking-h2); }
+.linkBox { font: var(--text-cite); letter-spacing: var(--tracking-cite); word-break: break-all; padding: var(--space-3); background: var(--slab); border: var(--stroke-rule) solid var(--rule); }
+
+/* Honeypot: off-screen but not display:none, so simple bots still fill it. Hidden from assistive tech. */
+.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.legalNote { font: var(--text-caption); letter-spacing: var(--tracking-caption); color: var(--ink-muted); max-width: 720px; }

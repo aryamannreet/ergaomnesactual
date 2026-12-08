@@ -1,0 +1,14 @@
+.tag {
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  border: var(--stroke-rule) solid var(--rule);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-hard-sm);
+}
+.explainer { background: var(--ink); color: var(--ground); }
+.analysis { background: var(--red); color: var(--on-red); }
+.opinion { background: var(--mark); color: var(--on-mark); }
+.guide { background: var(--slab); color: var(--ink); }

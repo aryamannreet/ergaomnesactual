@@ -1,0 +1,27 @@
+/* Reading text. Each row is one paragraph (or list, quote, table) with its margin notes beside it. */
+.article, .plain { min-width: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 640px) minmax(240px, 320px); column-gap: var(--space-5); align-items: start; margin-bottom: var(--space-4); }
+.text { min-width: 0; font: var(--text-body); letter-spacing: var(--tracking-body); }
+.margin { min-width: 0; padding-top: 2px; }
+.text > * + *, .plain > * + * { margin-top: var(--space-3); }
+.plain > div + div { margin-top: var(--space-3); }
+
+.text p, .plain p { max-width: 66ch; }
+.text ul, .text ol, .plain ul, .plain ol { padding-left: var(--space-4); max-width: 66ch; }
+.text li + li, .plain li + li { margin-top: var(--space-2); }
+.text a:not([data-linkkey]), .plain a { color: var(--red-text); }
+.text a:not([data-linkkey]):hover, .plain a:hover { background: var(--mark); color: var(--on-mark); }
+
+.heading { font: var(--text-h2); letter-spacing: var(--tracking-h2); margin-top: var(--space-5); scroll-margin-top: var(--space-5); }
+h3.heading { font: var(--text-h3); letter-spacing: var(--tracking-h3); margin-top: var(--space-4); }
+.quote { border-left: var(--stroke-block) solid var(--rule); padding-left: var(--space-4); font-style: italic; }
+
+.tableWrap { overflow-x: auto; border: var(--stroke-heavy) solid var(--rule); background: var(--surface); }
+.table { width: 100%; border-collapse: collapse; font: var(--text-body-small); }
+.table caption { text-align: left; padding: var(--space-2) var(--space-3); font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; border-bottom: var(--stroke-rule) solid var(--rule); }
+.table th, .table td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: var(--stroke-hair) solid var(--rule); }
+.table th { font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; background: var(--slab); }
+
+@media (max-width: 999px) {
+  .row { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+}

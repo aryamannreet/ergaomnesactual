@@ -1,0 +1,45 @@
+.figure { margin: 0; }
+.frame {
+  position: relative;
+  overflow: hidden;
+  border: var(--stroke-heavy) solid var(--rule);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-hard-sm);
+  background: var(--slab);
+}
+.frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.frameless { border: 0; box-shadow: none; }
+
+.hero { aspect-ratio: 1.91 / 1; }
+.card { aspect-ratio: 4 / 3; }
+.portrait { aspect-ratio: 4 / 5; }
+.square { aspect-ratio: 1 / 1; }
+
+.mono img, .halftone img, .red img, .mark img { filter: grayscale(1) contrast(1.35) brightness(0.95); }
+
+.halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  background: radial-gradient(circle, var(--rule) 1.2px, transparent 1.6px) 0 0 / 6px 6px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.red { background: var(--red); }
+.red img { mix-blend-mode: multiply; }
+.mark::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 12%;
+  height: 28%;
+  background: var(--mark);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Typographic fallback: no image, so a slab block with the headline in display type. */
+.typographic { display: grid; place-items: end start; padding: var(--space-3); background: var(--slab); }
+.fallbackText { font: var(--text-h3); letter-spacing: var(--tracking-h3); color: var(--ink); overflow-wrap: anywhere; }
+
+.credit { margin-top: var(--space-2); font: var(--text-caption); letter-spacing: var(--tracking-caption); color: var(--ink-muted); }

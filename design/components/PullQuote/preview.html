@@ -1,0 +1,15 @@
+<!-- @dsCard group="Editorial" height=330 subtitle="One quote, one highlight" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);padding:var(--space-5) var(--space-4)}
+.q{max-width:720px;border-top:var(--stroke-block) solid var(--rule);padding-top:var(--space-4)}
+blockquote{font:italic 700 40px/44px var(--font-serif);letter-spacing:-.5px;color:var(--ink)}
+.hl{background:linear-gradient(var(--mark),var(--mark)) 0 100%/0% 100% no-repeat;background-color:transparent;color:var(--ink);padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;animation:wipe 720ms steps(16,end) .3s forwards}
+cite{display:block;margin-top:var(--space-3);font:400 14px/22px var(--font-mono);font-style:normal;color:var(--ink-muted);text-transform:uppercase;letter-spacing:1px}
+@keyframes wipe{to{background-size:100% 100%;color:var(--on-mark)}}
+@media (prefers-reduced-motion:reduce){.hl{animation:none;background-size:100% 100%;color:var(--on-mark)}}
+</style></head><body>
+<div class="q"><blockquote>International law is only as strong as <span class="hl">the people willing to cite it</span>.</blockquote><cite>Placeholder author / Article title</cite></div>
+</body></html>

@@ -1,0 +1,14 @@
+.q { margin: var(--space-5) 0; padding-top: var(--space-4); border-top: var(--stroke-block) solid var(--rule); max-width: 720px; }
+.text { font: var(--text-pull-quote); letter-spacing: var(--tracking-pull-quote); color: var(--ink); }
+/* Highlighter wipe: 720ms in 16 steps. The text is readable before and after (motion.md). */
+.hl {
+  background: linear-gradient(var(--mark), var(--mark)) 0 100% / 0% 100% no-repeat;
+  color: var(--ink);
+  padding: 0 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: wipe 720ms steps(16, end) 300ms forwards;
+}
+.cite { margin-top: var(--space-3); font: var(--text-cite); letter-spacing: var(--tracking-cite); text-transform: uppercase; color: var(--ink-muted); font-style: normal; }
+@keyframes wipe { to { background-size: 100% 100%; color: var(--on-mark); } }
+@media (prefers-reduced-motion: reduce) { .hl { animation: none; background-size: 100% 100%; color: var(--on-mark); } }
