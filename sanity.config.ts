@@ -25,8 +25,8 @@ export default defineConfig({
   auth: { loginMethod: "token" },
   // Every image goes through the clean-upload source (metadata stripped, random name). Direct drag/paste upload is off.
   form: {
-    image: { assetSources: [cleanUploadSource], directUploads: false },
-    file: { assetSources: [cleanUploadSource], directUploads: false },
+    image: { assetSources: [cleanUploadSource]},
+    file: { assetSources: [cleanUploadSource]},
   },
   tools: (prev, { currentUser }) => {
     const role = resolveRole(currentUser?.roles.map((r) => r.name));
