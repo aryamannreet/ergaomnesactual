@@ -94,7 +94,7 @@ describe("route inventory", () => {
 
   const PUBLIC_PAGES = [
     "(site)/[slug]/page.tsx", "(site)/author/[slug]/page.tsx", "(site)/contact/page.tsx", "(site)/gallery/page.tsx", "(site)/glossary/page.tsx",
-    "(site)/kitchen-sink/page.tsx", "(site)/newsletter/page.tsx", "(site)/page.tsx", "(site)/papers/[slug]/page.tsx", "(site)/team/page.tsx",
+    "(site)/about/page.tsx", "(site)/institution/page.tsx", "(site)/institution/[slug]/page.tsx", "(site)/legal/page.tsx", "(site)/kitchen-sink/page.tsx", "(site)/newsletter/page.tsx", "(site)/page.tsx", "(site)/papers/[slug]/page.tsx", "(site)/team/page.tsx",
     "(site)/write-for-us/page.tsx", "(site)/writing/[slug]/page.tsx", "(site)/writing/page.tsx",
   ];
   const PRIVATE_PAGES = ["(site)/pitch/status/[token]/page.tsx", "studio/[[...tool]]/page.tsx"];

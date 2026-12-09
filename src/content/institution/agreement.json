@@ -1,0 +1,222 @@
+{
+ "intro": [
+  {
+   "k": "p",
+   "text": "Publisher: [Full legal name and details of publisher operating as Erga Omnes]"
+  },
+  {
+   "k": "p",
+   "text": "Contributor or authorised rights holder: [Details recorded under the applicable confidentiality arrangements]"
+  },
+  {
+   "k": "p",
+   "text": "Work: [Title and manuscript reference]"
+  },
+  {
+   "k": "p",
+   "text": "Publication category: [Article / Paper / Magazine / Creative Work]"
+  }
+ ],
+ "parts": [
+  {
+   "articles": [
+    {
+     "num": "1",
+     "title": "Ownership",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The Contributor retains all copyright and intellectual property rights lawfully held in the Work. This Agreement does not constitute an assignment of copyright."
+      }
+     ]
+    },
+    {
+     "num": "2",
+     "title": "Publication licence",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The Contributor grants the Publisher a non-exclusive, worldwide, royalty-free licence, for the applicable term of copyright, subject to Clause 8, to reproduce, publish, distribute, communicate and archive the approved Work through the following agreed formats:"
+      },
+      {
+       "k": "p",
+       "text": "[Specify website, digital magazine, physical magazine, newsletter and other authorised formats.]"
+      },
+      {
+       "k": "p",
+       "text": "The Publisher may use reasonable excerpts of the Work to promote the publication and may authorise necessary technical service providers to facilitate these activities."
+      }
+     ]
+    },
+    {
+     "num": "3",
+     "title": "First publication",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Any first-publication commitment or temporary exclusivity arrangement shall be expressly recorded below."
+      },
+      {
+       "k": "p",
+       "text": "[None, unless separately agreed.]"
+      }
+     ]
+    },
+    {
+     "num": "4",
+     "title": "Attribution",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The Publisher shall attribute the Work according to the Contributor's approved publication identity."
+      },
+      {
+       "k": "p",
+       "text": "[Named / Pseudonymous / Anonymous / Collective]"
+      },
+      {
+       "k": "p",
+       "text": "Approved public attribution: [Insert]"
+      }
+     ]
+    },
+    {
+     "num": "5",
+     "title": "Editorial amendments",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The Publisher may undertake ordinary copyediting and formatting."
+      },
+      {
+       "k": "p",
+       "text": "Material changes to the Work's argument, conclusions or creative intention require the Contributor's approval before publication."
+      }
+     ]
+    },
+    {
+     "num": "6",
+     "title": "Contributor declarations",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The Contributor confirms, to the best of their knowledge, that:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "They possess the authority necessary to grant the agreed publication rights.",
+        "Relevant co-authors and rights holders have authorised publication.",
+        "Material third-party content and applicable permissions have been disclosed.",
+        "Relevant prior publication and conflicting contractual commitments have been disclosed.",
+        "The Work does not knowingly contain fabricated evidence or plagiarised material."
+       ]
+      }
+     ]
+    },
+    {
+     "num": "7",
+     "title": "Compensation",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "No royalty or monetary compensation is payable under this Agreement unless expressly specified below."
+      },
+      {
+       "k": "p",
+       "text": "[Insert agreed compensation, if applicable.]"
+      }
+     ]
+    },
+    {
+     "num": "8",
+     "title": "Withdrawal and termination",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The Contributor may withdraw the Work before publication."
+      },
+      {
+       "k": "p",
+       "text": "If the Work is not published within twelve months of acceptance, the licence shall terminate unless the parties agree otherwise in writing."
+      },
+      {
+       "k": "p",
+       "text": "Following publication, the Contributor may request removal or termination of the licence. Such requests shall be assessed in accordance with the Copyright Policy, applicable law and any separately agreed termination conditions."
+      },
+      {
+       "k": "p",
+       "text": "The parties may terminate or modify the licence by mutual written agreement."
+      },
+      {
+       "k": "p",
+       "text": "Previously lawfully distributed physical copies shall not ordinarily be subject to recall."
+      }
+     ]
+    },
+    {
+     "num": "9",
+     "title": "Additional exploitation",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Translation, substantive adaptation, commercial syndication, licensing for AI training and other uses exceeding the expressly agreed publication rights require separate authorisation."
+      }
+     ]
+    },
+    {
+     "num": "10",
+     "title": "Confidentiality",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Where anonymous or pseudonymous publication has been agreed, the Publisher shall handle identifying information in accordance with the applicable confidentiality arrangements and legal obligations."
+      },
+      {
+       "k": "p",
+       "text": "Absolute anonymity is not guaranteed."
+      }
+     ]
+    },
+    {
+     "num": "11",
+     "title": "Editorial independence",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The Publisher retains discretion over whether to publish the Work and may correct, retract or remove it in accordance with applicable editorial policies and law."
+      }
+     ]
+    },
+    {
+     "num": "12",
+     "title": "Governing law",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "[Applicable law and dispute resolution arrangements to be established following legal review.]"
+      }
+     ]
+    },
+    {
+     "num": "13",
+     "title": "Acceptance",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The parties confirm their agreement to the terms above."
+      },
+      {
+       "k": "sign",
+       "lines": [
+        "Contributor or authorised rights holder",
+        "Authorised representative of Publisher",
+        "Date"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

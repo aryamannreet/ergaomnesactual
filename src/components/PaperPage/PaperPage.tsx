@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InstrumentLinks } from "../../components/Institution/InstrumentLinks";
 import type { PaperView } from "../../lib/content/repo";
 import { headingsOf } from "../../lib/content/logic";
 import { toBibtex, toPlain, toRis } from "../../lib/content/cite-export";
@@ -134,6 +135,8 @@ export function PaperPage({ paper: p, siteName, t }: { paper: PaperView; siteNam
                 </div>
               ))}
             </section>
+
+            <InstrumentLinks slugs={["publication", "ethics"]} heading={t("institution.links.paper.heading")} text={t("institution.links.paper.text")} />
 
             <section className={styles.section} aria-labelledby="pauthor-h">
               <h2 id="pauthor-h" className={styles.sectionHead}>{t("article.about")}</h2>

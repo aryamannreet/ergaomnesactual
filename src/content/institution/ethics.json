@@ -1,0 +1,1191 @@
+{
+ "intro": [],
+ "parts": [
+  {
+   "num": "I",
+   "title": "Foundational principles",
+   "articles": [
+    {
+     "num": "1",
+     "title": "Purpose",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "This instrument establishes the ethical standards governing intellectual production, research, authorship, editorial assessment and publication within Erga Omnes."
+      }
+     ]
+    },
+    {
+     "num": "2",
+     "title": "Intellectual Integrity",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Contributors and institutional members shall uphold the principles of:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Honesty in intellectual representation;"
+        },
+        {
+         "n": "2",
+         "text": "Accuracy in the presentation of evidence;"
+        },
+        {
+         "n": "3",
+         "text": "Transparency concerning material limitations;"
+        },
+        {
+         "n": "4",
+         "text": "Appropriate recognition of intellectual contributions;"
+        },
+        {
+         "n": "5",
+         "text": "Accountability for published work;"
+        },
+        {
+         "n": "6",
+         "text": "Respect for the rights and welfare of affected individuals."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "3",
+     "title": "Distinction Between Error and Misconduct",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Honest intellectual error, methodological disagreement and reasonable differences of interpretation shall not independently constitute misconduct."
+        },
+        {
+         "n": "2",
+         "text": "Ethical determinations shall consider the nature, gravity, circumstances and consequences of the relevant conduct."
+        },
+        {
+         "n": "3",
+         "text": "Deliberate deception, reckless disregard for accuracy and repeated material negligence may constitute misconduct."
+        },
+        {
+         "n": "4",
+         "text": "Corrective measures shall remain distinct from disciplinary sanctions."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "II",
+   "title": "Originality and plagiarism",
+   "articles": [
+    {
+     "num": "4",
+     "title": "Original Intellectual Contribution",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Contributors shall accurately represent the originality of their work."
+        },
+        {
+         "n": "2",
+         "text": "Originality may arise through argument, interpretation, synthesis, investigation, methodology or creative expression."
+        },
+        {
+         "n": "3",
+         "text": "The absence of textual duplication shall not independently establish intellectual originality."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "5",
+     "title": "Plagiarism",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Plagiarism may include:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Unattributed reproduction of another person's expression;"
+        },
+        {
+         "n": "2",
+         "text": "Appropriation of identifiable original arguments or intellectual contributions;"
+        },
+        {
+         "n": "3",
+         "text": "Substantial paraphrasing without appropriate acknowledgement;"
+        },
+        {
+         "n": "4",
+         "text": "Unauthorised reproduction of research findings;"
+        },
+        {
+         "n": "5",
+         "text": "Misrepresentation of another person's creative work as one's own;"
+        },
+        {
+         "n": "6",
+         "text": "Concealment of the intellectual origin of material through translation or technological modification."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "6",
+     "title": "Prior Publication and Textual Reuse",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Contributors shall disclose material prior publication of submitted work."
+        },
+        {
+         "n": "2",
+         "text": "Reuse of one's own previously published material shall not automatically constitute misconduct."
+        },
+        {
+         "n": "3",
+         "text": "Undisclosed duplication may constitute misconduct where it materially misrepresents originality or violates existing publication obligations."
+        },
+        {
+         "n": "4",
+         "text": "Revised, expanded or translated versions of existing works may be considered where their relationship to earlier publications is appropriately disclosed."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "7",
+     "title": "Similarity Assessment",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Technological similarity assessment may assist editorial review."
+        },
+        {
+         "n": "2",
+         "text": "No numerical similarity threshold shall independently establish plagiarism."
+        },
+        {
+         "n": "3",
+         "text": "Editors shall examine the nature, context and attribution of identified similarities."
+        },
+        {
+         "n": "4",
+         "text": "Confidential submissions shall not be uploaded to unauthorised external assessment services."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "III",
+   "title": "Authorship and contributorship",
+   "articles": [
+    {
+     "num": "8",
+     "title": "Authorship",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Authorship shall ordinarily reflect substantive intellectual or creative contribution to the work. Relevant contributions may include:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Conceptualisation;"
+        },
+        {
+         "n": "2",
+         "text": "Research and investigation;"
+        },
+        {
+         "n": "3",
+         "text": "Methodological development;"
+        },
+        {
+         "n": "4",
+         "text": "Substantive analysis;"
+        },
+        {
+         "n": "5",
+         "text": "Original drafting;"
+        },
+        {
+         "n": "6",
+         "text": "Creative production;"
+        },
+        {
+         "n": "7",
+         "text": "Significant intellectual revision."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "9",
+     "title": "Improper Authorship",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution shall not knowingly accommodate:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Honorary authorship unsupported by substantive contribution;"
+        },
+        {
+         "n": "2",
+         "text": "Concealment of individuals whose contributions warrant authorship;"
+        },
+        {
+         "n": "3",
+         "text": "Coercive inclusion of institutional superiors;"
+        },
+        {
+         "n": "4",
+         "text": "Purchased or fraudulent authorship;"
+        },
+        {
+         "n": "5",
+         "text": "Misrepresentation of individual contributions to collaborative work."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "10",
+     "title": "Collaborative Contributions",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Co-authors shall agree upon authorship, attribution and publication arrangements before publication."
+        },
+        {
+         "n": "2",
+         "text": "Material disagreements concerning authorship shall be resolved before final authorisation."
+        },
+        {
+         "n": "3",
+         "text": "Editors may request a statement identifying individual contributions."
+        },
+        {
+         "n": "4",
+         "text": "Ordinary supervision, administrative assistance or copyediting shall not independently establish entitlement to authorship."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "IV",
+   "title": "Artificial intelligence",
+   "articles": [
+    {
+     "num": "11",
+     "title": "Human Intellectual Responsibility",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Artificial intelligence systems shall not be recognised as authors or co-authors."
+        },
+        {
+         "n": "2",
+         "text": "Human contributors shall retain responsibility for the accuracy, originality, legality and integrity of submitted work."
+        },
+        {
+         "n": "3",
+         "text": "Technological assistance shall not excuse fabricated evidence, inaccurate citations or intellectual misrepresentation."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "12",
+     "title": "Permissible Assistance",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Artificial intelligence may be used for purposes including:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Linguistic refinement;"
+        },
+        {
+         "n": "2",
+         "text": "Structural assistance;"
+        },
+        {
+         "n": "3",
+         "text": "Preliminary brainstorming;"
+        },
+        {
+         "n": "4",
+         "text": "Translation;"
+        },
+        {
+         "n": "5",
+         "text": "Programming assistance;"
+        },
+        {
+         "n": "6",
+         "text": "Research organisation;"
+        },
+        {
+         "n": "7",
+         "text": "Data analysis;"
+        },
+        {
+         "n": "8",
+         "text": "Creative experimentation."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Such use shall remain subject to appropriate verification, disclosure and intellectual responsibility."
+      }
+     ]
+    },
+    {
+     "num": "13",
+     "title": "Material AI Involvement",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Contributors shall disclose AI involvement where it materially affects the intellectual substance, methodology, evidence or creative production of the work."
+        },
+        {
+         "n": "2",
+         "text": "Routine spelling, grammatical and comparable technical assistance shall not ordinarily require disclosure."
+        },
+        {
+         "n": "3",
+         "text": "Contributors shall independently verify material factual claims, citations and analytical outputs generated through AI systems."
+        },
+        {
+         "n": "4",
+         "text": "AI-generated material shall not be represented as independently produced human work where that representation would materially mislead readers."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "14",
+     "title": "AI-Generated Contributions",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Works substantially generated through artificial intelligence may be declined where they lack meaningful human intellectual or creative contribution."
+        },
+        {
+         "n": "2",
+         "text": "The institution may consider AI-generated or AI-assisted works where technological generation itself constitutes an expressly identified subject, methodology or creative undertaking."
+        },
+        {
+         "n": "3",
+         "text": "Such works shall receive appropriate classification and disclosure."
+        },
+        {
+         "n": "4",
+         "text": "The institution shall not equate technological sophistication with intellectual originality."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "15",
+     "title": "AI Detection",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Automated AI-detection systems shall not constitute conclusive evidence of misconduct."
+        },
+        {
+         "n": "2",
+         "text": "No contributor shall be sanctioned solely on the basis of an AI-detection score."
+        },
+        {
+         "n": "3",
+         "text": "Where legitimate concerns arise, editors may request clarification, research materials, drafting records or other proportionate supporting information."
+        },
+        {
+         "n": "4",
+         "text": "Contributors shall receive a reasonable opportunity to respond."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "V",
+   "title": "Research integrity",
+   "articles": [
+    {
+     "num": "16",
+     "title": "Fabrication and Falsification",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Contributors shall not:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Invent research findings, sources or observations;"
+        },
+        {
+         "n": "2",
+         "text": "Manipulate data to produce materially misleading conclusions;"
+        },
+        {
+         "n": "3",
+         "text": "Fabricate interviews, quotations or testimony;"
+        },
+        {
+         "n": "4",
+         "text": "Present fictional evidence as documentary material;"
+        },
+        {
+         "n": "5",
+         "text": "Conceal material methodological limitations for deceptive purposes."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "17",
+     "title": "Methodological Transparency",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Research contributions shall disclose, where relevant:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Research questions and objectives;"
+        },
+        {
+         "n": "2",
+         "text": "Methodological approaches;"
+        },
+        {
+         "n": "3",
+         "text": "Sources and data;"
+        },
+        {
+         "n": "4",
+         "text": "Material assumptions;"
+        },
+        {
+         "n": "5",
+         "text": "Analytical procedures;"
+        },
+        {
+         "n": "6",
+         "text": "Significant limitations;"
+        },
+        {
+         "n": "7",
+         "text": "Relevant conflicts of interest."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Requirements shall be appropriate to the discipline and nature of the research."
+      }
+     ]
+    },
+    {
+     "num": "18",
+     "title": "Reproducibility and Verification",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Contributors should facilitate reasonable verification of their research."
+        },
+        {
+         "n": "2",
+         "text": "Editors may request supporting data, source materials, analytical records or relevant methodological documentation."
+        },
+        {
+         "n": "3",
+         "text": "Disclosure requirements shall account for privacy, confidentiality, safety, intellectual property and applicable legal restrictions."
+        },
+        {
+         "n": "4",
+         "text": "The inability to publicly disclose sensitive data shall not independently constitute misconduct."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "19",
+     "title": "Citation Integrity",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Citations shall accurately identify the sources relied upon."
+        },
+        {
+         "n": "2",
+         "text": "Contributors shall not knowingly cite nonexistent or materially misrepresented sources."
+        },
+        {
+         "n": "3",
+         "text": "Citation practices shall distinguish direct consultation from reliance upon secondary accounts where relevant."
+        },
+        {
+         "n": "4",
+         "text": "Citation manipulation intended to artificially enhance institutional or individual reputation shall be prohibited."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VI",
+   "title": "Research involving human participants",
+   "articles": [
+    {
+     "num": "20",
+     "title": "Consent and Welfare",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Research involving human participants shall appropriately address:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Informed and voluntary participation;"
+        },
+        {
+         "n": "2",
+         "text": "Privacy and confidentiality;"
+        },
+        {
+         "n": "3",
+         "text": "Foreseeable risks;"
+        },
+        {
+         "n": "4",
+         "text": "Responsible handling of personal information;"
+        },
+        {
+         "n": "5",
+         "text": "The rights and welfare of participants."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "21",
+     "title": "Vulnerable Participants",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Research involving children, vulnerable individuals or persons exposed to heightened personal risk shall receive enhanced ethical assessment."
+      },
+      {
+       "k": "p",
+       "text": "Appropriate consent, assent, guardian authorisation and independent ethical review shall be obtained where required."
+      }
+     ]
+    },
+    {
+     "num": "22",
+     "title": "Ethical Approval",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Contributors shall obtain formal ethical approval where required by applicable law, institutional rules or the nature of the research."
+        },
+        {
+         "n": "2",
+         "text": "Erga Omnes shall not represent ordinary editorial assessment as equivalent to formal research ethics approval."
+        },
+        {
+         "n": "3",
+         "text": "Research requiring ethical approval that was not appropriately obtained may be declined."
+        },
+        {
+         "n": "4",
+         "text": "The institution shall not establish a purported research ethics committee without the necessary competence, independence and procedural safeguards."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VII",
+   "title": "Visual and documentary integrity",
+   "articles": [
+    {
+     "num": "23",
+     "title": "Documentary Representation",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Documentary photographs, recordings and visual evidence shall not be materially manipulated in a manner that misrepresents their subject."
+        },
+        {
+         "n": "2",
+         "text": "Significant alterations shall be disclosed where relevant."
+        },
+        {
+         "n": "3",
+         "text": "Illustrative, fictional, reconstructed and synthetically generated material shall be appropriately distinguished from documentary evidence."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "24",
+     "title": "Dignity and Privacy",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The publication of identifiable individuals shall account for:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Applicable consent and privacy requirements;"
+        },
+        {
+         "n": "2",
+         "text": "Public interest;"
+        },
+        {
+         "n": "3",
+         "text": "Foreseeable personal harm;"
+        },
+        {
+         "n": "4",
+         "text": "The vulnerability of the individuals concerned;"
+        },
+        {
+         "n": "5",
+         "text": "The circumstances in which the material was obtained."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VIII",
+   "title": "Conflicts of interest",
+   "articles": [
+    {
+     "num": "25",
+     "title": "Contributor Disclosures",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Contributors shall disclose relationships, funding arrangements, affiliations or interests that may materially affect the interpretation of their work."
+      },
+      {
+       "k": "p",
+       "text": "The existence of a conflict shall not independently establish misconduct or require rejection."
+      }
+     ]
+    },
+    {
+     "num": "26",
+     "title": "Editorial Conflicts",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Editors and reviewers shall disclose material conflicts of interest."
+        },
+        {
+         "n": "2",
+         "text": "Conflicted individuals shall ordinarily recuse themselves from the relevant determination."
+        },
+        {
+         "n": "3",
+         "text": "Where recusal is impracticable, additional independent assessment shall be considered."
+        },
+        {
+         "n": "4",
+         "text": "Material conflicts shall be appropriately documented."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "IX",
+   "title": "Editorial misconduct",
+   "articles": [
+    {
+     "num": "27",
+     "title": "Prohibited Conduct",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Editorial misconduct may include:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Appropriation of unpublished intellectual work;"
+        },
+        {
+         "n": "2",
+         "text": "Unauthorised disclosure of contributor identities;"
+        },
+        {
+         "n": "3",
+         "text": "Deliberate ideological discrimination contrary to institutional standards;"
+        },
+        {
+         "n": "4",
+         "text": "Manipulation of review outcomes for personal advantage;"
+        },
+        {
+         "n": "5",
+         "text": "Coercive authorship demands;"
+        },
+        {
+         "n": "6",
+         "text": "Retaliation against contributors;"
+        },
+        {
+         "n": "7",
+         "text": "Fabrication of review reports;"
+        },
+        {
+         "n": "8",
+         "text": "Misrepresentation of the review process undertaken."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "28",
+     "title": "Reviewer Confidentiality",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Reviewers shall not exploit unpublished submissions, confidential findings or privileged editorial information for personal, academic or commercial advantage."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "X",
+   "title": "Ethical complaints and investigations",
+   "articles": [
+    {
+     "num": "29",
+     "title": "Submission of Complaints",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Ethical concerns may be communicated by contributors, reviewers, readers, institutional members or other affected persons."
+      },
+      {
+       "k": "p",
+       "text": "Anonymous complaints may be considered where sufficient substantive information is provided."
+      }
+     ]
+    },
+    {
+     "num": "30",
+     "title": "Preliminary Assessment",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The responsible authority shall determine:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Whether the allegation falls within institutional competence;"
+        },
+        {
+         "n": "2",
+         "text": "Whether sufficient information exists to warrant further examination;"
+        },
+        {
+         "n": "3",
+         "text": "Whether immediate protective measures are necessary;"
+        },
+        {
+         "n": "4",
+         "text": "Whether specialist or independent assistance is required."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "31",
+     "title": "Procedural Fairness",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Affected individuals shall ordinarily receive notice of material allegations."
+        },
+        {
+         "n": "2",
+         "text": "Individuals shall receive a reasonable opportunity to respond."
+        },
+        {
+         "n": "3",
+         "text": "Investigations shall distinguish established facts from allegations and inference."
+        },
+        {
+         "n": "4",
+         "text": "Confidentiality shall be maintained to the extent reasonably practicable."
+        },
+        {
+         "n": "5",
+         "text": "No finding shall be based solely upon suspicion, reputation or unsupported accusation."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "32",
+     "title": "Findings and Evidentiary Standards",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Ethical findings shall be supported by reasoned assessment of available evidence."
+        },
+        {
+         "n": "2",
+         "text": "The strength of evidence required shall correspond to the gravity of the allegation and proposed consequences."
+        },
+        {
+         "n": "3",
+         "text": "Serious disciplinary findings shall require particularly persuasive evidence."
+        },
+        {
+         "n": "4",
+         "text": "Unresolved uncertainty shall be appropriately acknowledged."
+        },
+        {
+         "n": "5",
+         "text": "Institutional findings shall not purport to determine criminal or civil liability."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "33",
+     "title": "Protective Measures",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Temporary restrictions, publication holds or expressions of concern may be adopted where reasonably necessary to prevent harm or preserve the integrity of an investigation."
+      },
+      {
+       "k": "p",
+       "text": "Such measures shall not independently constitute findings of misconduct."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "XI",
+   "title": "Corrective and disciplinary measures",
+   "articles": [
+    {
+     "num": "34",
+     "title": "Corrective Measures",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Corrective measures may include:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Clarification;"
+        },
+        {
+         "n": "2",
+         "text": "Correction;"
+        },
+        {
+         "n": "3",
+         "text": "Additional disclosure;"
+        },
+        {
+         "n": "4",
+         "text": "Amendment of attribution;"
+        },
+        {
+         "n": "5",
+         "text": "Replacement of unreliable material;"
+        },
+        {
+         "n": "6",
+         "text": "Expression of concern;"
+        },
+        {
+         "n": "7",
+         "text": "Retraction;"
+        },
+        {
+         "n": "8",
+         "text": "Removal where justified."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "35",
+     "title": "Disciplinary Measures",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Where misconduct is established, proportionate measures may include:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Formal warning;"
+        },
+        {
+         "n": "2",
+         "text": "Enhanced review requirements;"
+        },
+        {
+         "n": "3",
+         "text": "Temporary restriction of submission privileges;"
+        },
+        {
+         "n": "4",
+         "text": "Suspension of institutional responsibilities;"
+        },
+        {
+         "n": "5",
+         "text": "Removal from office;"
+        },
+        {
+         "n": "6",
+         "text": "Termination of institutional membership."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "36",
+     "title": "Proportionality",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The determination of appropriate measures shall consider:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The gravity of the conduct;"
+        },
+        {
+         "n": "2",
+         "text": "Intent and degree of negligence;"
+        },
+        {
+         "n": "3",
+         "text": "Consequences for affected persons;"
+        },
+        {
+         "n": "4",
+         "text": "Repetition or previous misconduct;"
+        },
+        {
+         "n": "5",
+         "text": "Cooperation with corrective procedures;"
+        },
+        {
+         "n": "6",
+         "text": "The possibility of remediation."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "37",
+     "title": "Reconsideration",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Affected individuals may request reconsideration on grounds of material procedural irregularity, significant new evidence, conflict of interest or manifest error."
+      },
+      {
+       "k": "p",
+       "text": "Where practicable, reconsideration shall involve an individual not responsible for the original finding."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "XII",
+   "title": "Institutional accountability",
+   "articles": [
+    {
+     "num": "38",
+     "title": "Transparency",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Erga Omnes shall accurately represent its editorial competence, review procedures, research standards and institutional affiliations."
+      },
+      {
+       "k": "p",
+       "text": "It shall not claim academic accreditation, formal ethical approval or peer-review status that has not been established."
+      }
+     ]
+    },
+    {
+     "num": "39",
+     "title": "Institutional Learning",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution shall seek to improve its procedures in response to identified ethical failures, recurring deficiencies and developments in research and publication practice."
+      }
+     ]
+    },
+    {
+     "num": "40",
+     "title": "Entry into Effect",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "This instrument shall enter into internal effect upon adoption by the Founder."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InstrumentLinks } from "../../components/Institution/InstrumentLinks";
 import type { ArticleView } from "../../lib/content/repo";
 import { headingsOf } from "../../lib/content/logic";
 import { creditLine, formatDate, formatDateLong, isoDate, joinMeta } from "../../lib/format";
@@ -119,6 +120,7 @@ export function ArticlePage({ article: a, siteName, t }: { article: ArticleView;
                 {otherNotices.map((n) => (
                   <Notice key={n._id} kind={n.kind} label={t(NOTICE_KEY[n.kind])} date={n.date}>{noticeParagraphs(n.text).map((p, i) => <p key={i}>{p}</p>)}</Notice>
                 ))}
+                <InstrumentLinks slugs={["editorial-code", "publication", "copyright"]} heading={t("institution.links.article.heading")} text={t("institution.links.article.text")} />
                 <Notice kind="disclaimer" label={t("notice.disclaimer")}>
                   <p>{t("article.disclaimer")} <Link href={`/contact?topic=correction&about=${encodeURIComponent(a.href)}`}>{t("article.reportError")}</Link></p>
                 </Notice>

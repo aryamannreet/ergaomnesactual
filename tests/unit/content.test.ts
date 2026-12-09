@@ -152,7 +152,7 @@ describe("home", () => {
     const h = await getHome();
     expect(h.lead?.featured).toBe(true);
     expect(h.cards.some((c) => c.id === h.lead!.id)).toBe(false);
-    expect(h.order).toEqual(["lead", "latest", "papers", "newsletter"]);
+    expect(h.order).toEqual(["lead", "about", "latest", "papers", "newsletter"]);
   });
 });
 

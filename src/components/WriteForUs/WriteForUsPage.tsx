@@ -1,4 +1,5 @@
 import { Button } from "../Button";
+import { InstrumentLinks } from "../../components/Institution/InstrumentLinks";
 import { LegalNote } from "../forms/LegalNote";
 import { errorLabels, formErrorLabels, pickText } from "../../lib/text/pick";
 import type { TextFn } from "../../lib/text/site-text";
@@ -105,6 +106,10 @@ export function WriteForUsPage({ t, settings, sections, topics, canSubmit }: { t
         ) : <p role="status">{t("form.error.unavailable")}</p>}
         <div style={{ marginTop: "var(--space-4)" }}><LegalNote t={t} /></div>
         <p className="t-caption" style={{ marginTop: "var(--space-3)", maxWidth: 720 }}>{t("pitch.trackerNote")}</p>
+      </section>
+
+      <section className={styles.section} aria-label={t("institution.links.write.heading")}>
+        <InstrumentLinks slugs={["editorial-code", "publication", "ethics", "copyright", "anonymity", "agreement"]} heading={t("institution.links.write.heading")} text={t("institution.links.write.text")} />
       </section>
 
       <section className={styles.section} aria-labelledby="wfu-privacy">

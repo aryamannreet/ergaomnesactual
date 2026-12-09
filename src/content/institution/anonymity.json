@@ -1,0 +1,916 @@
+{
+ "intro": [],
+ "parts": [
+  {
+   "num": "I",
+   "title": "Foundational principles",
+   "articles": [
+    {
+     "num": "1",
+     "title": "Purpose",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "This Protocol establishes the institutional framework governing anonymous and pseudonymous participation, confidential information, identity protection and authorised disclosure."
+      }
+     ]
+    },
+    {
+     "num": "2",
+     "title": "Freedom of Identity",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Erga Omnes recognises that intellectual participation may depend upon the ability to withhold one's identity."
+        },
+        {
+         "n": "2",
+         "text": "Public identification shall not constitute a universal condition of contribution."
+        },
+        {
+         "n": "3",
+         "text": "Contributors shall not be required to justify their preference for pseudonymous or anonymous publication unless clarification is necessary for a legitimate editorial, legal or ethical purpose."
+        },
+        {
+         "n": "4",
+         "text": "Anonymity shall not independently diminish the intellectual legitimacy of a contribution."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "3",
+     "title": "Information Minimisation",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The institution shall seek to collect only information reasonably necessary for legitimate institutional purposes."
+        },
+        {
+         "n": "2",
+         "text": "Access to identity information shall be determined by operational necessity rather than institutional seniority alone."
+        },
+        {
+         "n": "3",
+         "text": "Information collected for one purpose shall not be repurposed without appropriate justification and authorisation."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "II",
+   "title": "Identity classifications",
+   "articles": [
+    {
+     "num": "4",
+     "title": "Named Participation",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "A contributor may elect to publish under their real name and disclose such additional biographical information as they approve."
+      }
+     ]
+    },
+    {
+     "num": "5",
+     "title": "Pseudonymous Participation",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "A contributor may publish under an adopted name."
+        },
+        {
+         "n": "2",
+         "text": "The relationship between the pseudonym and the contributor's legal identity shall remain confidential unless disclosure is authorised or legally required."
+        },
+        {
+         "n": "3",
+         "text": "Pseudonyms shall not be used to impersonate identifiable individuals or materially misrepresent professional qualifications."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "6",
+     "title": "Confidential Participation",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "A contributor may withhold their public identity while privately providing necessary information to authorised institutional personnel."
+      }
+     ]
+    },
+    {
+     "num": "7",
+     "title": "Restricted-Identity Participation",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "A contributor may request that their identity be accessible only to a designated identity custodian."
+        },
+        {
+         "n": "2",
+         "text": "Editors and reviewers shall ordinarily receive anonymised submission materials."
+        },
+        {
+         "n": "3",
+         "text": "Additional access shall require a documented legitimate purpose."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "8",
+     "title": "Unverified Anonymous Participation",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The institution may receive submissions from individuals whose legal identities have not been established."
+        },
+        {
+         "n": "2",
+         "text": "Such submissions shall receive substantive consideration where reasonably practicable."
+        },
+        {
+         "n": "3",
+         "text": "Publication shall remain subject to sufficient verification of material claims, authorship authority, publication permissions and applicable legal requirements."
+        },
+        {
+         "n": "4",
+         "text": "The institution may defer or decline publication where essential verification cannot be achieved."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "III",
+   "title": "Identity administration",
+   "articles": [
+    {
+     "num": "9",
+     "title": "Identity Custodian",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The Founder may appoint an Identity Custodian responsible for:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Administration of restricted identity records;"
+        },
+        {
+         "n": "2",
+         "text": "Confidential contributor communication;"
+        },
+        {
+         "n": "3",
+         "text": "Verification of publication authorisation;"
+        },
+        {
+         "n": "4",
+         "text": "Management of identity access permissions;"
+        },
+        {
+         "n": "5",
+         "text": "Assessment of identity-related risks;"
+        },
+        {
+         "n": "6",
+         "text": "Coordination of authorised disclosures."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "The Custodian shall exercise these responsibilities independently of unnecessary editorial access."
+      }
+     ]
+    },
+    {
+     "num": "10",
+     "title": "Separation of Records",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Identity records shall, where practicable, remain separate from ordinary editorial records."
+        },
+        {
+         "n": "2",
+         "text": "Manuscripts shall be associated with unique institutional references."
+        },
+        {
+         "n": "3",
+         "text": "Reviewers shall ordinarily receive only information necessary to undertake their assigned assessment."
+        },
+        {
+         "n": "4",
+         "text": "Access to restricted records shall be documented where technically practicable."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "11",
+     "title": "Access Restrictions",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Confidential information shall be accessible only to authorised persons possessing a legitimate operational requirement."
+        },
+        {
+         "n": "2",
+         "text": "Access permissions shall be reviewed following changes in institutional responsibilities."
+        },
+        {
+         "n": "3",
+         "text": "Departing institutional members shall have their access withdrawn promptly."
+        },
+        {
+         "n": "4",
+         "text": "Unauthorised copying, retention or disclosure of protected identity records shall be prohibited."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "IV",
+   "title": "Anonymous submission and review",
+   "articles": [
+    {
+     "num": "12",
+     "title": "Submission Channels",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution may establish submission channels supporting confidential or anonymous participation."
+      },
+      {
+       "k": "p",
+       "text": "Such channels shall accurately communicate their technical capabilities and limitations."
+      }
+     ]
+    },
+    {
+     "num": "13",
+     "title": "Manuscript Sanitisation",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Where identity protection has been requested, submission materials shall be assessed for identifying information, including:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Document author properties;"
+        },
+        {
+         "n": "2",
+         "text": "Revision histories and tracked changes;"
+        },
+        {
+         "n": "3",
+         "text": "Embedded comments;"
+        },
+        {
+         "n": "4",
+         "text": "File names;"
+        },
+        {
+         "n": "5",
+         "text": "Image metadata;"
+        },
+        {
+         "n": "6",
+         "text": "Institutional affiliations;"
+        },
+        {
+         "n": "7",
+         "text": "Personal contact information;"
+        },
+        {
+         "n": "8",
+         "text": "Unnecessary identifying references."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Sanitisation shall preserve substantive research integrity and evidentiary value."
+      }
+     ]
+    },
+    {
+     "num": "14",
+     "title": "Anonymous Editorial Assessment",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Preliminary assessment may be conducted without access to contributor identities."
+        },
+        {
+         "n": "2",
+         "text": "Double-anonymous review may be employed where appropriate."
+        },
+        {
+         "n": "3",
+         "text": "Reviewers shall not deliberately attempt to establish a protected contributor's identity without legitimate authorisation."
+        },
+        {
+         "n": "4",
+         "text": "Incidental recognition of a contributor shall be disclosed where it creates a material conflict of interest."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "15",
+     "title": "Confidential Correspondence",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Communications concerning protected contributors shall occur through approved channels. Institutional members shall not unnecessarily reproduce identifying information in ordinary correspondence, review reports or collaborative documents."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "V",
+   "title": "Publication and attribution",
+   "articles": [
+    {
+     "num": "16",
+     "title": "Approved Attribution",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Before publication, the institution shall establish the contributor's approved public attribution. Attribution may include:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Real name;"
+        },
+        {
+         "n": "2",
+         "text": "Pseudonym;"
+        },
+        {
+         "n": "3",
+         "text": "Anonymous designation;"
+        },
+        {
+         "n": "4",
+         "text": "Collective authorship designation;"
+        },
+        {
+         "n": "5",
+         "text": "Other agreed forms of attribution."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "17",
+     "title": "Biographical Information",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Contributors shall determine which optional biographical information may accompany their work."
+        },
+        {
+         "n": "2",
+         "text": "Institutional affiliations, photographs, geographical information and personal histories shall not be disclosed without appropriate authorisation."
+        },
+        {
+         "n": "3",
+         "text": "Editors shall assess whether combinations of otherwise non-identifying information could materially compromise protected identities."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "18",
+     "title": "Intellectual Property",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Anonymous and pseudonymous contributors shall retain copyright in accordance with the Copyright and Intellectual Property Policy."
+        },
+        {
+         "n": "2",
+         "text": "Public licensing shall require appropriate rights-holder authorisation."
+        },
+        {
+         "n": "3",
+         "text": "Creative Commons attribution requirements shall be implemented consistently with the contributor's approved publication identity."
+        },
+        {
+         "n": "4",
+         "text": "Identity protection shall not independently confer copyright ownership upon Erga Omnes."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "19",
+     "title": "Changes to Attribution",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Contributors may request changes to their public attribution following publication."
+        },
+        {
+         "n": "2",
+         "text": "Requests involving personal safety, privacy or identity protection shall receive appropriate priority."
+        },
+        {
+         "n": "3",
+         "text": "The institution shall explain material limitations arising from prior distribution, external archives, search indexing and existing public licences."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VI",
+   "title": "Confidential information",
+   "articles": [
+    {
+     "num": "20",
+     "title": "Protected Information",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Confidential information may include:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Contributor and reviewer identities;"
+        },
+        {
+         "n": "2",
+         "text": "Unpublished manuscripts;"
+        },
+        {
+         "n": "3",
+         "text": "Review reports;"
+        },
+        {
+         "n": "4",
+         "text": "Private correspondence;"
+        },
+        {
+         "n": "5",
+         "text": "Research participant information;"
+        },
+        {
+         "n": "6",
+         "text": "Confidential sources;"
+        },
+        {
+         "n": "7",
+         "text": "Internal investigations;"
+        },
+        {
+         "n": "8",
+         "text": "Restricted institutional records."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "21",
+     "title": "Confidentiality Obligations",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Institutional members shall not:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Disclose confidential information without authorisation;"
+        },
+        {
+         "n": "2",
+         "text": "Exploit confidential information for personal advantage;"
+        },
+        {
+         "n": "3",
+         "text": "Transfer protected records to unauthorised systems;"
+        },
+        {
+         "n": "4",
+         "text": "Retain unnecessary copies of confidential material;"
+        },
+        {
+         "n": "5",
+         "text": "Use confidential information for intimidation, retaliation or coercion."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "These obligations shall ordinarily survive the termination of institutional responsibilities."
+      }
+     ]
+    },
+    {
+     "num": "22",
+     "title": "External Service Providers",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Confidential information shall not be transferred to external service providers without appropriate assessment and authorisation."
+        },
+        {
+         "n": "2",
+         "text": "Particular consideration shall be given to data retention, access permissions, secondary use and security arrangements."
+        },
+        {
+         "n": "3",
+         "text": "Protected identity information shall not be submitted to external artificial intelligence systems without appropriate authorisation and safeguards."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VII",
+   "title": "Disclosure",
+   "articles": [
+    {
+     "num": "23",
+     "title": "Voluntary Disclosure",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Protected identity information may be disclosed with the contributor's informed authorisation, subject to the agreed scope of that authorisation."
+      }
+     ]
+    },
+    {
+     "num": "24",
+     "title": "Legally Required Disclosure",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The institution shall assess requests for confidential information according to applicable law."
+        },
+        {
+         "n": "2",
+         "text": "Requests shall be examined for authenticity, legal authority, scope and binding effect."
+        },
+        {
+         "n": "3",
+         "text": "Appropriate legal assistance shall be sought where necessary."
+        },
+        {
+         "n": "4",
+         "text": "Disclosure shall be limited to information legally required."
+        },
+        {
+         "n": "5",
+         "text": "Affected contributors should be notified where lawful, practicable and consistent with their safety."
+        },
+        {
+         "n": "6",
+         "text": "The institution shall not obstruct lawful legal processes."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "25",
+     "title": "Exceptional Protective Disclosure",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Where disclosure is reasonably necessary to address an imminent and serious threat to an individual's safety, the institution may consider proportionate disclosure consistent with applicable law."
+      },
+      {
+       "k": "p",
+       "text": "Such determinations shall be documented and restricted to the information reasonably necessary."
+      }
+     ]
+    },
+    {
+     "num": "26",
+     "title": "Unauthorised Disclosure",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Institutional members shall not disclose protected identities merely because of:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Political or ideological disagreement;"
+        },
+        {
+         "n": "2",
+         "text": "Personal curiosity;"
+        },
+        {
+         "n": "3",
+         "text": "External reputational pressure;"
+        },
+        {
+         "n": "4",
+         "text": "Informal demands by third parties;"
+        },
+        {
+         "n": "5",
+         "text": "Criticism of the institution;"
+        },
+        {
+         "n": "6",
+         "text": "Personal disputes with contributors."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VIII",
+   "title": "Security and incident response",
+   "articles": [
+    {
+     "num": "27",
+     "title": "Information Security",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution shall seek to implement proportionate safeguards, including:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Restricted access permissions;"
+        },
+        {
+         "n": "2",
+         "text": "Secure authentication;"
+        },
+        {
+         "n": "3",
+         "text": "Appropriate encryption;"
+        },
+        {
+         "n": "4",
+         "text": "Separation of confidential records;"
+        },
+        {
+         "n": "5",
+         "text": "Controlled administrative access;"
+        },
+        {
+         "n": "6",
+         "text": "Secure deletion and retention procedures;"
+        },
+        {
+         "n": "7",
+         "text": "Periodic review of access arrangements."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "28",
+     "title": "Identity Compromise",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Where an actual or suspected compromise occurs, the institution shall:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Assess the nature and extent of the incident;"
+        },
+        {
+         "n": "2",
+         "text": "Restrict further unauthorised access;"
+        },
+        {
+         "n": "3",
+         "text": "Preserve necessary evidence;"
+        },
+        {
+         "n": "4",
+         "text": "Assess risks to affected individuals;"
+        },
+        {
+         "n": "5",
+         "text": "Notify affected persons and relevant authorities where appropriate or legally required;"
+        },
+        {
+         "n": "6",
+         "text": "Undertake corrective measures."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "29",
+     "title": "Emergency Protective Measures",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Where a contributor faces a credible identity-related threat, the institution may temporarily restrict publication access, modify attribution, suspend promotional distribution or undertake other proportionate protective measures."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "IX",
+   "title": "Retention and limitations",
+   "articles": [
+    {
+     "num": "30",
+     "title": "Information Retention",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Identity information shall not be retained indefinitely without legitimate justification."
+        },
+        {
+         "n": "2",
+         "text": "Retention periods shall account for publication permissions, legal obligations, dispute resolution and contributor safety."
+        },
+        {
+         "n": "3",
+         "text": "Unnecessary identifying information shall be securely deleted where reasonably practicable."
+        },
+        {
+         "n": "4",
+         "text": "The institution shall establish a separate retention schedule."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "31",
+     "title": "Limitations of Anonymity",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Erga Omnes shall not guarantee absolute anonymity."
+        },
+        {
+         "n": "2",
+         "text": "Contributors shall be informed of material risks arising from technical infrastructure, external service providers, manuscript content, legal obligations and previous public distribution."
+        },
+        {
+         "n": "3",
+         "text": "The institution shall distinguish between confidentiality arrangements and technical anonymity."
+        },
+        {
+         "n": "4",
+         "text": "No institutional representative shall knowingly misrepresent the protection available to a contributor."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "X",
+   "title": "Accountability",
+   "articles": [
+    {
+     "num": "32",
+     "title": "Complaints",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Contributors may confidentially report suspected breaches of this Protocol."
+      },
+      {
+       "k": "p",
+       "text": "Complaints shall receive proportionate assessment under the applicable institutional procedures."
+      }
+     ]
+    },
+    {
+     "num": "33",
+     "title": "Institutional Misconduct",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Unauthorised disclosure, exploitation or deliberate compromise of protected identities may constitute serious institutional misconduct."
+      }
+     ]
+    },
+    {
+     "num": "34",
+     "title": "Entry into Effect",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "This Protocol shall enter into internal effect upon adoption by the Founder."
+      },
+      {
+       "k": "p",
+       "text": "Operational implementation shall remain subject to technical capability, applicable law and appropriate legal review."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

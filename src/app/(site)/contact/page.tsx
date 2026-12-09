@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { InstrumentLinks } from "../../../components/Institution/InstrumentLinks";
 import { ContactForm } from "../../../components/ContactForm/ContactForm";
 import { contactProps } from "../../../components/ContactForm/labels";
 import { LegalNote } from "../../../components/forms/LegalNote";
@@ -26,6 +27,9 @@ export default async function Page() {
       </header>
       <ContactForm {...contactProps(t)} topics={topics} defaultTopic="general" />
       <div style={{ marginTop: "var(--space-4)" }}><LegalNote t={t} /></div>
+      <div style={{ marginTop: "var(--space-5)" }}>
+        <InstrumentLinks slugs={["complaints", "privacy", "copyright"]} heading={t("institution.links.contact.heading")} text={t("institution.links.contact.text")} />
+      </div>
     </div>
   );
 }

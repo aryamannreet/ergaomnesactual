@@ -1,0 +1,942 @@
+{
+ "intro": [
+  {
+   "k": "p",
+   "text": "Recognising the principles established in the Founding Manifesto;"
+  },
+  {
+   "k": "p",
+   "text": "Affirming the independence, intellectual pluralism and multidisciplinary character of Erga Omnes;"
+  },
+  {
+   "k": "p",
+   "text": "Recognising the necessity of institutional continuity, responsible leadership and the appropriate recognition of individual contribution;"
+  },
+  {
+   "k": "p",
+   "text": "This Charter establishes the internal governance, distribution of authority and organisational framework of Erga Omnes."
+  }
+ ],
+ "parts": [
+  {
+   "num": "I",
+   "title": "Constitutional foundations",
+   "articles": [
+    {
+     "num": "1",
+     "title": "Nature of the Institution",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Erga Omnes shall operate as an independent, founder-led cultural, intellectual and media institution."
+        },
+        {
+         "n": "2",
+         "text": "The institution shall remain global in orientation, multidisciplinary in scope and non- partisan in institutional affiliation."
+        },
+        {
+         "n": "3",
+         "text": "Its principal purpose shall be the production, development and circulation of original intellectual and creative work."
+        },
+        {
+         "n": "4",
+         "text": "Institutional reputation, editorial integrity and public accessibility shall constitute its principal developmental priorities."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "2",
+     "title": "Hierarchy of Institutional Instruments",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The internal affairs of Erga Omnes shall be governed by:",
+         "sub": [
+          "This Institutional Charter;",
+          "The Founding Manifesto;",
+          "The Institutional Identity and Brand Manual;",
+          "Institutional codes, policies and procedures;",
+          "Directives issued by competent institutional authorities."
+         ]
+        },
+        {
+         "n": "2",
+         "text": "Subordinate instruments shall be interpreted consistently with this Charter."
+        },
+        {
+         "n": "3",
+         "text": "The Founder shall possess final authority over the interpretation of institutional instruments."
+        },
+        {
+         "n": "4",
+         "text": "Nothing in this Charter shall supersede applicable law or legally binding obligations."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "II",
+   "title": "Foundational authority",
+   "articles": [
+    {
+     "num": "3",
+     "title": "Office of the Founder",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The Founder shall constitute the principal governing authority of Erga Omnes."
+        },
+        {
+         "n": "2",
+         "text": "The Founder shall ordinarily exercise the functions of Editor-in-Chief unless those functions are expressly delegated."
+        },
+        {
+         "n": "3",
+         "text": "The Office of the Founder shall retain ultimate authority over institutional direction, editorial identity, organisational development and strategic decision-making."
+        },
+        {
+         "n": "4",
+         "text": "The Founder may establish, reorganise or dissolve subordinate institutional bodies."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "4",
+     "title": "Reserved Powers",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The following powers shall remain reserved to the Founder unless expressly delegated:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Adoption and amendment of foundational instruments."
+        },
+        {
+         "n": "2",
+         "text": "Determination of institutional strategy and identity."
+        },
+        {
+         "n": "3",
+         "text": "Appointment and removal of senior officers."
+        },
+        {
+         "n": "4",
+         "text": "Establishment or dissolution of institutional divisions."
+        },
+        {
+         "n": "5",
+         "text": "Final determination of disputed editorial decisions."
+        },
+        {
+         "n": "6",
+         "text": "Approval of flagship magazine themes and editions."
+        },
+        {
+         "n": "7",
+         "text": "Authorisation of significant financial commitments."
+        },
+        {
+         "n": "8",
+         "text": "Approval of formal institutional affiliations and partnerships."
+        },
+        {
+         "n": "9",
+         "text": "Determination of institutional succession."
+        },
+        {
+         "n": "10",
+         "text": "Exercise of residual authority over matters not otherwise assigned."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "5",
+     "title": "Exercise of Foundational Authority",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The Founder shall exercise institutional authority consistently with the founding principles of Erga Omnes."
+        },
+        {
+         "n": "2",
+         "text": "The Founder may review, modify or reverse decisions taken under delegated authority."
+        },
+        {
+         "n": "3",
+         "text": "Where practicable, officers materially affected by such decisions shall be consulted."
+        },
+        {
+         "n": "4",
+         "text": "Editorial disagreement alone shall not constitute sufficient grounds for disciplinary action against an institutional member."
+        },
+        {
+         "n": "5",
+         "text": "Significant institutional decisions shall ordinarily be recorded for purposes of continuity and accountability."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "III",
+   "title": "Institutional organisation",
+   "articles": [
+    {
+     "num": "6",
+     "title": "Executive Council",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "An Executive Council may be constituted to assist the Founder in the governance and development of Erga Omnes."
+        },
+        {
+         "n": "2",
+         "text": "The Council shall comprise such senior officers as the Founder may appoint."
+        },
+        {
+         "n": "3",
+         "text": "Its functions shall include:",
+         "sub": [
+          "Institutional consultation;",
+          "Coordination between divisions;",
+          "Strategic recommendations;",
+          "Operational oversight;",
+          "Identification of institutional risks and opportunities."
+         ]
+        },
+        {
+         "n": "4",
+         "text": "The Council shall exercise advisory and delegated authority."
+        },
+        {
+         "n": "5",
+         "text": "No resolution of the Council shall independently supersede the reserved authority of the Founder."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "7",
+     "title": "Institutional Divisions",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution may establish divisions responsible for the following functions:"
+      },
+      {
+       "k": "h",
+       "n": "7.1",
+       "text": "Editorial Division"
+      },
+      {
+       "k": "p",
+       "text": "Responsible for articles, editorial assessment, contributor development, editing and general publication."
+      },
+      {
+       "k": "h",
+       "n": "7.2",
+       "text": "Research Division"
+      },
+      {
+       "k": "p",
+       "text": "Responsible for research papers, methodological assessment, research integrity and scholarly development."
+      },
+      {
+       "k": "h",
+       "n": "7.3",
+       "text": "Creative Division"
+      },
+      {
+       "k": "p",
+       "text": "Responsible for Erga Omnes Magazine, visual identity, photography, illustration and multimedia production."
+      },
+      {
+       "k": "h",
+       "n": "7.4",
+       "text": "Operations Division"
+      },
+      {
+       "k": "p",
+       "text": "Responsible for technological infrastructure, administration, communications, recruitment, distribution and institutional partnerships."
+      },
+      {
+       "k": "p",
+       "text": "Additional divisions may be established where necessary."
+      }
+     ]
+    },
+    {
+     "num": "8",
+     "title": "Delegated Authority",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Officers shall exercise authority within the mandates assigned to them."
+        },
+        {
+         "n": "2",
+         "text": "Delegated authority shall include reasonable operational discretion."
+        },
+        {
+         "n": "3",
+         "text": "Officers shall not be required to obtain separate approval for every decision falling within their established mandate."
+        },
+        {
+         "n": "4",
+         "text": "Delegation shall not extinguish the supervisory authority of the Founder."
+        },
+        {
+         "n": "5",
+         "text": "The scope of delegated authority may be modified or withdrawn."
+        },
+        {
+         "n": "6",
+         "text": "Officers shall remain accountable for decisions taken within their mandates."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "IV",
+   "title": "Appointments and membership",
+   "articles": [
+    {
+     "num": "9",
+     "title": "Institutional Standing",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution may recognise the following forms of standing:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Contributor;"
+        },
+        {
+         "n": "2",
+         "text": "Resident Contributor;"
+        },
+        {
+         "n": "3",
+         "text": "Associate;"
+        },
+        {
+         "n": "4",
+         "text": "Editor;"
+        },
+        {
+         "n": "5",
+         "text": "Senior Editor;"
+        },
+        {
+         "n": "6",
+         "text": "Director;"
+        },
+        {
+         "n": "7",
+         "text": "Executive Council Member;"
+        },
+        {
+         "n": "8",
+         "text": "Emeritus Member."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "These classifications shall not constitute a compulsory hierarchy through which every participant must progress."
+      }
+     ]
+    },
+    {
+     "num": "10",
+     "title": "Appointment",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Appointments shall be based upon demonstrated ability, reliability, judgment, institutional contribution and suitability for the relevant responsibilities."
+        },
+        {
+         "n": "2",
+         "text": "Academic qualifications, professional status and prior publication experience shall not constitute universal prerequisites."
+        },
+        {
+         "n": "3",
+         "text": "Appointments shall identify the responsibilities, authority and expectations associated with the relevant office."
+        },
+        {
+         "n": "4",
+         "text": "Senior appointments shall be made or approved by the Founder."
+        },
+        {
+         "n": "5",
+         "text": "Appointments may be permanent, provisional, project-specific or for a defined term."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "11",
+     "title": "Founding Recognition",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Individuals who materially contribute to the establishment of Erga Omnes may receive permanent founding recognition."
+        },
+        {
+         "n": "2",
+         "text": "Such recognition may include the designations of Founding Member, Founding Editor, Founding Director or Founding Contributor."
+        },
+        {
+         "n": "3",
+         "text": "Founding recognition shall acknowledge historical contribution."
+        },
+        {
+         "n": "4",
+         "text": "It shall not independently confer ownership, permanent office or irrevocable governing authority."
+        },
+        {
+         "n": "5",
+         "text": "The institution shall maintain a Founding Register documenting such contributions, subject to applicable confidentiality arrangements."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "12",
+     "title": "Advancement and Reward",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Substantive institutional contribution shall be recognised and, where practicable, rewarded."
+        },
+        {
+         "n": "2",
+         "text": "Recognition may take the form of:",
+         "sub": [
+          "Institutional attribution;",
+          "Advancement in responsibility;",
+          "Increased operational autonomy;",
+          "Creative and editorial opportunities;",
+          "Professional recommendations;",
+          "Financial compensation;",
+          "Honorary or emeritus standing."
+         ]
+        },
+        {
+         "n": "3",
+         "text": "Advancement shall reflect demonstrated contribution rather than seniority alone."
+        },
+        {
+         "n": "4",
+         "text": "Monetary compensation shall remain subject to available resources and applicable agreements."
+        },
+        {
+         "n": "5",
+         "text": "No designation or appointment shall independently create a proprietary interest in Erga Omnes."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "V",
+   "title": "Rights and responsibilities",
+   "articles": [
+    {
+     "num": "13",
+     "title": "Intellectual Freedom",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Institutional members and contributors shall retain freedom of intellectual, philosophical and political expression."
+        },
+        {
+         "n": "2",
+         "text": "Agreement with the personal convictions of the Founder or any officer shall not constitute a condition of participation."
+        },
+        {
+         "n": "3",
+         "text": "Members may express disagreement with institutional decisions through appropriate internal channels."
+        },
+        {
+         "n": "4",
+         "text": "Intellectual freedom shall remain subject to applicable editorial, ethical and legal standards."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "14",
+     "title": "Editorial Responsibility",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The institution shall retain discretion over the acceptance, development and publication of submitted work."
+        },
+        {
+         "n": "2",
+         "text": "Editorial decisions shall ordinarily be based upon originality, intellectual merit, evidentiary integrity, execution and relevant publication requirements."
+        },
+        {
+         "n": "3",
+         "text": "Institutional non-partisanship shall not prohibit the publication of political advocacy or individual ideological positions."
+        },
+        {
+         "n": "4",
+         "text": "Publication shall not, by itself, constitute institutional endorsement."
+        },
+        {
+         "n": "5",
+         "text": "Contributors shall retain the right to approve substantive modifications to their work before publication."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "15",
+     "title": "Confidentiality and Identity Protection",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Members shall respect confidential information obtained through their institutional responsibilities."
+        },
+        {
+         "n": "2",
+         "text": "Contributor identities shall be protected in accordance with the applicable anonymity and confidentiality protocols."
+        },
+        {
+         "n": "3",
+         "text": "Access to confidential information shall be limited to persons possessing a legitimate operational requirement."
+        },
+        {
+         "n": "4",
+         "text": "Confidential information shall not be used for retaliation, intimidation or personal advantage."
+        },
+        {
+         "n": "5",
+         "text": "Confidentiality obligations shall ordinarily continue following the termination of institutional membership."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "16",
+     "title": "Conflicts of Interest",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Members shall disclose material conflicts of interest affecting their institutional responsibilities."
+        },
+        {
+         "n": "2",
+         "text": "Officers shall not knowingly exploit their authority to obtain improper personal advantage."
+        },
+        {
+         "n": "3",
+         "text": "Where a conflict materially affects editorial judgment, the relevant decision should ordinarily be reassigned or subjected to additional review."
+        },
+        {
+         "n": "4",
+         "text": "Where a conflict concerns the Founder, independent advice should be sought where reasonably practicable."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VI",
+   "title": "Accountability and discipline",
+   "articles": [
+    {
+     "num": "17",
+     "title": "Institutional Misconduct",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Institutional misconduct may include:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Fabrication, plagiarism or deliberate misrepresentation."
+        },
+        {
+         "n": "2",
+         "text": "Unauthorised disclosure of confidential information."
+        },
+        {
+         "n": "3",
+         "text": "Abuse of institutional authority."
+        },
+        {
+         "n": "4",
+         "text": "Harassment, intimidation or retaliation."
+        },
+        {
+         "n": "5",
+         "text": "Misappropriation of institutional resources."
+        },
+        {
+         "n": "6",
+         "text": "Material violation of institutional policies."
+        },
+        {
+         "n": "7",
+         "text": "Serious or repeated failure to fulfil accepted responsibilities."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "18",
+     "title": "Disciplinary Measures",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Disciplinary measures shall be proportionate to the nature and gravity of the misconduct."
+        },
+        {
+         "n": "2",
+         "text": "Available measures may include:",
+         "sub": [
+          "Formal warning;",
+          "Restriction of delegated authority;",
+          "Temporary suspension;",
+          "Removal from office;",
+          "Termination of institutional membership."
+         ]
+        },
+        {
+         "n": "3",
+         "text": "The affected individual shall ordinarily receive notice of the relevant allegations and a reasonable opportunity to respond."
+        },
+        {
+         "n": "4",
+         "text": "Interim protective measures may be adopted where necessary to prevent serious harm."
+        },
+        {
+         "n": "5",
+         "text": "Significant disciplinary decisions shall be documented."
+        },
+        {
+         "n": "6",
+         "text": "The Founder shall retain final internal authority over disciplinary determinations."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "19",
+     "title": "Resignation and Removal",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Members may resign from institutional office subject to applicable contractual obligations."
+        },
+        {
+         "n": "2",
+         "text": "Officers may be removed by the authority competent to appoint them."
+        },
+        {
+         "n": "3",
+         "text": "Departing officers shall facilitate the orderly transfer of institutional responsibilities, records and authorised access."
+        },
+        {
+         "n": "4",
+         "text": "Departure shall not automatically extinguish recognition for legitimate historical contributions."
+        },
+        {
+         "n": "5",
+         "text": "Applicable confidentiality, intellectual property and contractual obligations shall survive departure where required."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VII",
+   "title": "Institutional resources",
+   "articles": [
+    {
+     "num": "20",
+     "title": "Financial Orientation",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "During its formative period, Erga Omnes shall prioritise intellectual credibility, institutional development and public reputation over commercial expansion."
+        },
+        {
+         "n": "2",
+         "text": "The institution shall seek long-term operational self-sufficiency."
+        },
+        {
+         "n": "3",
+         "text": "Revenue-generating activities may be established where consistent with institutional independence and public purpose."
+        },
+        {
+         "n": "4",
+         "text": "No commercial arrangement shall confer an automatic entitlement to editorial influence or publication."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "21",
+     "title": "Institutional Property",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Institutional resources shall be administered for authorised institutional purposes."
+        },
+        {
+         "n": "2",
+         "text": "Access to technological infrastructure, publication systems and institutional accounts shall be governed by assigned responsibilities."
+        },
+        {
+         "n": "3",
+         "text": "Intellectual property rights shall be determined by applicable law and express agreements."
+        },
+        {
+         "n": "4",
+         "text": "This Charter shall not independently transfer ownership of contributor-created works."
+        },
+        {
+         "n": "5",
+         "text": "Legal ownership of institutional assets shall be separately established and documented."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VIII",
+   "title": "Continuity and amendment",
+   "articles": [
+    {
+     "num": "22",
+     "title": "Institutional Records",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution shall maintain appropriate records of:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Foundational instruments and amendments;"
+        },
+        {
+         "n": "2",
+         "text": "Senior appointments;"
+        },
+        {
+         "n": "3",
+         "text": "Significant institutional decisions;"
+        },
+        {
+         "n": "4",
+         "text": "Published works and magazine editions;"
+        },
+        {
+         "n": "5",
+         "text": "Institutional achievements and developments;"
+        },
+        {
+         "n": "6",
+         "text": "Financial and contractual commitments;"
+        },
+        {
+         "n": "7",
+         "text": "Such other matters as necessary for institutional continuity."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Confidential records shall remain subject to appropriate access restrictions."
+      }
+     ]
+    },
+    {
+     "num": "23",
+     "title": "Succession",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The Founder may designate an Acting Editor-in-Chief or other temporary governing authority."
+        },
+        {
+         "n": "2",
+         "text": "Temporary delegation shall not independently constitute permanent succession."
+        },
+        {
+         "n": "3",
+         "text": "Permanent succession shall be established through an express instrument of appointment or an adopted succession framework."
+        },
+        {
+         "n": "4",
+         "text": "The institution shall seek to preserve its foundational identity notwithstanding changes in leadership."
+        },
+        {
+         "n": "5",
+         "text": "Succession to institutional office shall remain distinct from the transfer of legal ownership."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "24",
+     "title": "Amendment",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "This Charter may be amended by the Founder."
+        },
+        {
+         "n": "2",
+         "text": "Significant amendments should ordinarily be preceded by consultation with affected senior officers."
+        },
+        {
+         "n": "3",
+         "text": "Amendments shall be recorded through an identifiable revision history."
+        },
+        {
+         "n": "4",
+         "text": "Amendments shall not retrospectively extinguish legally accrued rights or obligations."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "25",
+     "title": "Entry into Effect",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "This Charter shall enter into internal effect upon its formal adoption by the Founder."
+        },
+        {
+         "n": "2",
+         "text": "Subordinate institutional instruments shall be developed consistently with its provisions."
+        },
+        {
+         "n": "3",
+         "text": "The absence of a subordinate instrument shall not prevent the exercise of otherwise established institutional authority."
+        },
+        {
+         "n": "4",
+         "text": "This Charter constitutes an internal governance instrument and shall not, by itself, establish a separate legal entity."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

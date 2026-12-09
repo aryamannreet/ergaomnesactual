@@ -1,0 +1,297 @@
+{
+ "intro": [],
+ "parts": [
+  {
+   "articles": [
+    {
+     "num": "1",
+     "title": "Scope",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "This Procedure governs complaints concerning:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Copyright infringement;"
+        },
+        {
+         "n": "2",
+         "text": "Privacy violations;"
+        },
+        {
+         "n": "3",
+         "text": "Defamation;"
+        },
+        {
+         "n": "4",
+         "text": "Unauthorised disclosure of protected identities;"
+        },
+        {
+         "n": "5",
+         "text": "Material factual inaccuracies;"
+        },
+        {
+         "n": "6",
+         "text": "Unlawful publication;"
+        },
+        {
+         "n": "7",
+         "text": "Personal data processing;"
+        },
+        {
+         "n": "8",
+         "text": "Other legally or ethically significant concerns."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "2",
+     "title": "Submission of complaints",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Complaints should ordinarily identify:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The relevant publication or institutional activity;"
+        },
+        {
+         "n": "2",
+         "text": "The specific material complained of;"
+        },
+        {
+         "n": "3",
+         "text": "The nature and basis of the complaint;"
+        },
+        {
+         "n": "4",
+         "text": "Relevant supporting evidence;"
+        },
+        {
+         "n": "5",
+         "text": "The requested remedy;"
+        },
+        {
+         "n": "6",
+         "text": "An appropriate means of communication."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Anonymous complaints may be considered where sufficient substantive information exists."
+      }
+     ]
+    },
+    {
+     "num": "3",
+     "title": "Registration",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Complaints shall receive an institutional reference and be assigned to an appropriate responsible officer."
+      }
+     ]
+    },
+    {
+     "num": "4",
+     "title": "Preliminary assessment",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The responsible officer shall assess:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The nature and seriousness of the allegation;"
+        },
+        {
+         "n": "2",
+         "text": "Applicable legal obligations;"
+        },
+        {
+         "n": "3",
+         "text": "The sufficiency of supporting information;"
+        },
+        {
+         "n": "4",
+         "text": "Foreseeable harm;"
+        },
+        {
+         "n": "5",
+         "text": "The necessity of immediate protective measures;"
+        },
+        {
+         "n": "6",
+         "text": "The requirement for specialist legal assistance."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "5",
+     "title": "Interim measures",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Where justified, the institution may temporarily restrict access to disputed material, suspend promotional distribution or publish an expression of concern."
+      },
+      {
+       "k": "p",
+       "text": "Such measures shall not independently constitute an admission of wrongdoing."
+      }
+     ]
+    },
+    {
+     "num": "6",
+     "title": "Contributor participation",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Affected contributors shall ordinarily receive an appropriate opportunity to respond."
+      },
+      {
+       "k": "p",
+       "text": "Their protected identities shall not be disclosed to complainants without appropriate authorisation or legal necessity."
+      }
+     ]
+    },
+    {
+     "num": "7",
+     "title": "Determination",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Complaints may result in:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Dismissal;"
+        },
+        {
+         "n": "2",
+         "text": "Clarification;"
+        },
+        {
+         "n": "3",
+         "text": "Correction;"
+        },
+        {
+         "n": "4",
+         "text": "Additional disclosure;"
+        },
+        {
+         "n": "5",
+         "text": "Amendment of attribution;"
+        },
+        {
+         "n": "6",
+         "text": "Restriction of access;"
+        },
+        {
+         "n": "7",
+         "text": "Retraction;"
+        },
+        {
+         "n": "8",
+         "text": "Removal;"
+        },
+        {
+         "n": "9",
+         "text": "Referral for specialist or legal assessment."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Determinations shall be proportionate to the circumstances and supported by appropriate reasons."
+      }
+     ]
+    },
+    {
+     "num": "8",
+     "title": "Protection of legitimate expression",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "A complaint shall not independently warrant removal merely because a publication is controversial, critical of an institution or contrary to the complainant's political or philosophical convictions."
+      },
+      {
+       "k": "p",
+       "text": "The institution shall distinguish reputational discomfort from legally actionable or ethically significant harm."
+      }
+     ]
+    },
+    {
+     "num": "9",
+     "title": "Binding legal requirements",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Nothing in this Procedure shall authorise disregard of binding legal orders or mandatory statutory requirements."
+      },
+      {
+       "k": "p",
+       "text": "Applicable statutory deadlines shall take precedence over ordinary internal timelines."
+      }
+     ]
+    },
+    {
+     "num": "10",
+     "title": "Reconsideration",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Affected individuals may request reconsideration on grounds of material procedural irregularity, significant new evidence, conflict of interest or manifest error."
+      }
+     ]
+    },
+    {
+     "num": "11",
+     "title": "Recordkeeping",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Significant complaints, assessments, determinations and corrective measures shall be appropriately documented."
+      },
+      {
+       "k": "p",
+       "text": "Records shall remain subject to applicable confidentiality and retention requirements."
+      }
+     ]
+    },
+    {
+     "num": "12",
+     "title": "Responsible officer",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The Founder shall designate an appropriate officer to administer this Procedure."
+      },
+      {
+       "k": "p",
+       "text": "Where required by law, the institution shall appoint and publicly identify the relevant statutory grievance officer."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

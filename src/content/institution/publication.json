@@ -1,0 +1,978 @@
+{
+ "intro": [],
+ "parts": [
+  {
+   "num": "I",
+   "title": "Submission",
+   "articles": [
+    {
+     "num": "1",
+     "title": "Submission Routes",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution may receive contributions through:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "General open submissions;"
+        },
+        {
+         "n": "2",
+         "text": "Thematic calls for contributions;"
+        },
+        {
+         "n": "3",
+         "text": "Commissioned works;"
+        },
+        {
+         "n": "4",
+         "text": "Editorially developed pitches;"
+        },
+        {
+         "n": "5",
+         "text": "Institutional research and creative projects."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Commissioned contributions shall remain subject to appropriate editorial assessment."
+      }
+     ]
+    },
+    {
+     "num": "2",
+     "title": "Submission Requirements",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Contributors shall ordinarily provide:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The submitted work or proposed pitch;"
+        },
+        {
+         "n": "2",
+         "text": "The intended publication category;"
+        },
+        {
+         "n": "3",
+         "text": "A title and brief description;"
+        },
+        {
+         "n": "4",
+         "text": "Relevant sources, references or supporting materials;"
+        },
+        {
+         "n": "5",
+         "text": "A means of confidential communication where practicable;"
+        },
+        {
+         "n": "6",
+         "text": "Preferred attribution and identity arrangements;"
+        },
+        {
+         "n": "7",
+         "text": "Relevant declarations concerning originality, prior publication, conflicts of interest and third-party material."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Requirements shall be proportionate to the nature of the submission."
+      }
+     ]
+    },
+    {
+     "num": "3",
+     "title": "Manuscript Registration",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Each submission shall receive a unique institutional reference."
+        },
+        {
+         "n": "2",
+         "text": "The institution shall maintain a record of its submission date, classification, assigned editors and procedural status."
+        },
+        {
+         "n": "3",
+         "text": "Identifying information shall be separated from review materials where anonymous assessment is applicable."
+        },
+        {
+         "n": "4",
+         "text": "Access to submission records shall be restricted to authorised personnel."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "II",
+   "title": "Preliminary assessment",
+   "articles": [
+    {
+     "num": "4",
+     "title": "Administrative Screening",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Submissions shall initially be examined for completeness, appropriate classification, necessary declarations and evident procedural deficiencies."
+      },
+      {
+       "k": "p",
+       "text": "Contributors may be invited to correct administrative deficiencies before substantive assessment."
+      }
+     ]
+    },
+    {
+     "num": "5",
+     "title": "Preliminary Editorial Screening",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "An assigned editor shall assess whether the submission:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Falls within the institutional publication scope;"
+        },
+        {
+         "n": "2",
+         "text": "Demonstrates sufficient originality or developmental potential;"
+        },
+        {
+         "n": "3",
+         "text": "Warrants substantive review;"
+        },
+        {
+         "n": "4",
+         "text": "Presents identifiable ethical, legal or methodological concerns;"
+        },
+        {
+         "n": "5",
+         "text": "Requires reassignment to a different publication category."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "6",
+     "title": "Preliminary Decisions",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Following screening, the submission may be:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Referred for substantive review;"
+        },
+        {
+         "n": "2",
+         "text": "Returned for clarification;"
+        },
+        {
+         "n": "3",
+         "text": "Reclassified with the author's agreement;"
+        },
+        {
+         "n": "4",
+         "text": "Referred for editorial development;"
+        },
+        {
+         "n": "5",
+         "text": "Declined without further review."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "III",
+   "title": "Substantive review",
+   "articles": [
+    {
+     "num": "7",
+     "title": "Reviewer Appointment",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Reviewers shall be appointed according to relevant competence and availability."
+        },
+        {
+         "n": "2",
+         "text": "Reviewers shall disclose material conflicts of interest before undertaking assessment."
+        },
+        {
+         "n": "3",
+         "text": "A reviewer shall not ordinarily assess a work in which they possess a direct personal or proprietary interest."
+        },
+        {
+         "n": "4",
+         "text": "Specialist review shall be sought where the institution lacks sufficient internal competence."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "8",
+     "title": "Article Review",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Articles shall receive substantive editorial assessment."
+        },
+        {
+         "n": "2",
+         "text": "Long-form, investigative or otherwise complex articles shall ordinarily receive additional assessment."
+        },
+        {
+         "n": "3",
+         "text": "Material factual claims shall undergo proportionate verification."
+        },
+        {
+         "n": "4",
+         "text": "Opinion shall be evaluated for coherence, originality and factual integrity rather than ideological conformity."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "9",
+     "title": "Paper Review",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Papers shall ordinarily receive assessment by two suitably competent reviewers."
+        },
+        {
+         "n": "2",
+         "text": "Review shall address methodology, literature, evidence, reasoning, originality and limitations."
+        },
+        {
+         "n": "3",
+         "text": "Anonymous or double-anonymous review shall be employed where practicable."
+        },
+        {
+         "n": "4",
+         "text": "Where reviewer competence or independence cannot be adequately established, the institution shall obtain additional review, defer publication or accurately classify the work under a different appropriate publication category with the author's consent."
+        },
+        {
+         "n": "5",
+         "text": "No work shall be represented as peer-reviewed unless the applicable peer-review requirements have actually been satisfied."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "10",
+     "title": "Magazine Review",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Magazine submissions shall receive substantive assessment appropriate to their medium."
+        },
+        {
+         "n": "2",
+         "text": "Contributions shall additionally undergo curatorial assessment against the edition's intellectual premise and creative direction."
+        },
+        {
+         "n": "3",
+         "text": "The editorial team may commission revisions intended to improve thematic coherence."
+        },
+        {
+         "n": "4",
+         "text": "Final inclusion shall remain subject to approval of the complete edition by the Founder and Editor-in-Chief."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "11",
+     "title": "Review Reports",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Reviewers shall ordinarily provide:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "A summary of the contribution;"
+        },
+        {
+         "n": "2",
+         "text": "An assessment of its originality and significance;"
+        },
+        {
+         "n": "3",
+         "text": "Identification of substantive strengths and deficiencies;"
+        },
+        {
+         "n": "4",
+         "text": "Necessary or recommended amendments;"
+        },
+        {
+         "n": "5",
+         "text": "Relevant integrity or specialist concerns;"
+        },
+        {
+         "n": "6",
+         "text": "A reasoned publication recommendation."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Numerical assessment may supplement but shall not replace reasoned editorial judgment."
+      }
+     ]
+    },
+    {
+     "num": "12",
+     "title": "Divergent Assessments",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Material disagreement between reviewers shall be examined by the responsible senior editor."
+        },
+        {
+         "n": "2",
+         "text": "Additional review may be commissioned where necessary."
+        },
+        {
+         "n": "3",
+         "text": "The final decision shall not be determined solely by numerical averaging or reviewer majority."
+        },
+        {
+         "n": "4",
+         "text": "Significant departures from reviewer recommendations should be supported by recorded reasons."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "IV",
+   "title": "Editorial decisions",
+   "articles": [
+    {
+     "num": "13",
+     "title": "Decision Classifications",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution may issue the following decisions:"
+      },
+      {
+       "k": "h",
+       "n": "A",
+       "text": "Acceptance in Principle"
+      },
+      {
+       "k": "p",
+       "text": "The work satisfies substantive requirements and may proceed to editorial production, subject to outstanding checks."
+      },
+      {
+       "k": "h",
+       "n": "B",
+       "text": "Minor Revisions"
+      },
+      {
+       "k": "p",
+       "text": "Limited amendments are required without substantial reconsideration of the central contribution."
+      },
+      {
+       "k": "h",
+       "n": "C",
+       "text": "Major Revisions"
+      },
+      {
+       "k": "p",
+       "text": "Substantial amendments are required, followed by further assessment."
+      },
+      {
+       "k": "h",
+       "n": "D",
+       "text": "Editorial Development"
+      },
+      {
+       "k": "p",
+       "text": "The work demonstrates sufficient potential to warrant collaborative development but does not presently satisfy publication standards."
+      },
+      {
+       "k": "h",
+       "n": "E",
+       "text": "Decline"
+      },
+      {
+       "k": "p",
+       "text": "The work is unsuitable for publication or further development under the applicable editorial requirements."
+      },
+      {
+       "k": "h",
+       "n": "F",
+       "text": "Deferred Decision"
+      },
+      {
+       "k": "p",
+       "text": "A determination cannot presently be made because additional evidence, specialist review, clarification or risk assessment is required."
+      }
+     ]
+    },
+    {
+     "num": "14",
+     "title": "Communication of Decisions",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Decisions shall be communicated to contributors through an appropriate confidential channel."
+        },
+        {
+         "n": "2",
+         "text": "Substantive review decisions shall ordinarily include sufficient explanation to identify the principal reasons for the determination."
+        },
+        {
+         "n": "3",
+         "text": "Review reports may be edited to remove identifying information, abusive language or unrelated confidential material."
+        },
+        {
+         "n": "4",
+         "text": "No editor shall guarantee publication before completion of the applicable authorisation procedure."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "V",
+   "title": "Revision and development",
+   "articles": [
+    {
+     "num": "15",
+     "title": "Author Response",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Contributors may accept, contest or seek clarification of proposed amendments."
+        },
+        {
+         "n": "2",
+         "text": "Contributors undertaking major revisions should ordinarily provide a response explaining how material reviewer concerns have been addressed."
+        },
+        {
+         "n": "3",
+         "text": "Reasoned disagreement with a reviewer shall not automatically constitute grounds for rejection."
+        },
+        {
+         "n": "4",
+         "text": "Revised submissions may be referred to the original reviewer or another competent reviewer."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "16",
+     "title": "Editorial Development",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "A developmental editor may be assigned to a promising submission."
+        },
+        {
+         "n": "2",
+         "text": "Developmental assistance may address argument, research, methodology, structure and expression."
+        },
+        {
+         "n": "3",
+         "text": "The author shall retain responsibility for the substantive content of the work."
+        },
+        {
+         "n": "4",
+         "text": "Material editorial contributions exceeding ordinary editorial assistance shall be appropriately acknowledged or separately agreed."
+        },
+        {
+         "n": "5",
+         "text": "Developed works shall remain subject to final substantive assessment."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "17",
+     "title": "Withdrawal",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Contributors may withdraw unpublished submissions by notifying the institution."
+      },
+      {
+       "k": "p",
+       "text": "Withdrawal following publication shall be governed by the Contributor Agreement and applicable correction, removal and retraction procedures."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VI",
+   "title": "Editorial production",
+   "articles": [
+    {
+     "num": "18",
+     "title": "Fact-Checking",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Material factual claims shall undergo verification proportionate to their significance and potential consequences."
+        },
+        {
+         "n": "2",
+         "text": "Primary sources shall be preferred where reasonably available."
+        },
+        {
+         "n": "3",
+         "text": "Quotations, statistics and citations shall be checked for accuracy."
+        },
+        {
+         "n": "4",
+         "text": "Serious allegations concerning identifiable persons or organisations shall receive enhanced scrutiny."
+        },
+        {
+         "n": "5",
+         "text": "Where appropriate, affected parties may be afforded a reasonable opportunity to respond."
+        },
+        {
+         "n": "6",
+         "text": "Unresolved material concerns shall prevent publication until adequately addressed."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "19",
+     "title": "Copyediting",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Copyediting may address grammar, clarity, consistency, formatting, citation presentation and structural coherence."
+      },
+      {
+       "k": "p",
+       "text": "Substantive alterations shall require author approval."
+      }
+     ]
+    },
+    {
+     "num": "20",
+     "title": "Rights and Permissions",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Before publication, the responsible editor shall ensure that:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Appropriate publication rights have been obtained;"
+        },
+        {
+         "n": "2",
+         "text": "Third-party material is lawfully usable;"
+        },
+        {
+         "n": "3",
+         "text": "Required contributor agreements have been completed;"
+        },
+        {
+         "n": "4",
+         "text": "Attribution arrangements have been confirmed;"
+        },
+        {
+         "n": "5",
+         "text": "Applicable confidentiality requirements have been satisfied."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "21",
+     "title": "Final Proof",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Contributors shall ordinarily receive the publication-ready version of their work."
+        },
+        {
+         "n": "2",
+         "text": "Contributors shall approve substantive amendments and final attribution arrangements."
+        },
+        {
+         "n": "3",
+         "text": "Material amendments following approval shall require renewed approval."
+        },
+        {
+         "n": "4",
+         "text": "Corrections of purely typographical or technical errors may be made without separate approval where they do not alter meaning."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VII",
+   "title": "Publication",
+   "articles": [
+    {
+     "num": "22",
+     "title": "Final Authorisation",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Publication shall require authorisation by the competent editor."
+        },
+        {
+         "n": "2",
+         "text": "Flagship magazine editions shall require final approval by the Founder and Editor-in- Chief."
+        },
+        {
+         "n": "3",
+         "text": "Legally sensitive or otherwise high-risk works shall be escalated for additional review where necessary."
+        },
+        {
+         "n": "4",
+         "text": "The authorisation record shall identify the responsible editor and approved manuscript version."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "23",
+     "title": "Publication Record",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Published works shall ordinarily identify:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Title;"
+        },
+        {
+         "n": "2",
+         "text": "Approved author attribution;"
+        },
+        {
+         "n": "3",
+         "text": "Publication date;"
+        },
+        {
+         "n": "4",
+         "text": "Publication classification;"
+        },
+        {
+         "n": "5",
+         "text": "Relevant review classification;"
+        },
+        {
+         "n": "6",
+         "text": "Applicable disclosures;"
+        },
+        {
+         "n": "7",
+         "text": "Material correction or revision history."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Additional metadata may be included where appropriate."
+      }
+     ]
+    },
+    {
+     "num": "24",
+     "title": "Archival Integrity",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Published works shall receive stable institutional references."
+        },
+        {
+         "n": "2",
+         "text": "Material amendments shall be documented."
+        },
+        {
+         "n": "3",
+         "text": "Substantive corrections shall not ordinarily be concealed through silent replacement."
+        },
+        {
+         "n": "4",
+         "text": "Confidential submission records shall remain distinct from publicly accessible archives."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VIII",
+   "title": "Post-publication oversight",
+   "articles": [
+    {
+     "num": "25",
+     "title": "Corrections",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Material factual or editorial errors shall be corrected promptly following appropriate verification. Significant corrections shall be accompanied by an identifiable correction notice."
+      }
+     ]
+    },
+    {
+     "num": "26",
+     "title": "Expressions of Concern",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Where credible allegations arise but cannot immediately be resolved, the institution may publish an expression of concern or temporarily restrict access where proportionate."
+      },
+      {
+       "k": "p",
+       "text": "Such measures shall not automatically constitute a determination of misconduct."
+      }
+     ]
+    },
+    {
+     "num": "27",
+     "title": "Retraction and Removal",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Works may be retracted where their reliability or integrity has been fundamentally compromised."
+        },
+        {
+         "n": "2",
+         "text": "Removal may occur where required by law or justified by serious privacy, safety or other exceptional concerns."
+        },
+        {
+         "n": "3",
+         "text": "Retraction notices shall ordinarily identify the reason for the decision."
+        },
+        {
+         "n": "4",
+         "text": "Public records may be preserved where lawful and appropriate without perpetuating the underlying harm."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "IX",
+   "title": "Reconsideration",
+   "articles": [
+    {
+     "num": "28",
+     "title": "Grounds for Reconsideration",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Contributors may request reconsideration on grounds of:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Material procedural irregularity;"
+        },
+        {
+         "n": "2",
+         "text": "Undisclosed reviewer conflict of interest;"
+        },
+        {
+         "n": "3",
+         "text": "Demonstrable factual misunderstanding;"
+        },
+        {
+         "n": "4",
+         "text": "Failure to apply established editorial standards;"
+        },
+        {
+         "n": "5",
+         "text": "Material reviewer misconduct."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Mere disagreement with a reasoned editorial judgment shall not independently establish entitlement to reconsideration."
+      }
+     ]
+    },
+    {
+     "num": "29",
+     "title": "Reconsideration Procedure",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Requests should identify the contested decision and relevant grounds."
+        },
+        {
+         "n": "2",
+         "text": "Where practicable, reconsideration shall involve an editor not responsible for the original determination."
+        },
+        {
+         "n": "3",
+         "text": "The institution may affirm, modify or set aside the original decision."
+        },
+        {
+         "n": "4",
+         "text": "The Founder and Editor-in-Chief shall retain final internal authority."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "X",
+   "title": "Administration",
+   "articles": [
+    {
+     "num": "30",
+     "title": "Review Timelines",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution shall establish indicative review timelines according to publication category, complexity and editorial capacity."
+      },
+      {
+       "k": "p",
+       "text": "Contributors shall be informed of material delays where practicable."
+      },
+      {
+       "k": "p",
+       "text": "Indicative timelines shall not constitute guarantees of publication or acceptance."
+      }
+     ]
+    },
+    {
+     "num": "31",
+     "title": "Records and Confidentiality",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Submission records, review reports and editorial correspondence shall be retained only as necessary for legitimate institutional purposes and applicable legal obligations."
+      },
+      {
+       "k": "p",
+       "text": "Access, retention and deletion shall be governed by the applicable privacy and confidentiality policies."
+      }
+     ]
+    },
+    {
+     "num": "32",
+     "title": "Entry into Effect",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "These Procedures shall enter into internal effect upon adoption by the Founder."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

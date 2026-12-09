@@ -1,0 +1,731 @@
+{
+ "intro": [],
+ "parts": [
+  {
+   "num": "I",
+   "title": "General principles",
+   "articles": [
+    {
+     "num": "1",
+     "title": "Purpose",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "This Policy establishes the principles governing copyright ownership, publication licensing, authorial rights, institutional intellectual property and the lawful use of third-party material."
+      }
+     ]
+    },
+    {
+     "num": "2",
+     "title": "Preservation of Contributor Ownership",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Erga Omnes shall ordinarily operate on an author-owned publication model."
+        },
+        {
+         "n": "2",
+         "text": "Contributors shall retain copyright in their original works to the extent that they lawfully possess such rights."
+        },
+        {
+         "n": "3",
+         "text": "Submission, editorial review, acceptance or publication shall not independently constitute an assignment of copyright."
+        },
+        {
+         "n": "4",
+         "text": "Any transfer of copyright ownership shall require a separate express agreement satisfying applicable legal requirements."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "3",
+     "title": "Applicable Law",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Intellectual property arrangements shall be interpreted consistently with applicable copyright legislation, including the Copyright Act, 1957 of India where applicable."
+      },
+      {
+       "k": "p",
+       "text": "Nothing in this Policy shall extinguish mandatory statutory rights."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "II",
+   "title": "Publication licensing",
+   "articles": [
+    {
+     "num": "4",
+     "title": "Grant of Publication Rights",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Before publication, the institution shall obtain an appropriate licence from the relevant rights holder."
+      },
+      {
+       "k": "p",
+       "text": "The ordinary publication licence shall be non-exclusive, worldwide and royalty-free unless otherwise agreed."
+      },
+      {
+       "k": "p",
+       "text": "Its duration, scope, consideration and termination conditions shall be expressly established in the applicable Contributor Agreement."
+      }
+     ]
+    },
+    {
+     "num": "5",
+     "title": "Scope of Ordinary Publication Rights",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Subject to the Contributor Agreement, Erga Omnes may obtain rights to:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Reproduce the approved work;"
+        },
+        {
+         "n": "2",
+         "text": "Publish and communicate the work through authorised institutional platforms;"
+        },
+        {
+         "n": "3",
+         "text": "Distribute the work in agreed digital and physical publication formats;"
+        },
+        {
+         "n": "4",
+         "text": "Incorporate the work into an identified magazine edition or authorised institutional compilation;"
+        },
+        {
+         "n": "5",
+         "text": "Preserve the work within institutional archives;"
+        },
+        {
+         "n": "6",
+         "text": "Produce accessible versions that do not materially alter its meaning;"
+        },
+        {
+         "n": "7",
+         "text": "Use reasonable excerpts and approved accompanying material for institutional promotion;"
+        },
+        {
+         "n": "8",
+         "text": "Engage necessary technical service providers for the exercise of these rights."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "The licence shall not independently confer unrestricted rights to commercially exploit, adapt or sublicense the work."
+      }
+     ]
+    },
+    {
+     "num": "6",
+     "title": "Reserved Contributor Rights",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Unless expressly agreed otherwise, contributors shall retain the right to:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Republish their work;"
+        },
+        {
+         "n": "2",
+         "text": "Include their work in portfolios, dissertations and collected publications;"
+        },
+        {
+         "n": "3",
+         "text": "Develop derivative works;"
+        },
+        {
+         "n": "4",
+         "text": "Translate or adapt their work;"
+        },
+        {
+         "n": "5",
+         "text": "Grant licences to other parties;"
+        },
+        {
+         "n": "6",
+         "text": "Commercially exploit their own intellectual property."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "These rights shall remain subject to any expressly agreed first-publication or temporary exclusivity arrangement."
+      }
+     ]
+    },
+    {
+     "num": "7",
+     "title": "Additional Uses",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Separate authorisation shall ordinarily be required for:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Substantive adaptations;"
+        },
+        {
+         "n": "2",
+         "text": "Translations;"
+        },
+        {
+         "n": "3",
+         "text": "Commercial syndication to third-party publications;"
+        },
+        {
+         "n": "4",
+         "text": "Licensing for artificial intelligence training;"
+        },
+        {
+         "n": "5",
+         "text": "Merchandising;"
+        },
+        {
+         "n": "6",
+         "text": "Other exploitation materially exceeding the ordinary publication licence."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "III",
+   "title": "Authorial rights",
+   "articles": [
+    {
+     "num": "8",
+     "title": "Attribution",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Contributors shall receive attribution in accordance with their approved publication identity."
+        },
+        {
+         "n": "2",
+         "text": "Attribution may be made through a legal name, pseudonym, collective identity or anonymous designation."
+        },
+        {
+         "n": "3",
+         "text": "The institution shall not falsely attribute authorship or claim authorship of independently contributed work."
+        },
+        {
+         "n": "4",
+         "text": "Attribution arrangements shall be confirmed before publication."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "9",
+     "title": "Integrity of the Work",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The institution shall respect applicable moral rights."
+        },
+        {
+         "n": "2",
+         "text": "Substantive changes affecting an author's argument, conclusions or creative intention shall require author approval."
+        },
+        {
+         "n": "3",
+         "text": "Ordinary editorial and technical amendments may be undertaken within the agreed editorial mandate."
+        },
+        {
+         "n": "4",
+         "text": "The institution shall not knowingly misrepresent the author's position through selective quotation, misleading presentation or unauthorised modification."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "10",
+     "title": "Editorial Contribution",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Ordinary editorial assistance shall not automatically confer co-authorship."
+        },
+        {
+         "n": "2",
+         "text": "Substantial original contributions by editors or collaborators shall be appropriately acknowledged."
+        },
+        {
+         "n": "3",
+         "text": "Where editorial participation gives rise to potential joint authorship, the relevant rights and attribution arrangements shall be established before publication."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "IV",
+   "title": "Institutional intellectual property",
+   "articles": [
+    {
+     "num": "11",
+     "title": "Institutional Assets",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution shall seek to establish and document lawful ownership or appropriate licensing of:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Its name, trademarks and visual identifiers;"
+        },
+        {
+         "n": "2",
+         "text": "Website source code and technical infrastructure;"
+        },
+        {
+         "n": "3",
+         "text": "Original design systems and publication templates;"
+        },
+        {
+         "n": "4",
+         "text": "Institutional documents;"
+        },
+        {
+         "n": "5",
+         "text": "Original promotional material;"
+        },
+        {
+         "n": "6",
+         "text": "Magazine layouts and editorial compilations;"
+        },
+        {
+         "n": "7",
+         "text": "Other works specifically developed for institutional use."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Ownership shall be determined through applicable law and express agreements."
+      }
+     ]
+    },
+    {
+     "num": "12",
+     "title": "Magazine Ownership",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Erga Omnes shall secure the rights necessary to publish and preserve each magazine edition as a collective editorial work."
+        },
+        {
+         "n": "2",
+         "text": "Rights in original selection, arrangement, design and institutional material shall remain distinct from rights in individual contributions."
+        },
+        {
+         "n": "3",
+         "text": "Inclusion within a magazine edition shall not independently transfer ownership of the underlying contribution."
+        },
+        {
+         "n": "4",
+         "text": "The institution shall not claim exclusive ownership of material licensed from third parties."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "13",
+     "title": "Commissioned and Internal Works",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The ownership of commissioned, collaborative and internally produced works shall be expressly established where practicable."
+        },
+        {
+         "n": "2",
+         "text": "Appointment to institutional office shall not independently determine copyright ownership."
+        },
+        {
+         "n": "3",
+         "text": "Agreements shall distinguish between independently authored work and work specifically produced for institutional operations."
+        },
+        {
+         "n": "4",
+         "text": "Any required assignment or licence shall be documented."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "V",
+   "title": "Third-party intellectual property",
+   "articles": [
+    {
+     "num": "14",
+     "title": "Permissions",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Contributors shall identify material incorporated from third-party sources and disclose any relevant permissions, licences or statutory exceptions relied upon."
+      },
+      {
+       "k": "p",
+       "text": "The institution shall undertake proportionate verification before publication."
+      }
+     ]
+    },
+    {
+     "num": "15",
+     "title": "Lawful Quotation and Reproduction",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Appropriate attribution shall be provided for third-party material."
+        },
+        {
+         "n": "2",
+         "text": "Attribution alone shall not constitute permission to reproduce protected material."
+        },
+        {
+         "n": "3",
+         "text": "Reliance upon statutory exceptions shall be assessed according to the circumstances of the proposed use."
+        },
+        {
+         "n": "4",
+         "text": "Where necessary, permission shall be obtained before publication."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "16",
+     "title": "Creative Commons and Public Domain Material",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Material distributed under open licences may be incorporated subject to compliance with the applicable licence conditions."
+        },
+        {
+         "n": "2",
+         "text": "Public domain status shall be assessed with reference to applicable law."
+        },
+        {
+         "n": "3",
+         "text": "Contributors shall not represent protected material as being in the public domain without reasonable justification."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VI",
+   "title": "Anonymous and pseudonymous works",
+   "articles": [
+    {
+     "num": "17",
+     "title": "Ownership and Identity",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Anonymous or pseudonymous publication shall not independently extinguish copyright ownership."
+        },
+        {
+         "n": "2",
+         "text": "The institution shall not claim ownership merely because the contributor's identity is withheld."
+        },
+        {
+         "n": "3",
+         "text": "Rights-holder authorisation shall be established through procedures proportionate to the publication and its associated risks."
+        },
+        {
+         "n": "4",
+         "text": "Confidential identity records shall be governed by the Anonymity and Confidentiality Protocol."
+        },
+        {
+         "n": "5",
+         "text": "The institution shall not publicly disclose identifying information solely for purposes of attribution without appropriate authorisation."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VII",
+   "title": "Withdrawal and archival rights",
+   "articles": [
+    {
+     "num": "18",
+     "title": "Pre-publication Withdrawal",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Contributors may withdraw unpublished works."
+      },
+      {
+       "k": "p",
+       "text": "The institution shall not acquire publication rights solely through receipt of a submission. Confidential retention of limited administrative records may occur where justified under applicable policies and law."
+      }
+     ]
+    },
+    {
+     "num": "19",
+     "title": "Post-publication Withdrawal",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Publication licences shall establish the conditions governing termination and withdrawal."
+        },
+        {
+         "n": "2",
+         "text": "Contributors may request removal or modification of published work."
+        },
+        {
+         "n": "3",
+         "text": "Requests involving safety, privacy, identity protection, legal obligations or serious ethical concerns shall receive appropriate consideration."
+        },
+        {
+         "n": "4",
+         "text": "The institution shall distinguish withdrawal of a work from correction or retraction."
+        },
+        {
+         "n": "5",
+         "text": "Where appropriate and lawful, previously distributed editions and archival records may be preserved."
+        },
+        {
+         "n": "6",
+         "text": "Nothing in this Article shall override mandatory legal rights or expressly agreed termination provisions."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VIII",
+   "title": "Copyright infringement",
+   "articles": [
+    {
+     "num": "20",
+     "title": "Complaints",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution shall maintain a mechanism through which rights holders may report alleged infringement."
+      },
+      {
+       "k": "p",
+       "text": "Complaints shall ordinarily identify:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "The protected work;"
+        },
+        {
+         "n": "2",
+         "text": "The allegedly infringing material;"
+        },
+        {
+         "n": "3",
+         "text": "The complainant's authority or interest;"
+        },
+        {
+         "n": "4",
+         "text": "The basis of the complaint;"
+        },
+        {
+         "n": "5",
+         "text": "Relevant supporting information."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "21",
+     "title": "Assessment and Response",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Credible infringement complaints shall receive timely assessment."
+        },
+        {
+         "n": "2",
+         "text": "The institution may temporarily restrict access to disputed material where appropriate."
+        },
+        {
+         "n": "3",
+         "text": "Affected contributors shall ordinarily receive an opportunity to respond."
+        },
+        {
+         "n": "4",
+         "text": "Material may be corrected, replaced, removed or restored according to the outcome of the assessment and applicable law."
+        },
+        {
+         "n": "5",
+         "text": "The institution shall preserve appropriate records of significant copyright disputes."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "IX",
+   "title": "Implementation",
+   "articles": [
+    {
+     "num": "22",
+     "title": "Contributor Agreements",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Publication shall ordinarily require a documented Contributor Agreement identifying the work, rights holder, licence scope, duration, territorial extent, compensation arrangements and applicable restrictions."
+      }
+     ]
+    },
+    {
+     "num": "23",
+     "title": "Institutional Ownership Register",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution shall maintain a register of significant intellectual property assets, relevant rights holders, licences, assignments and third-party dependencies."
+      }
+     ]
+    },
+    {
+     "num": "24",
+     "title": "Entry into Effect",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "This Policy shall enter into internal effect upon adoption by the Founder."
+      },
+      {
+       "k": "p",
+       "text": "Its implementation shall remain subject to applicable law and legally valid contributor agreements."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "X",
+   "title": "Supplementary provision",
+   "articles": [
+    {
+     "title": "The Intellectual Commons",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Erga Omnes recognises the circulation, accessibility and continued development of knowledge as fundamental to its institutional purpose."
+        },
+        {
+         "n": "2",
+         "text": "The institution shall ordinarily favour open licensing arrangements that permit the lawful dissemination and reuse of published intellectual work while preserving the rights of its creators."
+        },
+        {
+         "n": "3",
+         "text": "Creative Commons licences shall constitute the preferred mechanism for public licensing of eligible contributions."
+        },
+        {
+         "n": "4",
+         "text": "Contributors shall retain copyright ownership unless expressly agreed otherwise."
+        },
+        {
+         "n": "5",
+         "text": "The applicable public licence shall be established with the informed consent of the relevant rights holder and clearly identified upon publication."
+        },
+        {
+         "n": "6",
+         "text": "The institution shall distinguish openly licensed intellectual contributions from its protected trademarks, visual identity, proprietary infrastructure and third-party material."
+        },
+        {
+         "n": "7",
+         "text": "No contribution shall be subjected to an irrevocable public licence without the appropriate authorisation of its rights holder."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

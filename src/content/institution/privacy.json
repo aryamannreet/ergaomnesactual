@@ -1,0 +1,425 @@
+{
+ "intro": [],
+ "parts": [
+  {
+   "articles": [
+    {
+     "num": "1",
+     "title": "Purpose and scope",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Erga Omnes recognises privacy as an essential condition of intellectual independence, personal autonomy and meaningful participation in public discourse."
+      },
+      {
+       "k": "p",
+       "text": "This Policy establishes how personal information is collected, processed, retained, protected and disclosed in connection with the institution's activities."
+      },
+      {
+       "k": "p",
+       "text": "It applies to website visitors, readers, contributors, reviewers, institutional members and other individuals interacting with Erga Omnes."
+      }
+     ]
+    },
+    {
+     "num": "2",
+     "title": "Information collected",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Depending upon the nature of an individual's interaction with the institution, information collected may include:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Contact information;",
+        "Approved contributor names and pseudonyms;",
+        "Voluntarily supplied biographical information;",
+        "Submitted manuscripts and accompanying materials;",
+        "Editorial correspondence;",
+        "Newsletter subscription information;",
+        "Publication permissions and contributor declarations;",
+        "Technical information necessary for website operation and security;",
+        "Information required to administer institutional appointments."
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Erga Omnes shall seek to avoid collecting information that is unnecessary for its legitimate activities."
+      }
+     ]
+    },
+    {
+     "num": "3",
+     "title": "Purposes of processing",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Personal information may be processed for purposes including:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Operating and maintaining institutional platforms;"
+        },
+        {
+         "n": "2",
+         "text": "Receiving and assessing submissions;"
+        },
+        {
+         "n": "3",
+         "text": "Communicating with contributors and reviewers;"
+        },
+        {
+         "n": "4",
+         "text": "Administering publication agreements;"
+        },
+        {
+         "n": "5",
+         "text": "Distributing requested newsletters and communications;"
+        },
+        {
+         "n": "6",
+         "text": "Maintaining institutional records;"
+        },
+        {
+         "n": "7",
+         "text": "Protecting information security;"
+        },
+        {
+         "n": "8",
+         "text": "Investigating complaints and misconduct;"
+        },
+        {
+         "n": "9",
+         "text": "Complying with applicable legal obligations."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Information shall not be processed for materially unrelated purposes without an appropriate lawful basis."
+      }
+     ]
+    },
+    {
+     "num": "4",
+     "title": "Consent and lawful processing",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Where consent is required, Erga Omnes shall seek consent that is informed, specific and freely given."
+      },
+      {
+       "k": "p",
+       "text": "Individuals shall be provided with appropriate means of withdrawing consent."
+      },
+      {
+       "k": "p",
+       "text": "Withdrawal shall not invalidate processing lawfully undertaken before withdrawal or independently extinguish existing legal obligations."
+      },
+      {
+       "k": "p",
+       "text": "Where processing relies upon another lawful basis, that basis shall be identified as appropriate."
+      }
+     ]
+    },
+    {
+     "num": "5",
+     "title": "Contributor identity protection",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Contributors may request named, pseudonymous, confidential or other supported identity arrangements."
+      },
+      {
+       "k": "p",
+       "text": "Protected identity information shall be administered in accordance with the Anonymity and Confidentiality Protocol."
+      },
+      {
+       "k": "p",
+       "text": "Erga Omnes shall distinguish between public attribution and confidential administrative information."
+      },
+      {
+       "k": "p",
+       "text": "Absolute anonymity cannot be guaranteed."
+      }
+     ]
+    },
+    {
+     "num": "6",
+     "title": "Commercial use of personal information",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Erga Omnes shall not sell personal information or disclose protected contributor identities for commercial exploitation."
+      },
+      {
+       "k": "p",
+       "text": "The institution shall not use confidential submission information for behavioural advertising or unrelated commercial profiling."
+      },
+      {
+       "k": "p",
+       "text": "Any future introduction of advertising or additional commercial services shall be accompanied by appropriate disclosure and privacy safeguards."
+      }
+     ]
+    },
+    {
+     "num": "7",
+     "title": "Cookies and technical information",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution may use technical mechanisms necessary for website operation, security and user preferences."
+      },
+      {
+       "k": "p",
+       "text": "Non-essential analytics or tracking technologies shall be disclosed and administered according to applicable consent requirements."
+      },
+      {
+       "k": "p",
+       "text": "Details of technologies actually employed shall be maintained in an accompanying Cookie and Technology Notice."
+      }
+     ]
+    },
+    {
+     "num": "8",
+     "title": "Third-party service providers",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Erga Omnes may engage service providers for hosting, data storage, communication, security, publication and other legitimate operational purposes."
+      },
+      {
+       "k": "p",
+       "text": "Such providers shall receive only information reasonably necessary for their assigned functions. The institution shall assess relevant confidentiality, security, retention and data-processing arrangements."
+      },
+      {
+       "k": "p",
+       "text": "A current register of relevant service providers shall be maintained."
+      }
+     ]
+    },
+    {
+     "num": "9",
+     "title": "International processing",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Information may be processed or stored outside an individual's country of residence where institutional infrastructure or authorised service providers operate internationally."
+      },
+      {
+       "k": "p",
+       "text": "Such processing shall remain subject to applicable restrictions and appropriate safeguards."
+      }
+     ]
+    },
+    {
+     "num": "10",
+     "title": "Information retention",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Personal information shall be retained only for periods reasonably necessary for its identified purposes, applicable legal obligations and legitimate institutional requirements."
+      },
+      {
+       "k": "p",
+       "text": "Retention arrangements shall distinguish between:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Published intellectual works;",
+        "Unpublished submissions;",
+        "Confidential identity information;",
+        "Editorial correspondence;",
+        "Publication agreements;",
+        "Technical records;",
+        "Institutional membership records."
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Information no longer required shall be securely deleted or appropriately anonymised where practicable."
+      }
+     ]
+    },
+    {
+     "num": "11",
+     "title": "Children's personal information",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Erga Omnes recognises the intellectual participation of younger contributors while acknowledging their particular privacy and legal protections."
+      },
+      {
+       "k": "p",
+       "text": "Where required, appropriate parental or guardian authorisation shall be obtained before processing children's personal information."
+      },
+      {
+       "k": "p",
+       "text": "The institution shall not knowingly engage in behavioural monitoring, targeted advertising or other prohibited processing involving children."
+      },
+      {
+       "k": "p",
+       "text": "Participation arrangements involving minors shall remain subject to applicable law."
+      }
+     ]
+    },
+    {
+     "num": "12",
+     "title": "Individual rights",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Subject to applicable law, individuals may request:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Information concerning the processing of their personal data;"
+        },
+        {
+         "n": "2",
+         "text": "Access to relevant personal information;"
+        },
+        {
+         "n": "3",
+         "text": "Correction of inaccurate information;"
+        },
+        {
+         "n": "4",
+         "text": "Completion or updating of incomplete information;"
+        },
+        {
+         "n": "5",
+         "text": "Erasure of information no longer lawfully required;"
+        },
+        {
+         "n": "6",
+         "text": "Withdrawal of consent;"
+        },
+        {
+         "n": "7",
+         "text": "Reconsideration of public attribution;"
+        },
+        {
+         "n": "8",
+         "text": "Resolution of privacy-related grievances."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Requests may require proportionate verification of the requesting individual's authority."
+      }
+     ]
+    },
+    {
+     "num": "13",
+     "title": "Published works and archival records",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Requests concerning published works shall be assessed with regard to privacy, intellectual property, editorial integrity, public interest and applicable law."
+      },
+      {
+       "k": "p",
+       "text": "Deletion of confidential administrative information shall remain distinct from removal of published intellectual work."
+      },
+      {
+       "k": "p",
+       "text": "Erga Omnes cannot guarantee removal of copies previously distributed, independently archived or lawfully reproduced under public licences."
+      }
+     ]
+    },
+    {
+     "num": "14",
+     "title": "Information security",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution shall implement proportionate organisational and technical safeguards against unauthorised access, disclosure, alteration, loss and destruction."
+      },
+      {
+       "k": "p",
+       "text": "Security arrangements shall be reviewed according to institutional capacity, foreseeable risks and applicable legal requirements."
+      },
+      {
+       "k": "p",
+       "text": "No digital system can guarantee absolute security."
+      }
+     ]
+    },
+    {
+     "num": "15",
+     "title": "Security incidents",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Where a personal data breach occurs, Erga Omnes shall undertake appropriate containment, assessment, remediation and notification measures."
+      },
+      {
+       "k": "p",
+       "text": "Affected individuals and competent authorities shall be notified where required by applicable law."
+      }
+     ]
+    },
+    {
+     "num": "16",
+     "title": "Legally required disclosures",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Personal information may be disclosed where required by applicable law or binding legal process."
+      },
+      {
+       "k": "p",
+       "text": "Disclosure shall ordinarily be limited to information necessary to satisfy the relevant obligation. Protected contributor identities shall receive particular consideration under the Anonymity and Confidentiality Protocol."
+      }
+     ]
+    },
+    {
+     "num": "17",
+     "title": "Privacy complaints",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Privacy-related enquiries and complaints may be directed to:"
+      },
+      {
+       "k": "p",
+       "text": "Responsible officer: [To be appointed]"
+      },
+      {
+       "k": "p",
+       "text": "Contact: [Official privacy contact]"
+      },
+      {
+       "k": "p",
+       "text": "Individuals shall retain access to remedies available under applicable law."
+      }
+     ]
+    },
+    {
+     "num": "18",
+     "title": "Amendments",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Material changes to this Policy shall be communicated appropriately."
+      },
+      {
+       "k": "p",
+       "text": "The institution shall maintain an identifiable revision history and obtain renewed consent where legally required."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { InstrumentLinks } from "../../../components/Institution/InstrumentLinks";
 import { LegalNote } from "../../../components/forms/LegalNote";
 import { NewsletterForm } from "../../../components/NewsletterBlock/NewsletterForm";
 import { Tag } from "../../../components/Tag/Tag";
@@ -25,6 +26,9 @@ export default async function Page() {
         L={{ email: t("newsletter.email"), consent: t("newsletter.consent"), submit: t("newsletter.subscribe"), sending: t("form.sending"), required: t("form.required"), summary: t("form.errorSummary"), honeypot: t("form.honeypotLabel"), privacy: t("newsletter.privacy"), successHeading: t("newsletter.successHeading"), successText: t("newsletter.successText") }}
       />
       <div style={{ marginTop: "var(--space-4)" }}><LegalNote t={t} /></div>
+      <div style={{ marginTop: "var(--space-5)" }}>
+        <InstrumentLinks slugs={["manifesto", "privacy"]} heading={t("institution.links.newsletter.heading")} text={t("institution.links.newsletter.text")} />
+      </div>
     </div>
   );
 }

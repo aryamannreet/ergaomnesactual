@@ -8,6 +8,7 @@ import { JsonLd } from "../../components/JsonLd/JsonLd";
 import { siteJsonLd } from "../../lib/seo/jsonld";
 import { getSettings } from "../../lib/settings/settings";
 import { getText } from "../../lib/text/site-text";
+import { HomeAbout } from "../../components/Home/HomeAbout";
 import styles from "./page.module.css";
 
 export default async function Home() {
@@ -20,6 +21,7 @@ export default async function Home() {
         <ArticleCard article={home.lead} lead labels={cardLabels(t, home.lead)} />
       </section>
     ),
+    about: <HomeAbout key="about" t={t} />,
     latest: home.cards.length > 0 && (
       <section key="latest" aria-labelledby="home-latest">
         <h2 id="home-latest" className={styles.head}>{t("home.latest")} <Link className={styles.more} href="/writing">{t("home.allWriting")}</Link></h2>

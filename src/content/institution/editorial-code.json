@@ -1,0 +1,639 @@
+{
+ "intro": [],
+ "parts": [
+  {
+   "num": "I",
+   "title": "General editorial principles",
+   "articles": [
+    {
+     "num": "1",
+     "title": "Purpose",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "This Code establishes the substantive principles, standards and responsibilities governing the assessment, development and publication of intellectual and creative work by Erga Omnes."
+      }
+     ]
+    },
+    {
+     "num": "2",
+     "title": "Editorial Independence",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Editorial decisions shall remain independent of external political, commercial and institutional interests."
+        },
+        {
+         "n": "2",
+         "text": "No contributor shall be required to subscribe to a prescribed ideological or philosophical position."
+        },
+        {
+         "n": "3",
+         "text": "Disagreement with the personal convictions of an editor shall not independently constitute grounds for rejection."
+        },
+        {
+         "n": "4",
+         "text": "Publication shall not constitute institutional endorsement unless expressly designated as an institutional statement."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "3",
+     "title": "Equality of Editorial Consideration",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Submissions shall be evaluated principally upon their substantive merits."
+        },
+        {
+         "n": "2",
+         "text": "Age, qualifications, institutional affiliation, nationality and previous publication experience shall not independently determine eligibility or acceptance."
+        },
+        {
+         "n": "3",
+         "text": "Editors shall distinguish deficiencies of technical execution from deficiencies of intellectual substance."
+        },
+        {
+         "n": "4",
+         "text": "Where practicable, preliminary assessment shall occur without reference to unnecessary identifying information."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "II",
+   "title": "Publication classifications",
+   "articles": [
+    {
+     "num": "4",
+     "title": "Articles",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Articles may include commentary, opinion, advocacy, criticism, reporting, essays, interviews and other forms of intellectual expression."
+      },
+      {
+       "k": "p",
+       "text": "Articles shall demonstrate:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "An identifiable central proposition or purpose;"
+        },
+        {
+         "n": "2",
+         "text": "Originality of perspective or execution;"
+        },
+        {
+         "n": "3",
+         "text": "Coherence of argument or presentation;"
+        },
+        {
+         "n": "4",
+         "text": "Appropriate substantiation of factual claims;"
+        },
+        {
+         "n": "5",
+         "text": "Intellectual or creative significance."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Articles shall not be required to conform to formal academic conventions unless their subject matter necessitates such standards."
+      }
+     ]
+    },
+    {
+     "num": "5",
+     "title": "Papers",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Papers shall constitute structured research or sustained scholarly inquiry."
+      },
+      {
+       "k": "p",
+       "text": "They shall ordinarily demonstrate:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "A clearly articulated research question or thesis;"
+        },
+        {
+         "n": "2",
+         "text": "Engagement with relevant existing literature;"
+        },
+        {
+         "n": "3",
+         "text": "An identifiable and appropriate methodology;"
+        },
+        {
+         "n": "4",
+         "text": "Accurate and traceable citation;"
+        },
+        {
+         "n": "5",
+         "text": "Coherent analysis;"
+        },
+        {
+         "n": "6",
+         "text": "A substantive contribution to the relevant field;"
+        },
+        {
+         "n": "7",
+         "text": "Recognition of material limitations and uncertainties."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Publication as a Paper shall not automatically imply academic accreditation or external peer review."
+      },
+      {
+       "k": "p",
+       "text": "The nature of the review undertaken shall be accurately represented."
+      }
+     ]
+    },
+    {
+     "num": "6",
+     "title": "Erga Omnes Magazine",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Magazine contributions shall be evaluated both independently and in relation to the edition as a collective intellectual and creative work."
+      },
+      {
+       "k": "p",
+       "text": "Selection may additionally consider:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Thematic relevance;"
+        },
+        {
+         "n": "2",
+         "text": "Interdisciplinary significance;"
+        },
+        {
+         "n": "3",
+         "text": "Creative distinctiveness;"
+        },
+        {
+         "n": "4",
+         "text": "Complementarity with other contributions;"
+        },
+        {
+         "n": "5",
+         "text": "Visual and editorial coherence;"
+        },
+        {
+         "n": "6",
+         "text": "Contribution to the intellectual architecture of the edition."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "A work may satisfy general publication standards without satisfying the particular curatorial requirements of a magazine edition."
+      }
+     ]
+    },
+    {
+     "num": "7",
+     "title": "Creative and Visual Works",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Creative works shall be evaluated through standards appropriate to their medium."
+      },
+      {
+       "k": "p",
+       "text": "Originality, expressive intention, technical execution, contextual significance and ethical integrity shall constitute relevant considerations."
+      },
+      {
+       "k": "p",
+       "text": "Documentary material shall remain distinguishable from fictional, illustrative or digitally manipulated material."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "III",
+   "title": "Substantive editorial standards",
+   "articles": [
+    {
+     "num": "8",
+     "title": "Originality",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Contributions shall ordinarily introduce a distinctive idea, interpretation, observation, investigation or creative expression."
+        },
+        {
+         "n": "2",
+         "text": "Originality may arise through synthesis, reinterpretation, interdisciplinary connection or the examination of neglected questions."
+        },
+        {
+         "n": "3",
+         "text": "The mere repetition of established arguments without meaningful development may constitute grounds for rejection."
+        },
+        {
+         "n": "4",
+         "text": "Originality shall not be confused with novelty pursued solely for provocation."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "9",
+     "title": "Intellectual Rigour",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Arguments shall possess internal coherence."
+        },
+        {
+         "n": "2",
+         "text": "Material conclusions shall be reasonably supported by their premises, evidence or methodology."
+        },
+        {
+         "n": "3",
+         "text": "Contributors shall distinguish established facts from interpretation, inference, speculation and opinion."
+        },
+        {
+         "n": "4",
+         "text": "The strength of evidentiary requirements shall correspond to the nature and significance of the claims advanced."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "10",
+     "title": "Factual Integrity",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Material factual claims shall be capable of reasonable verification."
+        },
+        {
+         "n": "2",
+         "text": "Contributors shall not knowingly misrepresent evidence, quotations, statistics or sources."
+        },
+        {
+         "n": "3",
+         "text": "Material uncertainty shall be acknowledged where relevant."
+        },
+        {
+         "n": "4",
+         "text": "Opinion and advocacy shall not exempt factual assertions from verification."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "11",
+     "title": "Editorial Execution",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Contributions shall communicate their substantive purpose effectively."
+        },
+        {
+         "n": "2",
+         "text": "Editors shall assess clarity, structure, precision and suitability to the intended format."
+        },
+        {
+         "n": "3",
+         "text": "Linguistic sophistication shall not substitute for intellectual substance."
+        },
+        {
+         "n": "4",
+         "text": "Technical deficiencies capable of reasonable correction should not automatically result in rejection where the underlying contribution demonstrates exceptional potential."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "IV",
+   "title": "Opinion, activism and disagreement",
+   "articles": [
+    {
+     "num": "12",
+     "title": "Political and Philosophical Expression",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Erga Omnes may publish contributions advocating political, philosophical, social, economic or institutional change."
+        },
+        {
+         "n": "2",
+         "text": "Contributors may defend, oppose or critically examine political movements, governments, institutions and prevailing conventions."
+        },
+        {
+         "n": "3",
+         "text": "Editorial standards shall be applied consistently across ideological positions."
+        },
+        {
+         "n": "4",
+         "text": "The institution shall not be obliged to provide equal publication space to every position."
+        },
+        {
+         "n": "5",
+         "text": "Controversy alone shall constitute neither grounds for acceptance nor grounds for rejection."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "13",
+     "title": "Limits of Publication",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "The institution may decline material involving:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Fabrication, plagiarism or fraudulent representation;"
+        },
+        {
+         "n": "2",
+         "text": "Unlawful threats or incitement;"
+        },
+        {
+         "n": "3",
+         "text": "Targeted harassment or unjustified disclosure of private information;"
+        },
+        {
+         "n": "4",
+         "text": "Materially deceptive presentation of evidence;"
+        },
+        {
+         "n": "5",
+         "text": "Unlawful defamatory content;"
+        },
+        {
+         "n": "6",
+         "text": "Unauthorised infringement of intellectual property;"
+        },
+        {
+         "n": "7",
+         "text": "Serious and unjustified risks to individuals;"
+        },
+        {
+         "n": "8",
+         "text": "Other material violations of applicable law or institutional ethics."
+        }
+       ]
+      },
+      {
+       "k": "p",
+       "text": "Restrictions shall be applied with regard to the distinction between criticism of ideas or institutions and unlawful or abusive conduct directed towards individuals."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "V",
+   "title": "Editorial development",
+   "articles": [
+    {
+     "num": "14",
+     "title": "Developmental Responsibility",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Erga Omnes shall recognise the development of emerging contributors as an institutional function."
+        },
+        {
+         "n": "2",
+         "text": "Submissions demonstrating substantial intellectual or creative potential may be admitted into editorial development."
+        },
+        {
+         "n": "3",
+         "text": "Development may include structural guidance, methodological assistance, research recommendations and linguistic editing."
+        },
+        {
+         "n": "4",
+         "text": "Admission into editorial development shall not constitute a guarantee of publication."
+        },
+        {
+         "n": "5",
+         "text": "Developmental opportunities shall remain subject to available editorial capacity."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "15",
+     "title": "Authorial Independence",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Editors shall seek to preserve the individual voice and intellectual position of contributors."
+        },
+        {
+         "n": "2",
+         "text": "Editors shall not require ideological conformity as a condition of publication."
+        },
+        {
+         "n": "3",
+         "text": "Material changes to an author's argument, conclusions or expressive intention shall require the author's approval."
+        },
+        {
+         "n": "4",
+         "text": "Contributors may decline proposed amendments or withdraw unpublished work."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VI",
+   "title": "Editorial integrity",
+   "articles": [
+    {
+     "num": "16",
+     "title": "Reviewer Responsibilities",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "Reviewers shall:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Assess work within the limits of their competence;"
+        },
+        {
+         "n": "2",
+         "text": "Disclose material conflicts of interest;"
+        },
+        {
+         "n": "3",
+         "text": "Maintain submission confidentiality;"
+        },
+        {
+         "n": "4",
+         "text": "Provide reasoned assessments;"
+        },
+        {
+         "n": "5",
+         "text": "Distinguish personal disagreement from substantive deficiency;"
+        },
+        {
+         "n": "6",
+         "text": "Avoid unauthorised use of unpublished material;"
+        },
+        {
+         "n": "7",
+         "text": "Recommend additional specialist review where necessary."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "17",
+     "title": "Confidentiality",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Unpublished submissions shall be treated as confidential."
+        },
+        {
+         "n": "2",
+         "text": "Reviewer and contributor identities shall be protected according to the applicable review and anonymity arrangements."
+        },
+        {
+         "n": "3",
+         "text": "Submissions shall not be disclosed to unauthorised persons."
+        },
+        {
+         "n": "4",
+         "text": "Unpublished material shall not be uploaded to external services, including AI systems, without appropriate authorisation and confidentiality safeguards."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "num": "18",
+     "title": "Editorial Accountability",
+     "blocks": [
+      {
+       "k": "ol",
+       "items": [
+        {
+         "n": "1",
+         "text": "Significant editorial decisions shall be documented."
+        },
+        {
+         "n": "2",
+         "text": "Contributors shall ordinarily receive reasons for substantive rejection following formal review."
+        },
+        {
+         "n": "3",
+         "text": "Allegations of procedural irregularity or material reviewer misconduct may be submitted for reconsideration."
+        },
+        {
+         "n": "4",
+         "text": "The Founder and Editor-in-Chief shall retain final internal editorial authority, subject to the Institutional Charter."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": "VII",
+   "title": "Implementation",
+   "articles": [
+    {
+     "num": "19",
+     "title": "Relationship with Other Instruments",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "This Code shall operate in conjunction with the Institutional Charter, Publication Procedures, Research and Publication Ethics Policy, Contributor Agreement and Anonymity Protocol."
+      }
+     ]
+    },
+    {
+     "num": "20",
+     "title": "Entry into Effect",
+     "blocks": [
+      {
+       "k": "p",
+       "text": "This Code shall enter into internal effect upon adoption by the Founder."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

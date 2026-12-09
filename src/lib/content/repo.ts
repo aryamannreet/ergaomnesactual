@@ -176,7 +176,7 @@ const homeRaw = z.object({
   featuredIds: z.array(z.string()).nullish().transform((v) => v ?? []),
   sections: z.array(z.string()).nullish().transform((v) => v ?? []),
 });
-export const HOME_SECTIONS = ["lead", "latest", "papers", "newsletter"] as const;
+export const HOME_SECTIONS = ["lead", "about", "latest", "papers", "newsletter"] as const;
 export type HomeSection = (typeof HOME_SECTIONS)[number];
 
 export const getHome = cache(async () => {

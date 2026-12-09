@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { InstrumentLinks } from "../../../components/Institution/InstrumentLinks";
 import { NewsletterBlock } from "../../../components/NewsletterBlock/NewsletterBlock";
 import { TeamPage } from "../../../components/TeamPage/TeamPage";
 import { Tag } from "../../../components/Tag/Tag";
@@ -26,6 +27,9 @@ export default async function Team() {
         <h1 style={{ font: "var(--text-display-xl)", letterSpacing: "var(--tracking-display-xl)", maxWidth: 900, marginBottom: "var(--space-3)" }}>{t("team.title")}</h1>
         <p className="t-lede" style={{ maxWidth: 720 }}>{t("team.lede")}</p>
       </header>
+      <div style={{ marginBottom: "var(--space-5)" }}>
+        <InstrumentLinks slugs={["charter"]} heading={t("institution.links.team.heading")} text={t("institution.links.team.text")} />
+      </div>
       <TeamPage
         core={tier("core")} editors={tier("editor")} advisers={tier("adviser")} contributors={rows} labels={labels}
         joinSlot={<NewsletterBlock heading={t("team.joinHeading")} text={t("team.joinText")} label={t("team.joinAction")} href="/write-for-us" />}

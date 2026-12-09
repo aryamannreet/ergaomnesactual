@@ -18,6 +18,13 @@ const STATIC_PAGES: [string, string][] = [
   ["Contact", "/contact"],
   ["Newsletter", "/newsletter"],
   ["Glossary", "/glossary"],
+  ["About", "/about"],
+  ["Institution directory", "/institution"],
+  ["Institution, founding", "/institution/founding"],
+  ["Institution, publishing", "/institution/publishing"],
+  ["Institution, legal", "/institution/legal"],
+  ["Manifesto", "/institution/manifesto"],
+  ["Privacy policy", "/institution/privacy"],
 ];
 
 /** Third-party noise that is expected when the machine is offline or the bot challenge is not configured. */

@@ -1,4 +1,5 @@
 import { isReservedSlug } from "../reserved-slugs";
+import { INSTRUMENTS } from "../institution/registry";
 import { absoluteUrl } from "../site-url";
 
 /**
@@ -8,7 +9,7 @@ import { absoluteUrl } from "../site-url";
  */
 export type SitemapEntry = { url: string; lastModified?: Date; changeFrequency?: "daily" | "weekly" | "monthly" | "yearly"; priority?: number };
 
-export const STATIC_PUBLIC_PATHS = ["/", "/writing", "/team", "/gallery", "/write-for-us", "/contact", "/newsletter", "/glossary"] as const;
+export const STATIC_PUBLIC_PATHS = ["/", "/writing", "/team", "/gallery", "/write-for-us", "/contact", "/newsletter", "/glossary", "/about", "/institution", "/institution/founding", "/institution/publishing", "/institution/legal", ...INSTRUMENTS.map((d) => `/institution/${d.slug}`)] as const;
 
 type Dated = { slug: string; date?: string | null };
 export type SitemapInput = {

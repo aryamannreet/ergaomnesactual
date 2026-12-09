@@ -87,8 +87,8 @@ export const settings = defineType({
         defineField({ name: "featuredArticles", title: "Cards under the lead (up to 6)", type: "array", of: [defineArrayMember({ type: "reference", to: [{ type: "article" }] })], validation: (Rule) => Rule.max(6) }),
         defineField({
           name: "sections", title: "Order of sections", type: "array", of: [defineArrayMember({ type: "string" })],
-          options: { list: [{ title: "Lead story", value: "lead" }, { title: "Latest pieces", value: "latest" }, { title: "Papers", value: "papers" }, { title: "Newsletter block", value: "newsletter" }] },
-          description: "Add, remove and drag to reorder. Empty means: lead story, latest pieces, papers, newsletter.",
+          options: { list: [{ title: "Lead story", value: "lead" }, { title: "About the house", value: "about" }, { title: "Latest pieces", value: "latest" }, { title: "Papers", value: "papers" }, { title: "Newsletter block", value: "newsletter" }] },
+          description: "Add, remove and drag to reorder. Empty means: lead story, about the house, latest pieces, papers, newsletter.",
         }),
       ],
     }),

@@ -1,0 +1,46 @@
+.page { padding-block: var(--space-5) var(--space-6); display: grid; gap: var(--space-6); }
+.hero { border-top: var(--stroke-block) solid var(--rule); padding-top: var(--space-4); display: grid; gap: var(--space-3); justify-items: start; grid-template-columns: minmax(0, 1fr); }
+.heroTitle { font: var(--text-display-xl); letter-spacing: var(--tracking-display-xl); max-width: 1000px; overflow-wrap: anywhere; }
+.heroLede { font: var(--text-lede); letter-spacing: var(--tracking-lede); max-width: 720px; }
+.band { display: grid; gap: var(--space-4); }
+.h2 { font: var(--text-h1); letter-spacing: var(--tracking-h1); border-top: var(--stroke-block) solid var(--rule); padding-top: var(--space-3); }
+
+/* The three groups */
+.groups { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+.group { display: flex; flex-direction: column; gap: var(--space-2); height: 100%; padding: var(--space-4); background: var(--surface); color: var(--ink); text-decoration: none; border: var(--stroke-heavy) solid var(--rule); box-shadow: var(--shadow-hard); transition: transform var(--motion-fast) var(--ease-weighted), box-shadow var(--motion-fast) var(--ease-weighted); }
+.group:hover { transform: translate(4px, 4px); box-shadow: 4px 4px 0 var(--red); }
+.group:active { transform: translate(8px, 8px); box-shadow: none; }
+.groupNum { font: var(--text-h1); letter-spacing: var(--tracking-h1); color: var(--red-text); }
+.groupTitle { font: var(--text-h2); letter-spacing: var(--tracking-h2); overflow-wrap: anywhere; }
+.groupText { font: var(--text-body-small); letter-spacing: var(--tracking-body-small); flex: 1; }
+.groupList { font: var(--text-cite); letter-spacing: var(--tracking-cite); color: var(--ink-muted); border-top: var(--stroke-rule) solid var(--rule); padding-top: var(--space-2); }
+
+/* Cards in a group hub */
+.cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.card { display: flex; flex-direction: column; gap: var(--space-2); height: 100%; padding: var(--space-4); background: var(--surface); color: var(--ink); text-decoration: none; border: var(--stroke-heavy) solid var(--rule); box-shadow: var(--shadow-hard); transition: transform var(--motion-fast) var(--ease-weighted), box-shadow var(--motion-fast) var(--ease-weighted); }
+.card:hover { transform: translate(4px, 4px); box-shadow: 4px 4px 0 var(--red); }
+.card:active { transform: translate(8px, 8px); box-shadow: none; }
+.cardRef { font: var(--text-cite); letter-spacing: var(--tracking-cite); color: var(--red-text); font-weight: 700; text-transform: uppercase; }
+.cardTitle { font: var(--text-h3); letter-spacing: var(--tracking-h3); overflow-wrap: anywhere; border-top: var(--stroke-block) solid var(--rule); padding-top: var(--space-2); }
+.cardText { font: var(--text-body-small); letter-spacing: var(--tracking-body-small); flex: 1; }
+.cardFoot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.cardGo { font: var(--text-button); letter-spacing: var(--tracking-button); text-transform: uppercase; }
+
+/* Register */
+.regText { font: var(--text-body); max-width: 720px; }
+.tableWrap { overflow-x: auto; border: var(--stroke-heavy) solid var(--rule); box-shadow: var(--shadow-hard); background: var(--surface); }
+.table { border-collapse: collapse; width: 100%; min-width: 640px; font: var(--text-body-small); }
+.table th, .table td { text-align: left; vertical-align: middle; padding: var(--space-3); border-top: var(--stroke-hair) solid var(--rule); }
+.table thead th { background: var(--ink); color: var(--ground); font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; border-top: 0; }
+.refCell { font: var(--text-cite); letter-spacing: var(--tracking-cite); font-weight: 700; color: var(--red-text); white-space: nowrap; }
+.revCell { font: var(--text-cite); }
+.table td a { color: var(--ink); text-underline-offset: var(--space-1); }
+.table td a:hover { background: var(--mark); color: var(--on-mark); }
+.indent th, .indent td { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+.indent td:nth-child(2) { padding-left: var(--space-5); }
+.noticeWrap { max-width: 760px; }
+.back a { font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink); border-bottom: var(--stroke-rule) solid var(--rule); text-decoration: none; }
+.back a:hover { background: var(--mark); color: var(--on-mark); }
+
+@media (max-width: 999px) { .groups { grid-template-columns: 1fr; } .cards { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .group, .card { transition: none; } }
