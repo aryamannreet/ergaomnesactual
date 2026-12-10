@@ -1,9 +1,25 @@
 .footer { margin-top: var(--space-7); border-top: var(--stroke-block) solid var(--rule); background: var(--surface); }
-.inner { display: grid; gap: var(--space-4); padding-block: var(--space-5); }
+.inner { display: grid; gap: var(--space-5); padding-block: var(--space-6) var(--space-5); }
+
+.about { display: grid; gap: var(--space-3); max-width: 68ch; }
 .name { font: var(--text-h3); letter-spacing: var(--tracking-h3); }
-.tagline { font: var(--text-body-small); color: var(--ink-muted); }
-.lists { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
-.lists ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); padding: 0; list-style: none; }
-.lists a { font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink); text-underline-offset: var(--space-1); }
-.lists a:hover { background: var(--mark); color: var(--on-mark); }
-.note, .copy { font: var(--text-caption); color: var(--ink-muted); }
+.tagline { font: var(--text-body-small); letter-spacing: var(--tracking-body-small); color: var(--ink-muted); }
+.description { font: var(--text-body-small); letter-spacing: var(--tracking-body-small); }
+.founded { font: var(--text-caption); letter-spacing: var(--tracking-caption); color: var(--ink-muted); }
+
+.groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+.group { display: grid; align-content: start; gap: var(--space-2); }
+.legal { grid-column: 1 / -1; border-top: var(--stroke-hair) solid var(--rule); padding-top: var(--space-4); }
+.label { font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-muted); padding-bottom: var(--space-2); border-bottom: var(--stroke-hair) solid var(--rule); }
+
+.list { display: grid; padding: 0; list-style: none; }
+.legal .list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-4); }
+.list a { display: inline-flex; align-items: center; min-height: 44px; font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink); text-underline-offset: var(--space-1); }
+.list a:hover { background: var(--mark); color: var(--on-mark); }
+
+.copy { font: var(--text-caption); letter-spacing: var(--tracking-caption); color: var(--ink-muted); border-top: var(--stroke-hair) solid var(--rule); padding-top: var(--space-4); margin-top: var(--space-4); }
+
+@media (max-width: 760px) {
+  .groups { grid-template-columns: 1fr; }
+  .legal .list { grid-template-columns: 1fr; }
+}

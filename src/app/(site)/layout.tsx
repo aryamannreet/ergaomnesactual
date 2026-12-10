@@ -47,7 +47,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           ticker={ticker}
           labels={{ home: t("a11y.homeLink"), nav: t("a11y.mainNavigation"), tickerRegion: t("a11y.tickerRegion"), tickerKeyword: t("ticker.keyword"), pause: t("ticker.pause"), play: t("ticker.play") }}
         />
-        <FormText challenge={{ label: t("form.challenge.label"), loading: t("form.challenge.loading"), failed: t("form.challenge.failed") }}>
+        <FormText challenge={{ label: t("form.challenge.label"), loading: t("form.challenge.loading"), failed: t("form.challenge.failed"), expired: t("form.challenge.expired") }}>
           <main id="main" tabIndex={-1}>{children}</main>
         </FormText>
         <Footer
@@ -57,7 +57,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           links={s.footerLinks}
           groups={s.footerGroups}
           social={s.socialLinks}
-          labels={{ nav: t("a11y.footerNavigation"), social: t("a11y.socialLinks"), copyright: t("footer.copyright", { year: new Date().getFullYear(), siteName: s.siteName }), note: t("footer.foundedBy") }}
+          labels={{ nav: t("a11y.footerNavigation"), social: t("a11y.socialLinks"), copyright: t("footer.copyright", { year: new Date().getFullYear(), siteName: s.siteName }), note: t("footer.foundedBy"), legal: t("footer.legal") }}
         />
         <div className="page" style={{ paddingBlock: "var(--space-4)" }}>
           <ThemeToggle label={t("theme.label")} concrete={t("theme.concrete")} night={t("theme.night")} initial={s.defaultTheme} />

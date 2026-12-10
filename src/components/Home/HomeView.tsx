@@ -46,13 +46,13 @@ export async function HomeView({ preview }: { preview?: PreviewScope }) {
         {lead?.format === "article" && <ArticleCard article={lead} lead labels={cardLabels(t, lead)} />}
         {lead && lead.format !== "article" && (
           <>
-            {"cover" in lead && lead.cover && <Figure image={lead.cover} priority />}
+            {"cover" in lead && lead.cover && <Figure image={lead.cover} sizes="(min-width: 1200px) 1152px, 100vw" />}
             <WorkRows works={[lead]} anonymous={t("credit.anonymous")} />
           </>
         )}
         {featuredCollection && (
           <>
-            {featuredCollection.cover && <Figure image={featuredCollection.cover} priority />}
+            {featuredCollection.cover && <Figure image={featuredCollection.cover} sizes="(min-width: 1200px) 1152px, 100vw" />}
             <h3><Link href={`/collections/${featuredCollection.slug}`}>{featuredCollection.title}</Link></h3>
             <p>{featuredCollection.premise}</p>
           </>
@@ -61,8 +61,14 @@ export async function HomeView({ preview }: { preview?: PreviewScope }) {
     ),
     branches: (
       <section key="branches" aria-label={t("home.branches")} className={styles.branches}>
-        <div><h2><Link href="/originals">{t("originals.title")}</Link></h2><p>{t("originals.intro")}</p></div>
-        <div><h2><Link href="/publications">{t("publications.title")}</Link></h2><p>{t("publications.intro")}</p></div>
+        <div className={styles.branch}>
+          <h2 className={styles.branchTitle}><Link className={styles.branchLink} href="/originals">{t("originals.title")} <span className={styles.branchArrow} aria-hidden="true">→</span></Link></h2>
+          <p className={styles.branchText}>{t("originals.intro")}</p>
+        </div>
+        <div className={styles.branch}>
+          <h2 className={styles.branchTitle}><Link className={styles.branchLink} href="/publications">{t("publications.title")} <span className={styles.branchArrow} aria-hidden="true">→</span></Link></h2>
+          <p className={styles.branchText}>{t("publications.intro")}</p>
+        </div>
       </section>
     ),
     about: <HomeAbout key="about" t={t} />,

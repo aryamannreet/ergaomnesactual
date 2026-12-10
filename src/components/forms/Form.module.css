@@ -2,6 +2,10 @@
 .form { display: grid; gap: var(--space-4); max-width: 720px; }
 .field { display: grid; gap: var(--space-2); border: 0; padding: 0; min-width: 0; }
 .label, .legend { font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink); padding: 0; }
+/* Security check: its own field with form-field spacing; the box reserves the widget height (65px) so nothing shifts. */
+.challenge { display: grid; gap: var(--space-2); padding-block: var(--space-2); min-width: 0; }
+.challengeBox { min-height: 65px; max-width: 100%; }
+.challengeBox[hidden] { display: none; }
 .req { color: var(--red-text); margin-left: var(--space-1); }
 .hint { font: var(--text-caption); letter-spacing: var(--tracking-caption); color: var(--ink-muted); }
 .input, .area, .select {

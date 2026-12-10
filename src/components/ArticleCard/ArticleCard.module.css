@@ -10,6 +10,8 @@
   text-decoration: none;
   transition: transform var(--motion-fast) var(--ease-weighted), box-shadow var(--motion-fast) var(--ease-weighted);
 }
+/* The lead sits alone in a block-level section: 100% height would resolve against the section and overflow it. */
+.lead { height: auto; }
 .card:hover { transform: translate(4px, 4px); box-shadow: 4px 4px 0 var(--red); }
 .card:active { transform: translate(8px, 8px); box-shadow: none; }
 .card:focus-visible { outline: var(--stroke-heavy) solid var(--focus); outline-offset: var(--stroke-heavy); }
@@ -17,6 +19,7 @@
 
 .body { flex: 1; padding: var(--space-4); border-top: var(--stroke-block) solid var(--rule); margin-top: -1px; }
 .body > :first-child { margin-bottom: var(--space-3); }
+.body > :last-child { margin-bottom: 0; }
 .title { font-family: var(--font-display); font-size: 28px; line-height: 30px; letter-spacing: -0.5px; font-weight: 400; margin-bottom: var(--space-2); overflow-wrap: anywhere; }
 .lead .title { font-size: 36px; line-height: 38px; }
 .dek { font: var(--text-body-small); letter-spacing: var(--tracking-body-small); margin-bottom: var(--space-3); }

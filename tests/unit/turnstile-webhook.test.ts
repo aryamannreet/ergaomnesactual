@@ -63,3 +63,12 @@ describe("webhook signatures", () => {
     expect(ALLOWED_TAGS.has("pitch")).toBe(false);
   });
 });
+
+import { it as itSecret, expect as expectSecret } from "vitest";
+import { verifyTurnstile as verifyWithSecret } from "../../src/lib/security/turnstile";
+
+itSecret("reports a rejected secret as unavailable, not as a failed visitor", async () => {
+  const fetchImpl = (async () => new Response(JSON.stringify({ success: false, "error-codes": ["invalid-input-secret"] }))) as typeof fetch;
+  const out = await verifyWithSecret("x".repeat(20), { env: { TURNSTILE_SECRET_KEY: "secret", NODE_ENV: "production" } as unknown as NodeJS.ProcessEnv, fetchImpl, expectedHost: "example.com" });
+  expectSecret(out).toBe("unavailable");
+});

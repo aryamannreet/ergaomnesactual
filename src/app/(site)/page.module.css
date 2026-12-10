@@ -1,5 +1,6 @@
 .home { padding-block: var(--space-5) var(--space-6); display: grid; gap: var(--space-6); }
-.lead { display: block; }
+/* The card's hard shadow (8px) plus a section-sized gap (space-7 in total with the grid gap) keeps the next section clear. */
+.lead { display: block; margin-bottom: calc(var(--space-7) - var(--space-6)); padding-right: var(--space-2); padding-bottom: var(--space-2); }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
 .head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; font: var(--text-h1); letter-spacing: var(--tracking-h1); border-top: var(--stroke-block) solid var(--rule); padding-top: var(--space-3); margin-bottom: var(--space-4); }
 .more { font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: var(--stroke-rule) solid var(--rule); }
@@ -31,19 +32,45 @@
   margin-top: var(--space-3);
 }
 
+/* Originals and Publications: headings (ink, display type), not inline links. The whole title is the link. */
 .branches {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  gap: var(--space-4);
+  gap: var(--space-5) var(--space-4);
 }
 
-.branches > div {
+.branch {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
   border-top: var(--stroke-heavy) solid var(--rule);
-  padding-block: var(--space-3);
+  padding-top: var(--space-3);
 }
 
-.branches h2 {
+.branchTitle {
   font: var(--text-h2);
+  letter-spacing: var(--tracking-h2);
+}
+
+.branchLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.branchLink:hover { background: var(--mark); color: var(--on-mark); }
+
+.branchArrow { display: inline-block; transition: transform var(--motion-base) var(--ease-weighted); }
+.branchLink:hover .branchArrow,
+.branchLink:focus-visible .branchArrow { transform: translateX(var(--space-1)); }
+
+.branchText {
+  font: var(--text-body-small);
+  letter-spacing: var(--tracking-body-small);
+  color: var(--ink-muted);
+  max-width: 52ch;
 }
 
 @media (max-width: 999px) {

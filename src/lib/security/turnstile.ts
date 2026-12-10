@@ -25,7 +25,9 @@ export async function verifyTurnstile(
       cache: "no-store",
     });
     if (!res.ok) return "unavailable";
-    const out = (await res.json()) as { success?: boolean; hostname?: string };
+    const out = (await res.json()) as { success?: boolean; hostname?: string; "error-codes"?: string[] };
+    // A wrong or missing secret is our configuration fault, not the visitor's: report it as unavailable.
+    if (out["error-codes"]?.some((c) => c === "invalid-input-secret" || c === "missing-input-secret")) return "unavailable";
     if (out.success !== true) return "failed";
     // A token minted for another site must not pass. Cloudflare's published test keys report "example.com".
     const isTestKey = env.NODE_ENV !== "production" && /^[123]x0{20,}/.test(secret);

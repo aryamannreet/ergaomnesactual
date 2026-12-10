@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "../Button";
 import { CheckField, ErrorSummary, Honeypot, SelectField, TextField, formStyles as s } from "../forms/fields";
 import { formValues, useSubmit } from "../forms/useSubmit";
-import { Challenge } from "../forms/Challenge";
+import { CHALLENGE_ENABLED, Challenge, type ChallengeStatus } from "../forms/Challenge";
 
 export type NewsletterLabels = {
   email: string; consent: string; submit: string; sending: string; required: string; summary: string; honeypot: string; privacy: string;
@@ -16,6 +16,8 @@ export type NewsletterLabels = {
 export function NewsletterForm({ L, errors: E, formErrors, id = "nl" }: { L: NewsletterLabels; errors: Record<string, string>; formErrors: Record<string, string>; id?: string }) {
   const { state, errors, formError, submit } = useSubmit<{ ok: boolean }>("/api/newsletter");
   const done = useRef<HTMLHeadingElement>(null);
+  const [check, setCheck] = useState<ChallengeStatus>("pending");
+  const blocked = CHALLENGE_ENABLED && check !== "ready";
   useEffect(() => { if (state === "done") done.current?.focus(); }, [state]);
 
   if (state === "done") {
@@ -33,8 +35,8 @@ export function NewsletterForm({ L, errors: E, formErrors, id = "nl" }: { L: New
       ]} />
       <CheckField name="consent" label={L.consent} error={errors.consent} errors={E} />
       <p className={s.hint}>{L.privacy}</p>
-      <Challenge state={state} />
-      <div><Button type="submit" kind="accent" size="l" arrow loading={state === "sending"}>{state === "sending" ? L.sending : L.submit}</Button></div>
+      <Challenge state={state} onStatus={setCheck} />
+      <div><Button type="submit" kind="accent" size="l" arrow disabled={blocked} loading={state === "sending"}>{state === "sending" ? L.sending : L.submit}</Button></div>
     </form>
   );
 }
