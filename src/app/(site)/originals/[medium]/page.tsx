@@ -38,7 +38,8 @@ export default async function MediumPage({ params }: Props) {
       <JsonLd data={breadcrumbJsonLd([["Originals", "/originals"], [m.label, `/originals/${m.slug}`]])} />
       <HeaderBand label={`Erga Omnes / Originals / ${m.label}`} title={m.label} lede={m.description} stats={[["Works", String(works.length)], ["Latest", formatDate(works[0].publishedAt)]]} />
       <MediumNav counts={counts.map((c) => ({ slug: c.slug, label: c.label, count: c.count }))} total={all.length} current={medium} />
-      {works.length === 1 ? <LeadWork work={works[0]} /> : <MediumGrid works={works} medium={medium} />}
+      <h2 className="visually-hidden">{m.plural}</h2>
+      {works.length === 1 ? <LeadWork work={works[0]} heading={3} /> : <MediumGrid works={works} medium={medium} />}
       <nav className={styles.pager} aria-label="Neighbouring mediums">
         {prev ? <Link className={styles.chip} href={`/originals/${prev.slug}`}>← {prev.label}</Link> : <span />}
         {next ? <Link className={styles.chip} href={`/originals/${next.slug}`}>{next.label} →</Link> : <span />}

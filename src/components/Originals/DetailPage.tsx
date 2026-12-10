@@ -164,7 +164,7 @@ export function DetailPage({ detail, href, related, prev, next, t, siteName }: P
   }
 
   const cite = { slug: d.kind === "article" ? d.data.canonicalSlug : d.data.slug, title: common.title, authors: [AUTHOR.name], year: common.date ? String(new Date(common.date).getUTCFullYear()) : "", siteName: `${siteName} Originals`, url };
-  const metaLine = [duration ? formatRuntime(duration) : undefined, imageCount ? `${imageCount} images` : undefined].filter(Boolean).join(" / ");
+  const metaLine = [duration ? `Runtime ${formatRuntime(duration)}` : undefined, imageCount ? `${imageCount} images` : undefined].filter(Boolean).join(" / ");
 
   return (
     <article className={`page ${styles.page}`}>

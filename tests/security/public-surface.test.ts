@@ -96,7 +96,7 @@ describe("route inventory", () => {
   const PUBLIC_PAGES = [
     "(site)/[slug]/page.tsx", "(site)/author/[slug]/page.tsx", "(site)/contact/page.tsx", "(site)/glossary/page.tsx",
     "(site)/about/page.tsx", "(site)/institution/page.tsx", "(site)/institution/[slug]/page.tsx", "(site)/legal/page.tsx", "(site)/kitchen-sink/page.tsx", "(site)/newsletter/page.tsx", "(site)/page.tsx", "(site)/papers/[slug]/page.tsx",
-    "(site)/writing/[slug]/page.tsx", "(site)/originals/page.tsx", "(site)/originals/archive/page.tsx", "(site)/originals/[medium]/page.tsx", "(site)/publications/page.tsx",
+    "(site)/writing/[slug]/page.tsx", "(site)/originals/page.tsx", "(site)/originals/archive/page.tsx", "(site)/originals/[medium]/page.tsx", "(site)/originals/[medium]/[slug]/page.tsx", "(site)/publications/page.tsx",
     "(site)/publications/articles/page.tsx", "(site)/publications/papers/page.tsx", "(site)/publications/creative/page.tsx",
     "(site)/publications/creative/gallery/page.tsx", "(site)/publications/team/page.tsx", "(site)/publications/authors/page.tsx", "(site)/publications/contribute/page.tsx",
     "(site)/collections/page.tsx", "(site)/collections/[slug]/page.tsx", "(site)/works/[slug]/page.tsx", "(site)/search/page.tsx",
