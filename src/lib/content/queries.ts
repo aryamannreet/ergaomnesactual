@@ -90,7 +90,9 @@ export const COLLECTION_PROJECTION = `"id": _id, "slug": slug.current, title, id
 const PUBLIC_CREATIVE = `_type == "creativeWork" && status == "published" && defined(slug.current) && dateTime(publishedAt) <= dateTime(now())`;
 const PUBLIC_COLLECTION = `_type == "collection" && status == "published" && defined(slug.current) && releaseDate <= string(now())[0...10]`;
 const SEO = `"seoTitle": seo.title, "seoDescription": seo.description`;
-export const WORK_DETAILS = `dimensions, duration, captionLanguage, trackInfo, licence, externalUrl, ${SEO},
+/** Extra list fields the Originals cards need (counts and flags only, so the list stays light). */
+export const ORIGINALS_LIST_EXTRA = `duration, dimensions, place, year, "imageCount": count(images), "captioned": defined(captions.asset), "hasVideo": defined(video.asset) || defined(videoUrl), "hasAudio": defined(audio.asset)`;
+export const WORK_DETAILS = `dimensions, duration, place, year, camera, role, tools, series, sources[]{label, url}, videoUrl, peaks, "poster": poster${TREATED}, credit, captionLanguage, trackInfo, licence, externalUrl, ${SEO},
   "video": video.asset->url, "audio": audio.asset->url, "captions": captions.asset->url,
   images[]{_key, caption, "image": artwork${TREATED}}, "body": body[] ${PT_BLOCK}, "transcript": transcript[] ${PT_BLOCK}`;
 export const COLLECTION_DETAILS = `${SEO}, "workIds": works[]._ref, "featuredId": featuredWork._ref,
@@ -188,6 +190,10 @@ export const QUERIES = {
   creativeList: {
     tags: ["creativeWork", "medium", "person", "section"],
     groq: `*[${PUBLIC_CREATIVE}] | order(publishedAt desc){${CREATIVE_PROJECTION}}`,
+  },
+  originalsCreativeList: {
+    tags: ["creativeWork", "medium", "person", "section"],
+    groq: `*[${PUBLIC_CREATIVE}] | order(publishedAt desc){${CREATIVE_PROJECTION}, ${ORIGINALS_LIST_EXTRA}}`,
   },
   creativeDetail: {
     tags: ["creativeWork", "medium", "person", "section"],

@@ -1,0 +1,38 @@
+/*
+ * Originals colour theme. Scoped: nothing outside [data-section="originals"] changes.
+ * The shared masthead, ticker and footer sit outside <main>, so the same values are applied to a body
+ * that contains the scope (via :has) while an Originals route is on screen.
+ * Token NAMES are unchanged; only values are overridden. --red is the accent fill (cyan), --mark the
+ * highlight (blue). There is no red or yellow anywhere inside this scope.
+ */
+[data-section="originals"],
+body:has([data-section="originals"]) {
+  --ground: #e4e1da;
+  --surface: #f5f3ee;
+  --ink: #0a0a0a;
+  --ink-muted: #4a4a46;
+  --rule: #0a0a0a;
+  --slab: #cfccc4;
+  --focus: #0a0a0a;
+  --red: #1bc3d6;          /* accent fill */
+  --on-red: #0a0a0a;
+  --red-text: #0a0a0a;     /* never small cyan text: links fall back to ink */
+  --mark: #1900ff;         /* highlight: one per screen, never body text */
+  --on-mark: #ffffff;
+  --shadow-hard: 8px 8px 0 #0a0a0a;
+  --shadow-hard-sm: 4px 4px 0 #0a0a0a;
+  --shadow-red: 8px 8px 0 #1bc3d6;
+  --originals-accent: #1bc3d6;
+  --originals-highlight: #1900ff;
+  color-scheme: light;
+}
+body:has([data-section="originals"]) { background: var(--ground); color: var(--ink); }
+
+/* Masthead: active nav item uses the accent fill, ticker keyword the accent (not the highlight). */
+body:has([data-section="originals"]) nav a[aria-current="page"] { background: var(--originals-accent); color: #0a0a0a; border-color: var(--rule); }
+body:has([data-section="originals"]) header b { color: var(--originals-accent); }
+
+/* Originals has a single theme: the Night toggle is hidden inside the scope only. */
+body:has([data-section="originals"]) [data-theme-toggle] { display: none; }
+
+[data-section="originals"] a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
