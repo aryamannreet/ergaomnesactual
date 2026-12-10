@@ -10,7 +10,7 @@ import { absoluteUrl } from "../site-url";
 export type SitemapEntry = { url: string; lastModified?: Date; changeFrequency?: "daily" | "weekly" | "monthly" | "yearly"; priority?: number };
 
 export const STATIC_PUBLIC_PATHS = [
-  "/", "/originals", "/originals/archive", "/publications", "/publications/articles", "/publications/papers",
+  "/", "/originals", "/publications", "/publications/articles", "/publications/papers",
   "/publications/team", "/publications/creative", "/publications/creative/gallery", "/publications/contribute", "/publications/authors",
   "/collections", "/contact", "/newsletter", "/glossary", "/about", "/institution", "/institution/founding",
   "/institution/publishing", "/institution/legal", ...INSTRUMENTS.map((d) => `/institution/${d.slug}`),

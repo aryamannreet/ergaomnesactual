@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ArticlePage } from "../../../../components/ArticlePage/ArticlePage";
 import { getArticle, getArticles } from "../../../../lib/content/repo";
 import { JsonLd } from "../../../../components/JsonLd/JsonLd";
+import { originalsPath, resolveMedium } from "../../../../lib/originals/mediums";
 import { creditNames } from "../../../../lib/seo/credit";
 import { articleJsonLd } from "../../../../lib/seo/jsonld";
 import { shareMetadata } from "../../../../lib/seo/meta";
@@ -35,6 +36,7 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   const a = await getArticle(slug);
   if (!a) notFound();
+  if (a.branch === "originals") permanentRedirect(originalsPath(resolveMedium(a.medium?.slug, "article"), a.canonicalSlug));
   if (a.canonicalSlug !== slug) permanentRedirect(a.href);
   const [t, settings] = await Promise.all([getText(), getSettings()]);
   return (

@@ -13,7 +13,7 @@ export type NewsletterLabels = {
 };
 
 /** Double opt-in signup: the server asks Buttondown to send a confirmation email; nobody is subscribed until they click it. */
-export function NewsletterForm({ L, errors: E, formErrors, id = "nl" }: { L: NewsletterLabels; errors: Record<string, string>; formErrors: Record<string, string>; id?: string }) {
+export function NewsletterForm({ L, errors: E, formErrors, id = "nl", defaultInterest }: { L: NewsletterLabels; errors: Record<string, string>; formErrors: Record<string, string>; id?: string; defaultInterest?: "originals" | "publications" | "both" }) {
   const { state, errors, formError, submit } = useSubmit<{ ok: boolean }>("/api/newsletter");
   const done = useRef<HTMLHeadingElement>(null);
   const [check, setCheck] = useState<ChallengeStatus>("pending");
@@ -29,7 +29,7 @@ export function NewsletterForm({ L, errors: E, formErrors, id = "nl" }: { L: New
       {state === "error" && <ErrorSummary heading={L.summary} items={items} general={formError && !items.length ? formErrors[formError] : undefined} />}
       <Honeypot label={L.honeypot} />
       <TextField name="email" type="email" label={L.email} required requiredLabel={L.required} autoComplete="email" maxLength={254} error={errors.email} errors={E} />
-      <SelectField name="interest" label={L.interest} required requiredLabel={L.required} error={errors.interest} errors={E} options={[
+      <SelectField name="interest" defaultValue={defaultInterest} label={L.interest} required requiredLabel={L.required} error={errors.interest} errors={E} options={[
         { value: "", label: "Choose an option" }, { value: "originals", label: L.originals },
         { value: "publications", label: L.publications }, { value: "both", label: L.both },
       ]} />

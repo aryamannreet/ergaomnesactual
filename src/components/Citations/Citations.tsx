@@ -20,7 +20,7 @@ export type CitationLabels = {
  * The record: every source behind a piece. Numbers come from the order the citations are
  * used in the text (see analyse()), so the list and the superscripts cannot drift apart.
  */
-export function Citations({ citations, labels, headingLevel = 2 }: { citations: CitationDTO[]; labels: CitationLabels; headingLevel?: 2 | 3 }) {
+export function Citations({ citations, labels, headingLevel = 2, backLinks = false }: { citations: CitationDTO[]; labels: CitationLabels; headingLevel?: 2 | 3; backLinks?: boolean }) {
   if (citations.length === 0) return null;
   const H = `h${headingLevel}` as "h2" | "h3";
   return (
@@ -46,7 +46,7 @@ export function Citations({ citations, labels, headingLevel = 2 }: { citations: 
                   {open === "#" && archived === "#" && <span className={styles.none}>{labels.notAvailable}</span>}
                 </span>
               </span>
-              <span className={styles.accessed}>{accessed && labels.accessed.replace("{date}", accessed)}</span>
+              <span className={styles.accessed}>{accessed && labels.accessed.replace("{date}", accessed)}{backLinks && <a href={`#ref-${i + 1}`} aria-label={`Back to note ${i + 1} in the text`}> ↩</a>}</span>
             </li>
           );
         })}

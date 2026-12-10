@@ -9,6 +9,7 @@ const release = (fields: Partial<Work>): Work => ({
   section: null, medium: null, cover: null, featured: false, tags: [], creativeCredits: [], credits: [], images: [],
   body: [], transcript: [], video: undefined, audio: undefined, captions: undefined, captionLanguage: "en", externalUrl: undefined,
   duration: undefined, dimensions: undefined, trackInfo: undefined, licence: undefined, seoTitle: undefined, seoDescription: undefined,
+  place: undefined, year: undefined, camera: undefined, role: undefined, series: undefined, videoUrl: undefined, tools: [], sources: [], peaks: [], poster: null,
   ...fields,
 });
 

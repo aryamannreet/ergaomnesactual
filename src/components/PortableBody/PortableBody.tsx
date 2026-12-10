@@ -29,7 +29,7 @@ function group(body: Body): Group[] {
   return out;
 }
 
-function Spans({ block, analysis }: { block: PtBlock; analysis?: Analysis }) {
+function Spans({ block, analysis, refSeen }: { block: PtBlock; analysis?: Analysis; refSeen?: Set<number> }) {
   return (
     <>
       {block.children.map((span, i) => {
@@ -54,7 +54,11 @@ function Spans({ block, analysis }: { block: PtBlock; analysis?: Analysis }) {
             }
           } else if (def._type === "citationRef" && analysis && def.ref) {
             const n = analysis.citationNumber.get(def.ref);
-            if (n) after.push(<sup key={`c${m}`}><a className={marginStyles.ref} href={`#cite-${n}`} data-linkkey={`c:${def.ref}`}>[{n}]</a></sup>);
+            if (n) {
+              const first = refSeen && !refSeen.has(n);
+              if (first) refSeen.add(n);
+              after.push(<sup key={`c${m}`} id={first ? `ref-${n}` : undefined}><a className={marginStyles.ref} href={`#cite-${n}`} data-linkkey={`c:${def.ref}`}>[{n}]</a></sup>);
+            }
           }
         }
         return <span key={span._key ?? i}>{node}{after}</span>;
@@ -69,7 +73,8 @@ function Spans({ block, analysis }: { block: PtBlock; analysis?: Analysis }) {
  * With `analysis` (articles and papers) glossed terms and citation numbers become links and the margin
  * is filled beside the paragraph that first uses each; without it (page builder) they render as plain text.
  */
-export function PortableBody({ body, analysis, labels }: { body: Body; analysis?: Analysis; labels?: BodyLabels }) {
+export function PortableBody({ body, analysis, labels, anchorRefs = false }: { body: Body; analysis?: Analysis; labels?: BodyLabels; anchorRefs?: boolean }) {
+  const refSeen = anchorRefs ? new Set<number>() : undefined;
   const headings = headingsOf(body);
   let h = 0;
   const seenTerms = new Set<string>();
@@ -78,7 +83,7 @@ export function PortableBody({ body, analysis, labels }: { body: Body; analysis?
   const content = (g: Group): ReactNode => {
     if (g.kind === "list") {
       const Tag = g.ordered ? "ol" : "ul";
-      return <Tag>{g.items.map((b, i) => <li key={b._key ?? i}><Spans block={b} analysis={analysis} /></li>)}</Tag>;
+      return <Tag>{g.items.map((b, i) => <li key={b._key ?? i}><Spans block={b} analysis={analysis} refSeen={refSeen} /></li>)}</Tag>;
     }
     const n = g.node;
     switch (n._type) {
@@ -86,10 +91,10 @@ export function PortableBody({ body, analysis, labels }: { body: Body; analysis?
         if (n.style === "h2" || n.style === "h3") {
           const id = headings[h++]?.id;
           const H = n.style;
-          return <H id={id} className={styles.heading}><Spans block={n} analysis={analysis} /></H>;
+          return <H id={id} className={styles.heading}><Spans block={n} analysis={analysis} refSeen={refSeen} /></H>;
         }
-        if (n.style === "blockquote") return <blockquote className={styles.quote}><Spans block={n} analysis={analysis} /></blockquote>;
-        return <p><Spans block={n} analysis={analysis} /></p>;
+        if (n.style === "blockquote") return <blockquote className={styles.quote}><Spans block={n} analysis={analysis} refSeen={refSeen} /></blockquote>;
+        return <p><Spans block={n} analysis={analysis} refSeen={refSeen} /></p>;
       }
       case "pullQuote":
         return <PullQuote quote={n.quote} highlight={n.highlight} attribution={n.attribution} />;
@@ -138,7 +143,7 @@ export function PortableBody({ body, analysis, labels }: { body: Body; analysis?
   };
 
   const groups = group(body);
-  if (!analysis) return <div className={styles.plain}>{groups.map((g, i) => <div key={i}>{content(g)}</div>)}</div>;
+  if (!analysis || anchorRefs) return <div className={styles.plain}>{groups.map((g, i) => <div key={i}>{content(g)}</div>)}</div>;
 
   return (
     <div className={styles.article}>

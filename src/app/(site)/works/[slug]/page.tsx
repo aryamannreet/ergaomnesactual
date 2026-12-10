@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { WorkView } from "../../../../components/Branch/WorkView";
 import { getCreativeWork } from "../../../../lib/content/works";
+import { originalsPath, resolveMedium } from "../../../../lib/originals/mediums";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,6 +20,7 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   const work = await getCreativeWork(slug);
   if (!work) notFound();
+  if (work.branch === "originals") permanentRedirect(originalsPath(resolveMedium(work.medium?.slug, work.format), work.slug));
   if (work.slug !== slug) permanentRedirect(work.href);
   return <WorkView work={work} />;
 }

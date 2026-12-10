@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { PaperPage } from "../../../../components/PaperPage/PaperPage";
 import { getPaper, getPapers } from "../../../../lib/content/repo";
 import { JsonLd } from "../../../../components/JsonLd/JsonLd";
+import { originalsPath, resolveMedium } from "../../../../lib/originals/mediums";
 import { paperJsonLd } from "../../../../lib/seo/jsonld";
 import { shareMetadata } from "../../../../lib/seo/meta";
 import { getSettings } from "../../../../lib/settings/settings";
@@ -30,6 +31,7 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   const p = await getPaper(slug);
   if (!p) notFound();
+  if (p.branch === "originals" && p.published) permanentRedirect(originalsPath(resolveMedium(p.medium?.slug, "paper"), p.canonicalSlug));
   if (p.canonicalSlug !== slug) permanentRedirect(p.href);
   const [t, settings] = await Promise.all([getText(), getSettings()]);
   return (

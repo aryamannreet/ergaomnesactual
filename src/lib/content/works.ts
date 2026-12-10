@@ -36,7 +36,7 @@ export const getOriginalsCreativeList = cache(async () => parseList(creativeCard
 const creative = workBase.transform(({ bylines, ...item }) => ({ ...item, href: `/works/${item.slug}`, credits: resolveBylines(bylines) }));
 const fullWork = workBase.extend({
   images: z.array(z.object({ _key: z.string(), image: optionalImage, caption: text })).nullish().transform((value) => value ?? []),
-  video: text, audio: text, captions: text, captionLanguage: text, externalUrl: text, duration: z.number().positive().nullish(),
+  video: text, audio: text, captions: text, captionLanguage: text, externalUrl: text, duration: z.number().positive().nullish().transform((value) => value ?? undefined),
   dimensions: text, trackInfo: text, licence: text,
   place: text, year: z.number().int().nullish().transform((value) => value ?? undefined), camera: text, role: text, series: text, videoUrl: text,
   tools: z.array(z.string()).nullish().transform((value) => value ?? []),
