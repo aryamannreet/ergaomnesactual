@@ -12,8 +12,8 @@ export async function POST(request: Request) {
   const parsed = newsletterSchema.safeParse(g.body);
   if (!parsed.success) return json({ ok: false, code: "invalid", errors: fieldErrors(parsed.error) }, 422);
 
-  const r = await subscribe(parsed.data.email);
-  if (r === "failed") {
+  const r = await subscribe(parsed.data.email, { interest: parsed.data.interest });
+  if (r !== "pending") {
     logEvent("newsletter.failed");
     return json({ ok: false, code: "unavailable" }, 503);
   }

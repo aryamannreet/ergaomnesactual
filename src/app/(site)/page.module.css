@@ -15,3 +15,40 @@
 .empty { border: var(--stroke-heavy) solid var(--rule); background: var(--slab); padding: var(--space-4); }
 @media (max-width: 999px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .paper { grid-template-columns: 48px minmax(0, 1fr); } }
+.introduction {
+  border-top: var(--stroke-block) solid var(--rule);
+  padding-top: var(--space-4);
+}
+
+.introduction h1 {
+  font: var(--text-display-xl);
+  letter-spacing: var(--tracking-display-xl);
+  max-width: 18ch;
+}
+
+.introduction p {
+  max-width: 66ch;
+  margin-top: var(--space-3);
+}
+
+.branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-4);
+}
+
+.branches > div {
+  border-top: var(--stroke-heavy) solid var(--rule);
+  padding-block: var(--space-3);
+}
+
+.branches h2 {
+  font: var(--text-h2);
+}
+
+@media (max-width: 999px) {
+  .introduction h1 {
+    font: var(--text-h1);
+    letter-spacing: var(--tracking-h1);
+  }
+}

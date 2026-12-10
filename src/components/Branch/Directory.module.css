@@ -1,0 +1,91 @@
+.page {
+  padding-block: var(--space-5) var(--space-7);
+}
+
+.header {
+  max-width: var(--page-max);
+  border-top: var(--stroke-block) solid var(--rule);
+  padding-top: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.header h1 {
+  font: var(--text-display-xl);
+  letter-spacing: var(--tracking-display-xl);
+  overflow-wrap: anywhere;
+}
+
+.header p, .flow > * + * {
+  margin-top: var(--space-3);
+}
+
+.slab {
+  background: var(--slab);
+  padding: var(--space-4);
+}
+
+.editorial h1 {
+  font: var(--text-h1);
+  letter-spacing: var(--tracking-h1);
+}
+
+.section {
+  margin-block: var(--space-5);
+}
+
+.rows {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-3) 0 0;
+}
+
+.rows li {
+  border-top: var(--stroke-hair) solid var(--rule);
+  padding-block: var(--space-3);
+}
+
+.rows h3 {
+  font: var(--text-h3);
+  overflow-wrap: anywhere;
+}
+
+.media {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-4);
+}
+
+.player {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.filters label {
+  display: grid;
+  gap: var(--space-1);
+  font: var(--text-label);
+}
+
+.filters input, .filters select {
+  min-height: 44px;
+  padding: var(--space-2);
+  color: var(--ink);
+  background: var(--ground);
+  border: var(--stroke-rule) solid var(--rule);
+  font: var(--text-label);
+}
+
+@media (max-width: 760px) {
+  .header h1 {
+    font: var(--text-h1);
+    letter-spacing: var(--tracking-h1);
+  }
+}

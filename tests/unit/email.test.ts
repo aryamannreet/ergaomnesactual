@@ -36,6 +36,16 @@ describe("Buttondown client", () => {
   it("answers the same for an address already on the list", async () => {
     expect(await subscribe("a@b.co", { env, fetchImpl: ok(409, { code: "email_already_exists" }) })).toBe("pending");
   });
+  it("sets both categories for new opt-ins and preserves existing subscriber data on collision", async () => {
+    const fetchImpl = (async (_url: string, request: RequestInit) => {
+      expect(JSON.parse(String(request.body))).toEqual({
+        email_address: "a@b.co", type: "unactivated", tags: ["Originals", "Publications"],
+      });
+      expect(new Headers(request.headers).has("X-Buttondown-Collision-Behavior")).toBe(false);
+      return new Response(JSON.stringify({ code: "email_already_exists" }), { status: 409 });
+    }) as unknown as typeof fetch;
+    expect(await subscribe("a@b.co", { env, interest: "both", fetchImpl })).toBe("pending");
+  });
   it("fails on other errors and when unconfigured in production", async () => {
     expect(await subscribe("a@b.co", { env, fetchImpl: ok(500) })).toBe("failed");
     expect(await subscribe("a@b.co", { env: { NODE_ENV: "production" } as never })).toBe("failed");

@@ -175,11 +175,11 @@
     },
     {
      "num": "6",
-     "title": "Erga Omnes Magazine",
+     "title": "Collections",
      "blocks": [
       {
        "k": "p",
-       "text": "Magazine contributions shall be evaluated both independently and in relation to the edition as a collective intellectual and creative work."
+       "text": "Publications contributions proposed for a Collection shall be evaluated on their own merits and in relation to the Collection’s curatorial premise."
       },
       {
        "k": "p",
@@ -216,7 +216,7 @@
       },
       {
        "k": "p",
-       "text": "A work may satisfy general publication standards without satisfying the particular curatorial requirements of a magazine edition."
+       "text": "A work may satisfy general publication standards without satisfying the particular curatorial requirements of a Collection."
       }
      ]
     },

@@ -2,6 +2,7 @@ import type { ArticleView, PaperView } from "../content/repo";
 import { isoDate } from "../format";
 import { absoluteUrl } from "../site-url";
 import type { Credit } from "./credit";
+import { BRANCH_LABEL } from "../content/branch";
 
 /**
  * Structured data (schema.org JSON-LD). Pure functions, no I/O.
@@ -46,6 +47,7 @@ export function articleJsonLd(a: ArticleView, siteName: string): JsonLd {
     datePublished: isoDate(a.publishedAt),
     dateModified: isoDate(a.updatedAt ?? a.publishedAt),
     ...(a.section ? { articleSection: a.section.name } : {}),
+    ...(a.branch && { isPartOf: { "@type": "WebSite", name: BRANCH_LABEL[a.branch], url: absoluteUrl(`/${a.branch}`) } }),
     author: oneOrMany(authorsFor(a.credits, siteName)),
     publisher: publisherOrg(siteName),
     inLanguage: "en",
@@ -65,6 +67,7 @@ export function paperJsonLd(p: PaperView, siteName: string): JsonLd {
     ...(p.keywords.length ? { keywords: p.keywords.join(", ") } : {}),
     ...(p.publishedAt ? { datePublished: isoDate(p.publishedAt), dateModified: isoDate(p.publishedAt) } : {}),
     ...(p.section ? { articleSection: p.section.name } : {}),
+    ...(p.branch && { isPartOf: { "@type": "WebSite", name: BRANCH_LABEL[p.branch], url: absoluteUrl(`/${p.branch}`) } }),
     ...(p.doi ? { identifier: { "@type": "PropertyValue", propertyID: "DOI", value: p.doi } } : {}),
     ...(p.licence ? { license: p.licence } : {}),
     author: oneOrMany(authorsFor(p.credits, siteName)),
@@ -73,7 +76,7 @@ export function paperJsonLd(p: PaperView, siteName: string): JsonLd {
   };
 }
 
-/** Home page: the organisation and the site. No search action is declared because the site has no search endpoint. */
+/** Home page structured data for the organisation and the site. */
 export function siteJsonLd(siteName: string, tagline: string): JsonLd {
   return {
     "@context": "https://schema.org",

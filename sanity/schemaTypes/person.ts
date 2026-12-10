@@ -15,6 +15,7 @@ export const person = defineType({
     defineField({ name: "slug", title: "Web address", type: "slug", options: { source: "displayName", maxLength: 60 }, validation: (Rule) => Rule.required() }),
     defineField({ name: "role", title: "Role", type: "string", description: "For example Editor-in-Chief, or Contributor.", validation: (Rule) => Rule.custom(noContactDetails) }),
     defineField({ name: "tier", title: "Group on the team page", type: "string", options: { list: [{ title: "Founding team (core)", value: "core" }, { title: "Editors and leads", value: "editor" }, { title: "Advisers", value: "adviser" }, { title: "Contributor", value: "contributor" }, { title: "Member", value: "member" }] }, initialValue: "contributor", validation: (Rule) => Rule.required() }),
+    defineField({ name: "editorialTeam", title: "Confirmed Publications editorial appointment", type: "boolean", initialValue: false, description: "Enable only for current editorial team members who have agreed to a public listing." }),
     defineField({ name: "section", title: "Section", type: "reference", to: [{ type: "section" }] }),
     defineField({ name: "photo", title: "Photo (optional)", type: "treatedImage" }),
     defineField({

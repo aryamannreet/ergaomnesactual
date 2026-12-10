@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS identity_pitch (
   email_enc       text NOT NULL,
   token_hash      text NOT NULL UNIQUE,
   created_at      timestamptz NOT NULL DEFAULT now(),
-  retention_until timestamptz            -- NEEDS LEGAL REVIEW: retention period not decided
+  retention_until timestamptz            -- Retention period is pending institutional approval
 );
 
 -- Who opened an identity record. No personal data in this table: opaque Studio user id, role, action, record id.

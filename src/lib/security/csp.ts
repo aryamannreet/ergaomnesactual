@@ -71,7 +71,7 @@ export function securityHeaders(scope: Scope, opts: { dev?: boolean; strictScrip
     // No `preload`: that is a long-lived commitment the owner should make deliberately (SECURITY.md).
     { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
     { key: "X-Content-Type-Options", value: "nosniff" },
-    { key: "Referrer-Policy", value: scope === "private" ? "no-referrer" : "strict-origin-when-cross-origin" },
+    { key: "Referrer-Policy", value: scope === "private" || scope === "preview" ? "no-referrer" : "strict-origin-when-cross-origin" },
     { key: "Permissions-Policy", value: PERMISSIONS_POLICY },
     { key: "Cross-Origin-Opener-Policy", value: scope === "studio" ? "same-origin-allow-popups" : "same-origin" },
     { key: "X-Frame-Options", value: scope === "preview" ? "SAMEORIGIN" : "DENY" },
@@ -79,7 +79,7 @@ export function securityHeaders(scope: Scope, opts: { dev?: boolean; strictScrip
     { key: "X-DNS-Prefetch-Control", value: "off" },
   ];
   if (scope === "private" || scope === "studio" || scope === "preview") h.push({ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" });
-  if (scope === "private") h.push({ key: "Cache-Control", value: "no-store" });
+  if (scope === "private" || scope === "preview") h.push({ key: "Cache-Control", value: "no-store" });
   return h;
 }
 

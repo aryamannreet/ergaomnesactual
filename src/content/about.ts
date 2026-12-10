@@ -1,7 +1,5 @@
 /**
- * Copy of the About page, carried over unchanged from the founder's "Complete About page content".
- * Link labels and hrefs point at real pages only: sections the copy mentions that do not exist yet
- * (a Founding Register) are left out until they do, so the page never claims more than the site has.
+ * The ten-section About page, based on the founder's original copy.
  */
 export type AboutLink = { label: string; href: string };
 export type AboutCard = { title: string; tagline?: string; text: string };
@@ -24,17 +22,20 @@ export type AboutSection = {
 export const ABOUT_HERO = {
   line1: "Thought belongs to no one.",
   line2: "Towards all.",
-  lede: "An independent institution for intellectual inquiry, creative expression and public discourse.",
+  lede: "An independent artistic, intellectual and publishing project initiated by Aryamann Reet.",
 };
 
 export const ABOUT_SECTIONS: AboutSection[] = [
   {
     n: "01", id: "institution", title: "The Institution",
     paragraphs: [
-      "Erga Omnes is an independent, multidisciplinary cultural, intellectual and media institution established around a simple proposition: the capacity to contribute to public thought should not depend upon institutional affiliation, geographical origin, professional standing or ideological conformity.",
+      "Erga Omnes is an independent, multidisciplinary artistic, intellectual and publishing project initiated by Aryamann Reet. It starts from a simple proposition. The capacity to contribute to public thought should not depend upon institutional affiliation, geographical origin, professional standing or ideological conformity.",
+      "Originals is the founder’s artistic and intellectual practice. Through writing, research, photography, film, sound, visual art and experimental forms, it follows ideas across disciplines and mediums.",
+      "Publications is an open editorial platform for independent writers, researchers, thinkers and artists. Contributors retain their individual identities, intellectual independence and ownership of their work.",
+      "The branches can converge in thematic Collections, where original work and independent contributions meet around a shared premise. The distinction between them is one of creative and editorial function.",
       "Our name derives from the Latin expression erga omnes, meaning towards all. In international law, the expression describes obligations owed to the international community as a whole. We draw upon its broader philosophical implication — that certain commitments extend beyond particular relationships, interests and boundaries.",
       "We are neither confined to a single discipline nor established in service of a prescribed ideology. We exist at the intersection of research, journalism, philosophy, science, politics, art, culture and the innumerable forms through which human beings attempt to understand their world.",
-      "Erga Omnes is not simply a platform upon which ideas are published. It is an institution through which ideas are examined, developed, challenged and brought into conversation.",
+      "Erga Omnes has an individual origin and a public purpose. It is a place where ideas are examined, developed, challenged and brought into conversation.",
     ],
   },
   {
@@ -53,11 +54,11 @@ export const ABOUT_SECTIONS: AboutSection[] = [
     n: "03", id: "publish", title: "What We Publish",
     paragraphs: [],
     cards: [
-      { title: "Articles", tagline: "Ideas in circulation.", text: "Essays, commentary, criticism, analysis and independent perspectives addressing the questions that shape contemporary intellectual and public life." },
-      { title: "Papers", tagline: "Knowledge under examination.", text: "Research-oriented contributions grounded in substantive inquiry, methodological transparency, evidence and sustained intellectual investigation." },
-      { title: "Erga Omnes Magazine", tagline: "Thought in conversation.", text: "Our flagship publication brings together distinct disciplines, perspectives and creative forms around a shared intellectual premise. Each edition is conceived as a collective work rather than merely a collection of individual publications." },
-      { title: "Creative Works", tagline: "Expression beyond argument.", text: "Photography, visual art, literature and experimental forms that investigate the human experience through means beyond conventional academic or editorial writing." },
+      { title: "Originals", tagline: "Ideas given form.", text: "Founder-led work in writing, research, photography, film, sound, visual art, design and experimental digital forms, including collaborations." },
+      { title: "Publications", tagline: "Ideas in circulation.", text: "Articles, papers, criticism and creative contributions developed under the editorial framework, including founder-authored work when it is assigned to Publications." },
+      { title: "Collections", tagline: "Thought in conversation.", text: "Thematic bodies of work drawn from Originals, Publications or both. They can make room for several mediums and develop after their first release." },
     ],
+    links: [{ label: "Explore Originals", href: "/originals" }, { label: "Explore Publications", href: "/publications" }, { label: "Explore Collections", href: "/collections" }],
   },
   {
     n: "04", id: "principles", title: "Our Principles",
@@ -109,11 +110,11 @@ export const ABOUT_SECTIONS: AboutSection[] = [
   {
     n: "08", id: "people", title: "The People Behind Erga Omnes",
     paragraphs: [
-      "Erga Omnes is a founder-led institution supported by individuals working across editorial development, research, creative production and institutional operations.",
+      "Aryamann Reet founded Erga Omnes and directs Originals. Editorial responsibilities for independent contributions belong to Publications under the institutional framework.",
       "We recognise that the production of intellectual work extends beyond authorship alone. Editors, reviewers, researchers, designers and institutional collaborators contribute to the conditions through which ideas become accessible to others.",
       "Their contributions deserve meaningful responsibility, appropriate recognition and an enduring place within our institutional record.",
     ],
-    links: [{ label: "Meet the Team", href: "/team" }],
+    links: [{ label: "Publications editorial team", href: "/publications/team" }],
   },
   {
     n: "09", id: "framework", title: "Our Institutional Framework",
@@ -138,8 +139,8 @@ export const ABOUT_SECTIONS: AboutSection[] = [
       "You need only bring something worth thinking about.",
     ],
     links: [
-      { label: "Contribute to Erga Omnes", href: "/write-for-us" },
-      { label: "Explore our Publications", href: "/writing" },
+      { label: "Contribute to Publications", href: "/publications/contribute" },
+      { label: "Explore Publications", href: "/publications" },
     ],
   },
 ];

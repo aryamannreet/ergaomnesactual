@@ -301,14 +301,14 @@
     },
     {
      "num": "10",
-     "title": "Magazine Review",
+     "title": "Collection Review",
      "blocks": [
       {
        "k": "ol",
        "items": [
         {
          "n": "1",
-         "text": "Magazine submissions shall receive substantive assessment appropriate to their medium."
+         "text": "Contributions proposed for a Collection shall receive substantive assessment appropriate to their medium."
         },
         {
          "n": "2",
@@ -707,7 +707,7 @@
         },
         {
          "n": "2",
-         "text": "Flagship magazine editions shall require final approval by the Founder and Editor-in- Chief."
+         "text": "The Founder approves the curatorial premise and release of a Collection. Publications contributions remain subject to the applicable editorial approval and contributor permissions."
         },
         {
          "n": "3",

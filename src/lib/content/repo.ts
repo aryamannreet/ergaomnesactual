@@ -1,9 +1,12 @@
 import { cache } from "react";
+import type { Branch } from "./branch";
+import { ARTICLE_PREVIEW, PAPER_PREVIEW } from "./queries";
+import type { PreviewScope } from "../sanity/preview";
 import { z } from "zod";
 import { runQuery } from "./source";
 import {
   articleFullRaw, articleListRaw, galleryFullRaw, wantedTopicRaw, blockRaw, citationRaw, galleryItemRaw, glossaryRaw, noticeRaw, pageRaw, paperFullRaw, paperListRaw, parseBody, personRaw, sectionRaw,
-  type GalleryFullDTO, type WantedTopicDTO, type BlockRaw, type CitationDTO, type GalleryItemDTO, type GlossaryTerm, type ImageDTO, type Label, type NoticeDTO, type PersonDTO, type PortableBody, type SectionDTO,
+  type GalleryFullDTO, type WantedTopicDTO, type BlockRaw, type CitationDTO, type GalleryItemDTO, type GlossaryTerm, type ImageDTO, type Label, type NoticeDTO, type PersonDTO, type PortableBody, type SectionDTO, type mediumRaw, type creativeCreditsRaw,
 } from "./types";
 import { analyse, contributorsFrom, readingMinutes, relatedFor, termCount, wordsFromChars, type Analysis, type ContributorRow, type PieceRef } from "./logic";
 import { personFromRaw, resolveBylines, type Credit } from "../seo/credit";
@@ -29,12 +32,16 @@ export const getGlossary = cache(async (): Promise<GlossaryTerm[]> => list(gloss
 
 /* ---------- Articles ---------- */
 export type ArticleItem = {
+  branch: Branch;
+  medium: z.output<typeof mediumRaw>;
+  creativeCredits: z.output<typeof creativeCreditsRaw>;
   id: string; slug: string; href: string; title: string; label: Label; lede?: string;
   publishedAt: string; updatedAt?: string; minutes: number; featured: boolean;
   section: SectionDTO | null; hero: ImageDTO | null; credits: Credit[];
 };
 
 const toItem = (r: z.output<typeof articleListRaw>): ArticleItem => ({
+  branch: r.branch, medium: r.medium, creativeCredits: r.creativeCredits,
   id: r._id, slug: r.slug, href: `/writing/${r.slug}`, title: r.title, label: r.label, lede: r.lede,
   publishedAt: r.publishedAt, updatedAt: r.updatedAt, minutes: readingMinutes(r.bodyChars), featured: r.featured,
   section: r.section, hero: (r.hero as ImageDTO | null | undefined) ?? null, credits: resolveBylines(r.bylines),
@@ -66,8 +73,8 @@ async function loadRecord(body: PortableBody, citationRefs: string[]) {
 
 export const getNotices = cache(async (id: string): Promise<NoticeDTO[]> => list(noticeRaw, await runQuery("noticesFor", { id })));
 
-export const getArticle = cache(async (slug: string): Promise<ArticleView | null> => {
-  const parsed = articleFullRaw.safeParse(await runQuery("articleBySlug", { slug }));
+export const getArticle = cache(async (slug: string, preview?: PreviewScope): Promise<ArticleView | null> => {
+  const parsed = articleFullRaw.safeParse(preview?.type === "article" ? await preview.fetch(ARTICLE_PREVIEW) : await runQuery("articleBySlug", { slug }));
   if (!parsed.success) return null;
   const r = parsed.data;
   const body = parseBody(r.body);
@@ -77,7 +84,7 @@ export const getArticle = cache(async (slug: string): Promise<ArticleView | null
   return {
     ...item, body, analysis, citations: analysis.orderedCitations,
     terms: [...analysis.termLetter.keys()].map((id) => analysis.terms.get(id)!),
-    notices, related: relatedFor(item, all, r.relatedIds), termCount: termCount(body),
+    notices, related: relatedFor(item, all.filter((other) => other.branch === item.branch || r.relatedIds.includes(other.id)), r.relatedIds), termCount: termCount(body),
     disclosure: r.disclosure, nothingToDisclose: r.nothingToDisclose, factCheckedAt: r.factCheckedAt, secondReader: r.secondReader,
     canonicalSlug: r.slug,
   };
@@ -85,6 +92,9 @@ export const getArticle = cache(async (slug: string): Promise<ArticleView | null
 
 /* ---------- Papers ---------- */
 export type PaperItem = {
+  branch: Branch;
+  medium: z.output<typeof mediumRaw>;
+  creativeCredits: z.output<typeof creativeCreditsRaw>;
   id: string; slug: string; href: string; title: string; abstract: string; keywords: string[];
   number: number; published: boolean; publishedAt?: string; submittedAt?: string;
   section: SectionDTO | null; credits: Credit[];
@@ -97,6 +107,7 @@ const toPaper = (r: z.output<typeof paperListRaw>, number: number): PaperItem =>
   const trail = [...r.trail].sort((a, b) => (a.date ?? "").localeCompare(b.date ?? ""));
   const versions = [...r.versions].sort((a, b) => b.number - a.number);
   return {
+    branch: r.branch, medium: r.medium, creativeCredits: r.creativeCredits,
     id: r._id, slug: r.slug, href: `/papers/${r.slug}`, title: r.title, abstract: r.abstract, keywords: r.keywords, number,
     published: r.published, publishedAt: r.publishedAt, submittedAt: r.submittedAt, section: r.section, credits: resolveBylines(r.bylines),
     currentStep: r.published ? "published" : (trail.at(-1)?.step ?? "submitted"), trail, versions, versionNumber: versions[0]?.number ?? 1,
@@ -115,12 +126,13 @@ export type PaperView = PaperItem & {
   reviewers: { name: string; comments?: string }[]; canonicalSlug: string;
 };
 
-export const getPaper = cache(async (slug: string): Promise<PaperView | null> => {
-  const parsed = paperFullRaw.safeParse(await runQuery("paperBySlug", { slug }));
+export const getPaper = cache(async (slug: string, preview?: PreviewScope): Promise<PaperView | null> => {
+  const parsed = paperFullRaw.safeParse(preview?.type === "paper" ? await preview.fetch(PAPER_PREVIEW) : await runQuery("paperBySlug", { slug }));
   if (!parsed.success) return null;
   const r = parsed.data;
   const all = await getPapers();
-  const base = all.find((p) => p.id === r._id) ?? toPaper(r, all.length + 1);
+  const existing = all.find((p) => p.id === r._id);
+  const base = preview ? toPaper(r, existing?.number ?? all.length + 1) : existing ?? toPaper(r, all.length + 1);
   const body = parseBody(r.body);
   const [{ glossary, citations }, notices] = await Promise.all([loadRecord(body, r.citationRefs), getNotices(r._id)]);
   const analysis = analyse(body, citations, glossary, r.citationRefs);
@@ -132,11 +144,11 @@ export const getPaper = cache(async (slug: string): Promise<PaperView | null> =>
 });
 
 /* ---------- People, contributors, authors ---------- */
-export const getContributors = cache(async (): Promise<{ rows: ContributorRow[]; hasAnonymous: boolean }> => {
+export const getContributors = cache(async (branch?: Branch): Promise<{ rows: ContributorRow[]; hasAnonymous: boolean }> => {
   const [articles, papers] = await Promise.all([getArticles(), getPapers()]);
   const pieces: PieceRef[] = [
-    ...articles.map((a) => ({ slug: a.slug, title: a.title, href: a.href, date: a.publishedAt, credits: a.credits })),
-    ...papers.filter((p) => p.published).map((p) => ({ slug: p.slug, title: p.title, href: p.href, date: p.publishedAt ?? "", credits: p.credits })),
+    ...articles.filter((a) => !branch || a.branch === branch).map((a) => ({ slug: a.slug, title: a.title, href: a.href, date: a.publishedAt, credits: a.credits })),
+    ...papers.filter((p) => p.published && (!branch || p.branch === branch)).map((p) => ({ slug: p.slug, title: p.title, href: p.href, date: p.publishedAt ?? "", credits: p.credits })),
   ];
   const hasAnonymous = pieces.some((p) => p.credits.some((c) => c.kind === "anonymous"));
   return { rows: contributorsFrom(pieces), hasAnonymous };

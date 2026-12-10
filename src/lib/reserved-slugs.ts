@@ -6,6 +6,7 @@ export const RESERVED_SLUGS = [
   "studio", "api", "preview", "admin", "login", "logout", "identity",
   "writing", "papers", "paper", "articles", "article", "archive", "section", "sections",
   "team", "author", "authors", "gallery", "write-for-us", "pitch", "pitches", "wanted",
+  "originals", "publications", "collections", "works", "magazine", "institution",
   "about", "contact", "newsletter", "search", "glossary", "standards", "events", "event",
   "feed", "feed.xml", "rss", "atom", "sitemap", "sitemap.xml", "robots", "robots.txt",
   "og", "kitchen-sink", "not-found", "404", "500", "_next", "static", "public", "favicon.ico",

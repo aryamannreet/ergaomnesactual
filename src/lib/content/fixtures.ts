@@ -163,7 +163,7 @@ export const SAMPLE_PAGES: Doc[] = [
   {
     _id: "sample-page-terms", _type: "page", title: "Terms (placeholder)", slug: { current: "terms" }, status: "published", themeOverride: "none", lastUpdatedDate: "2026-12-08",
     blocks: blocks(
-      { _type: "noticeBlock", kind: "disclaimer", text: "NEEDS LEGAL REVIEW. This page is a placeholder. A qualified person must write or review the real terms before launch." },
+      { _type: "noticeBlock", kind: "disclaimer", text: "Sample terms for the development environment." },
       { _type: "richText", body: [H2("Placeholder heading"), P(LIPSUM)] },
     ),
   },
@@ -182,7 +182,7 @@ export const SAMPLE_PAGES: Doc[] = [
       { _type: "embed", embedUrl: "https://www.youtube-nocookie.com/embed/sample", embedTitle: "Sample embed (fake video id)", caption: "Sample embed" },
       { _type: "noticeBlock", kind: "editors-note", date: "2026-12-08", text: "A sample editor's note." },
       { _type: "divider", label: "Sample divider" },
-      { _type: "callToAction", heading: "Write for us", text: "A sample call to action.", label: "Pitch a piece", href: "/write-for-us" },
+      { _type: "callToAction", heading: "Contribute to Publications", text: "A sample call to action.", label: "Pitch a piece", href: "/publications/contribute" },
       { _type: "newsletter", heading: "Subscribe", text: "A sample newsletter block.", label: "Subscribe" },
     ),
   },

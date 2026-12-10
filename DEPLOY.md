@@ -1,6 +1,6 @@
 # Deploying Erga Omnes
 
-**Nothing has been deployed.** This is the checklist for the person who deploys. Every step that touches a real account is untested: the code has been run only on a developer computer with sample content. Where a value comes from a vendor's dashboard, this file says so instead of guessing it. Marked **VERIFY** means: check the vendor's current screen or documentation, because menus and defaults change.
+Follow the [V2 configuration and Cloudflare DNS instructions](V2-IMPLEMENTATION.md#custom-domain-cutover) for `ergaomnes.aryamannreet.in`. The service setup below includes historical domain examples. Preserve the existing deployment and verified mail sender during cutover.
 
 Please have a technical person review this plan, and a qualified legal or privacy professional review the privacy and anonymity wording, before the site goes public.
 

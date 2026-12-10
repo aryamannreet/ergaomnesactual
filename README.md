@@ -1,6 +1,6 @@
 # Erga Omnes: how to run the site
 
-This guide is for the people who edit the site. You do not need to know how to code. Everything below happens in the **Studio**, the editing area at `your-site-address/studio` (for example `ergaomnes.in/studio`). Sign in there with the account you were invited with.
+This guide is for the people who edit the site. Everything below happens in the **Studio**, the editing area at `your-site-address/studio`. Sign in with the account you were invited with. See [the V2 workflow and cutover](V2-IMPLEMENTATION.md) for Originals, Publications, Collections and the intended production domain.
 
 If a step here does not match what you see on screen, stop and tell a technical person. Parts of the site have been tested only with sample content, not yet with the live accounts (see "Not built yet or not yet checked" at the end).
 
@@ -51,7 +51,7 @@ There are two places.
 
 ## 4. Handle a pitch
 
-Pitches arrive from the Write for us form as records in **Pitches**. Contributors give a working title, a short pitch and how they want to be credited. Their real name and email are **not** in the pitch record. They are stored separately and encrypted.
+Pitches arrive from **Contribute to Publications** as records in **Pitches**. Contributors give a working title, a short pitch and how they want to be credited. They can also share a sample link and a licence preference. The encrypted vault holds their name and email separately.
 
 1. Open **Pitches**. New ones have the status **Received**.
 2. Read it and set the **Status**: In review, then Accepted or Declined, then Draft due, Editing, Scheduled, Published (or Withdrawn). The writer sees these steps on their private status page.
@@ -95,14 +95,12 @@ The site is backed up every night once set up. How to set it up and how to resto
 
 Please do not promise any of these to readers:
 
-- **About page and Search page.** There is no Search page. The address `about` is reserved but no page exists for it.
-- **A custom "page not found" page** that uses the site's editable wording.
-- **Draft preview links** for people outside the Studio.
+- **Public draft preview links.** Staff previews require an authorised Studio session and preview configuration.
 - **Automatic scheduled publishing** (see above).
 - **The dashboard** (counts of pitches, drafts, correction requests).
 - **A public correction-request form.**
 - Everything has been tested with sample content on a developer's computer, **not** with the live Sanity, Neon, Buttondown, Resend, Turnstile and Upstash accounts. Expect to fix small things on first contact with the real services.
-- **Privacy, anonymity and legal wording** across the site is placeholder text marked `NEEDS LEGAL REVIEW`. The site must never promise absolute secrecy. A qualified legal or privacy professional should review it before launch.
+- **Outstanding institutional decisions.** See the [internal review log](V2-IMPLEMENTATION.md#institutional-record-and-internal-review-log) for the current status of each instrument.
 
 ## For the technical person
 

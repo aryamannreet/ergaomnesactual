@@ -22,7 +22,7 @@ export async function NewsletterBlock({ heading, text, label, href }: { heading:
         <div className={styles.form}>
           <NewsletterForm
             id="nl-block" errors={errorLabels(t)} formErrors={formErrorLabels(t)}
-            L={{ email: t("newsletter.email"), consent: t("newsletter.consent"), submit: label, sending: t("form.sending"), required: t("form.required"), summary: t("form.errorSummary"), honeypot: t("form.honeypotLabel"), privacy: t("newsletter.privacy"), successHeading: t("newsletter.successHeading"), successText: t("newsletter.successText") }}
+            L={{ email: t("newsletter.email"), consent: t("newsletter.consent"), submit: label, sending: t("form.sending"), required: t("form.required"), summary: t("form.errorSummary"), honeypot: t("form.honeypotLabel"), privacy: t("newsletter.privacy"), successHeading: t("newsletter.successHeading"), successText: t("newsletter.successText"), interest: t("newsletter.interest"), originals: t("originals.title"), publications: t("publications.title"), both: t("newsletter.both") }}
           />
         </div>
       )}

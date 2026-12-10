@@ -14,7 +14,7 @@
   },
   {
    "k": "p",
-   "text": "Publication category: [Article / Paper / Magazine / Creative Work]"
+   "text": "Publication category: [Article / Paper / Creative Work / Collection placement]"
   }
  ],
  "parts": [
@@ -40,7 +40,7 @@
       },
       {
        "k": "p",
-       "text": "[Specify website, digital magazine, physical magazine, newsletter and other authorised formats.]"
+       "text": "[Specify website, a named digital or print Collection, newsletter and other authorised formats.]"
       },
       {
        "k": "p",

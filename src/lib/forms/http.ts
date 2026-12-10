@@ -47,7 +47,7 @@ export type GateOptions = {
   /** Require a Turnstile token (pitch, contact, newsletter). */
   challenge: boolean;
   /** What a bot that filled the honeypot sees. Must look like success. */
-  fake: () => ApiOk;
+  fake?: () => ApiOk;
 };
 
 /**
@@ -55,7 +55,7 @@ export type GateOptions = {
  *   1. same-origin (cheap, no I/O)
  *   2. rate limit (before reading the body, so floods cost us almost nothing)
  *   3. JSON body, size and type
- *   4. honeypot: a filled hidden field gets a fake success and nothing else happens (no challenge call, no log)
+ *   4. honeypot: reject the request or return the endpoint's decoy response
  *   5. Turnstile challenge
  * Nothing here logs addresses, headers or bodies.
  */
@@ -76,7 +76,9 @@ export async function gate(
   const body = await readJson(request);
   if (!body) return { response: json({ ok: false, code: "rejected" }, 400) };
 
-  if (typeof body.website_url === "string" && body.website_url !== "") return { response: json(opts.fake()) };
+  if (typeof body.website_url === "string" && body.website_url !== "") {
+    return { response: opts.fake ? json(opts.fake()) : json({ ok: false, code: "rejected" }, 403) };
+  }
 
   if (opts.challenge) {
     const c = await verifyTurnstile(body[TURNSTILE_FIELD], { expectedHost: new URL(siteUrl).host });

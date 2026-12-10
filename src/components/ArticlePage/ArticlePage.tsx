@@ -8,6 +8,8 @@ import type { TextFn } from "../../lib/text/site-text";
 import type { SiteTextKey } from "../../lib/text/defaults";
 import { ArticleCard } from "../ArticleCard/ArticleCard";
 import { AuthorBio, Byline } from "../AuthorBio/AuthorBio";
+import { CreativeCredits } from "../Branch/Directory";
+import { BRANCH_LABEL } from "../../lib/content/branch";
 import { Citations } from "../Citations/Citations";
 import { Figure } from "../ImageTreatment/TreatedImage";
 import { MarginSync } from "../Marginalia/MarginSync";
@@ -72,7 +74,7 @@ export function ArticlePage({ article: a, siteName, t }: { article: ArticleView;
       ))}
 
       <nav aria-label={t("article.breadcrumb")} className={styles.crumb}>
-        <Link href="/writing">{t("nav.writing")}</Link>
+        <Link href={`/${a.branch}`}>{BRANCH_LABEL[a.branch]}</Link>
         {a.section && <> / <Link href={`/writing?section=${encodeURIComponent(a.section.slug)}`}>{a.section.name}</Link></>}
       </nav>
 
@@ -144,10 +146,11 @@ export function ArticlePage({ article: a, siteName, t }: { article: ArticleView;
               ) : (
                 <>
                   <p><strong>{t("article.corrections")}</strong></p>
-                  <ul>{corrections.map((c) => <li key={c._id}><time dateTime={isoDate(c.date)}>{formatDate(c.date)}</time>: {c.text}</li>)}</ul>
+                  <ul>{corrections.map((c) => <li key={c._id}><time dateTime={isoDate(c.date)}>{formatDate(c.date)}</time>: {c.text}{c.version && <> · Version {c.version}</>}{c.amendment === "material" && " · Material amendment"}{c.editor && <> · {c.editor}</>}</li>)}</ul>
                 </>
               )}
             </section>
+            <CreativeCredits credits={a.creativeCredits} />
           </div>
         </div>
       </div>

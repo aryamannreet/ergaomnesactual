@@ -10,6 +10,10 @@ import { expect, test, type Page, type APIRequestContext } from "@playwright/tes
 
 const STATIC_PAGES: [string, string][] = [
   ["Home", "/"],
+  ["Originals", "/originals"],
+  ["Publications", "/publications"],
+  ["Collections", "/collections"],
+  ["Search", "/search"],
   ["Writing, articles tab", "/writing"],
   ["Writing, papers tab", "/writing?tab=papers"],
   ["Team", "/team"],
@@ -127,8 +131,8 @@ test.describe("structure and accessibility", () => {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   });
 
-  test("the Write for us form offers the three ways to be credited", async ({ page }) => {
-    await page.goto("/write-for-us");
+  test("the contribution form offers the three ways to be credited", async ({ page }) => {
+    await page.goto("/publications/contribute");
     const radios = page.locator('input[type="radio"][name="creditMode"]');
     await expect(radios).toHaveCount(3);
   });
@@ -243,18 +247,42 @@ test.describe("articles and papers: structured data and share cards", () => {
   });
 });
 
-/**
- * Pages named in the original brief or linked from the default menu that do not exist yet. They are listed as
- * known gaps (test.fixme) so the suite stays honest: remove the fixme when the page is built.
- */
-test.describe("known gaps (not built yet)", () => {
-  for (const [name, path] of [["About", "/about"], ["Search", "/search"]] as const) {
-    test.fixme(`${name} page exists at ${path}`, async ({ request }) => {
-      expect((await request.get(path)).status()).toBe(200);
-    });
-  }
-  test.fixme("the 404 page uses the site layout and editable Site text", async ({ page }) => {
+test.describe("publication rework", () => {
+  test("the 404 page uses the site layout and editable Site text", async ({ page }) => {
     await page.goto("/this-page-does-not-exist");
     await expect(page.locator("main#main")).toHaveCount(1);
+    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+  });
+
+  test("private previews require a session and are not indexable or cacheable", async ({ request }) => {
+    const preview = await request.get("/preview");
+    expect(preview.status()).toBe(404);
+    expect(preview.headers()["x-robots-tag"]).toContain("noindex");
+    expect(preview.headers()["cache-control"]).toContain("no-store");
+  });
+
+  test("search can filter published work by branch and format", async ({ page }) => {
+    await page.goto("/search");
+    await page.getByLabel("Branch or collection").selectOption("Publications");
+    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await expect(page).toHaveURL(/branch=Publications/);
+    await expect(page.getByRole("heading", { name: /results?$/ })).toBeVisible();
+  });
+
+  test("a local contribution is persisted and appears in the private tracker", async ({ page, baseURL }) => {
+    test.skip(process.env.E2E_LOCAL_PITCH !== "1" || new URL(baseURL!).hostname !== "127.0.0.1", "Requires a local development vault and no email credentials.");
+    await page.goto("/publications/contribute");
+    const form = page.locator("#pitch form");
+    await form.locator('[name="name"]').fill("Synthetic Contributor");
+    await form.locator('[name="email"]').fill("synthetic-creative@example.invalid");
+    await form.locator('[name="track"]').selectOption("creative");
+    await form.locator('[name="workingTitle"]').fill("Development-only creative submission");
+    await form.locator('[name="pitchText"]').fill("A synthetic proposal to verify the contribution workflow using locally generated data.");
+    await form.locator('[name="rights"]').check();
+    await form.locator('[name="consent"]').check();
+    await form.getByRole("button", { name: "Send pitch" }).click();
+    await page.getByRole("link", { name: "Open your pitch tracker" }).click();
+    await expect(page.getByText("Development-only creative submission")).toBeVisible();
+    await expect(page.getByText("synthetic-creative@example.invalid")).toHaveCount(0);
   });
 });

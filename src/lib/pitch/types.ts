@@ -23,6 +23,8 @@ export type NewPitch = {
   workingTitle: string;
   pitchText: string;
   rightsConfirmed: boolean;
+  workSampleUrl?: string;
+  licencePreference?: string;
 };
 
 export const CREDIT_LOCKED: PitchStatus[] = ["scheduled", "published", "withdrawn"];

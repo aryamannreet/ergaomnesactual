@@ -6,6 +6,7 @@ import { AreaField, CheckField, ErrorSummary, Honeypot, RadioCards, SelectField,
 import { formValues, useSubmit } from "../forms/useSubmit";
 import { Challenge } from "../forms/Challenge";
 import type { PITCH_LABEL_KEYS } from "./labels";
+import { LICENCE_PREFERENCES } from "../../lib/forms/schemas";
 
 type L = Record<(typeof PITCH_LABEL_KEYS)[number], string>;
 type Option = { value: string; label: string };
@@ -16,7 +17,7 @@ export function PitchForm({ L, errors: E, formErrors, tracks, sections, topics, 
   L: L; errors: Record<string, string>; formErrors: Record<string, string>;
   tracks: Option[]; sections: Option[]; topics: Option[]; maxWords: number; days: string;
 }) {
-  const { state, errors, formError, result, submit } = useSubmit<{ ok: boolean; statusPath?: string }>("/api/pitch");
+  const { state, errors, formError, result, submit } = useSubmit<{ ok: boolean; statusPath?: string; mailed?: boolean }>("/api/pitch");
   const [credit, setCredit] = useState("real");
   const [topic, setTopic] = useState("");
   const [words, setWords] = useState(0);
@@ -40,7 +41,7 @@ export function PitchForm({ L, errors: E, formErrors, tracks, sections, topics, 
   useEffect(() => { if (state === "done") done.current?.focus(); }, [state]);
   useEffect(() => { if (state === "error") document.getElementById("form-errors")?.focus(); }, [state]);
 
-  const labelFor: Record<string, string> = { name: L["pitch.name"], email: L["pitch.email"], track: L["pitch.track"], creditMode: L["pitch.credit"], penName: L["pitch.penName"], workingTitle: L["pitch.workingTitle"], pitchText: L["pitch.text"], rights: L["pitch.rights"], consent: L["pitch.consent"], topicId: L["pitch.topic"] };
+  const labelFor: Record<string, string> = { name: L["pitch.name"], email: L["pitch.email"], track: L["pitch.track"], creditMode: L["pitch.credit"], penName: L["pitch.penName"], workingTitle: L["pitch.workingTitle"], pitchText: L["pitch.text"], rights: L["pitch.rights"], consent: L["pitch.consent"], topicId: L["pitch.topic"], sectionId: L["pitch.section"], workSampleUrl: L["pitch.sample"], licencePreference: L["pitch.licence"] };
   const items = Object.entries(errors).map(([k, code]) => ({ id: `f-${k}`, text: `${labelFor[k] ?? k}: ${E[code] ?? E.required}` }));
 
   if (state === "done" && result?.statusPath) {
@@ -51,7 +52,7 @@ export function PitchForm({ L, errors: E, formErrors, tracks, sections, topics, 
         <p>{L["pitch.successText"].replace("{days}", days)}</p>
         <div className={s.linkBox}>{link}</div>
         <div><Button href={result.statusPath} kind="accent" arrow>{L["pitch.successLink"]}</Button></div>
-        <p className={s.hint}>{L["pitch.successMail"]}</p>
+        {result.mailed && <p className={s.hint}>{L["pitch.successMail"]}</p>}
       </div>
     );
   }
@@ -85,6 +86,8 @@ export function PitchForm({ L, errors: E, formErrors, tracks, sections, topics, 
           onInput={(v) => setWords(v.trim() ? v.trim().split(/\s+/).length : 0)} error={errors.pitchText} errors={E}
           footer={<div className={s.counter} data-over={words > maxWords} aria-live="polite">{L["pitch.words"].replace("{n}", String(words)).replace("{max}", String(maxWords))}</div>}
         />
+        <TextField name="workSampleUrl" type="url" label={L["pitch.sample"]} hint={L["pitch.sampleHint"]} maxLength={500} error={errors.workSampleUrl} errors={E} />
+        <SelectField name="licencePreference" label={L["pitch.licence"]} defaultValue="discuss" options={LICENCE_PREFERENCES.map((value) => ({ value, label: L[`pitch.licence.${value}`] }))} error={errors.licencePreference} errors={E} />
         <CheckField name="rights" label={L["pitch.rights"]} error={errors.rights} errors={E} />
         <CheckField name="consent" label={L["pitch.consent"]} error={errors.consent} errors={E} />
         <Challenge state={state} />

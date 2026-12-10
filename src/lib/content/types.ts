@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BRANCHES } from "./branch";
 
 /**
  * Raw shapes returned by the allow-list GROQ projections (and by the sample source).
@@ -6,6 +7,8 @@ import { z } from "zod";
  * There is deliberately no field here for real names, emails or any Identity data.
  */
 const str = z.string().nullish().transform((v) => v ?? undefined);
+export const mediumRaw = z.object({ name: z.string().min(1), slug: z.string().min(1) }).nullish().transform((value) => value ?? null);
+export const creativeCreditsRaw = z.array(z.object({ role: z.string(), name: z.string(), slug: str })).nullish().transform((value) => value ?? []);
 
 export const TREATMENTS = ["mono", "halftone", "red", "mark"] as const;
 export type Treatment = (typeof TREATMENTS)[number];
@@ -21,7 +24,7 @@ export const imageRaw = z.object({
 });
 export type ImageDTO = z.infer<typeof imageRaw>;
 /** An image that fails validation (for example missing alt text) is dropped, never shown. */
-const optionalImage = z.unknown().transform((v) => {
+export const optionalImage = z.unknown().transform((v) => {
   const r = imageRaw.safeParse(v);
   return r.success ? r.data : null;
 });
@@ -36,6 +39,7 @@ export const personRaw = z.object({
   slug: str,
   role: str,
   tier: z.enum(TIERS).catch("contributor"),
+  editorialTeam: z.literal(true).optional().catch(undefined),
   bio: str,
   /** True only when the person's consent record says their name may be shown. Missing means no. */
   nameConsent: z.boolean().nullish().transform((v) => v === true),
@@ -129,11 +133,17 @@ export const noticeRaw = z.object({
   date: str,
   text: z.string(),
   showAtTop: z.boolean().nullish().transform((v) => v ?? false),
+  version: str,
+  editor: str,
+  amendment: z.enum(["typographical", "material"]).nullish().catch(null),
 });
 export type NoticeDTO = z.infer<typeof noticeRaw>;
 
 /* ---------- Articles ---------- */
 const articleListBase = {
+  branch: z.enum(BRANCHES).catch("publications"),
+  medium: mediumRaw,
+  creativeCredits: creativeCreditsRaw,
   _id: z.string(),
   slug: z.string(),
   title: z.string(),
@@ -166,6 +176,9 @@ const trailRaw = z.object({ step: z.enum(TRAIL_STEPS), date: str, note: str });
 const versionRaw = z.object({ number: z.number(), date: str, changeNote: str });
 const reviewerRaw = z.object({ name: z.string(), comments: str });
 const paperBase = {
+  branch: z.enum(BRANCHES).catch("publications"),
+  medium: mediumRaw,
+  creativeCredits: creativeCreditsRaw,
   _id: z.string(),
   slug: z.string(),
   title: z.string(),

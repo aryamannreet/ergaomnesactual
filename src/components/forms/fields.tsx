@@ -19,7 +19,7 @@ function Wrap({ id, label, hint, required, requiredLabel, error, errors, childre
 }
 const describedBy = (id: string, hint?: string, error?: string) => [hint && `${id}-hint`, error && `${id}-err`].filter(Boolean).join(" ") || undefined;
 
-export function TextField(p: Base & { type?: "text" | "email"; autoComplete?: string; maxLength?: number; defaultValue?: string }) {
+export function TextField(p: Base & { type?: "text" | "email" | "url"; autoComplete?: string; maxLength?: number; defaultValue?: string }) {
   const id = `f-${p.name}`;
   return (
     <Wrap {...p} id={id}>

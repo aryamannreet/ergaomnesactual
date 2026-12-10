@@ -55,8 +55,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           tagline={s.tagline}
           text={s.footerText}
           links={s.footerLinks}
+          groups={s.footerGroups}
           social={s.socialLinks}
-          labels={{ nav: t("a11y.footerNavigation"), social: t("a11y.socialLinks"), copyright: t("footer.copyright", { year: new Date().getFullYear(), siteName: s.siteName }), note: "" }}
+          labels={{ nav: t("a11y.footerNavigation"), social: t("a11y.socialLinks"), copyright: t("footer.copyright", { year: new Date().getFullYear(), siteName: s.siteName }), note: t("footer.foundedBy") }}
         />
         <div className="page" style={{ paddingBlock: "var(--space-4)" }}>
           <ThemeToggle label={t("theme.label")} concrete={t("theme.concrete")} night={t("theme.night")} initial={s.defaultTheme} />

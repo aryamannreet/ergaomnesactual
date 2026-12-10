@@ -1,3 +1,5 @@
+import { EFFECTIVE_BRANCH } from "./branch";
+
 /**
  * Public GROQ queries. Rules:
  *  - explicit field lists only (allow-list); no `...` spreads of documents;
@@ -7,10 +9,10 @@
  *  - nothing here can reach real identity data, which is not stored in Sanity.
  */
 /** A treatedImage object (image, alt, credit, treatment) projected flat. */
-const TREATED = `{ "url": image.asset->url, "w": image.asset->metadata.dimensions.width, "h": image.asset->metadata.dimensions.height, alt, credit, treatment }`;
+export const TREATED = `{ "url": image.asset->url, "w": image.asset->metadata.dimensions.width, "h": image.asset->metadata.dimensions.height, alt, credit, treatment }`;
 
 const PERSON = `{
-  _id, displayName, kind, "slug": slug.current, role, tier, sortOrder,
+  _id, displayName, kind, "slug": slug.current, role, tier, sortOrder, editorialTeam,
   "nameConsent": consent.name == true,
   "bio": select(consent.bio == true => bio),
   "photo": select(consent.photo == true && defined(photo.image.asset) => photo${TREATED}),
@@ -18,11 +20,16 @@ const PERSON = `{
   "links": links[]{ label, url }
 }`;
 
-const BYLINES = (field: string) => `"bylines": ${field}[]{ creditMode, role, "person": select(creditMode != "anonymous" => person->${PERSON}) }`;
+export const BYLINES = (field: string) => `"bylines": ${field}[]{ creditMode, role, "person": select(creditMode != "anonymous" => person->${PERSON}) }`;
+export const CREATIVE_CREDITS = `"creativeCredits": creativeCredits[
+  person->consent.name == true && person->active != false &&
+  !(person._ref in coalesce(^.bylines[creditMode == "anonymous"].person._ref, []))
+]{ role, "name": person->displayName, "slug": person->slug.current }`;
 
-const SECTION = `{ _id, name, "slug": slug.current, description }`;
+export const SECTION = `{ _id, name, "slug": slug.current, description }`;
+export const MEDIUM = `"medium": select(medium->visible != false => medium->{ name, "slug": slug.current })`;
 
-const PT_BLOCK = `{
+export const PT_BLOCK = `{
   _key, _type, style, listItem, level,
   children[]{ _key, _type, text, marks },
   markDefs[]{ _key, _type, "ref": coalesce(term._ref, citation._ref), "href": href },
@@ -31,22 +38,22 @@ const PT_BLOCK = `{
   "url": image.asset->url, "w": image.asset->metadata.dimensions.width, "h": image.asset->metadata.dimensions.height, alt, credit, treatment
 }`;
 
-const PUBLISHED_ARTICLE = `_type == "article" && status == "published" && defined(slug.current) && defined(publishedAt) && publishedAt <= now()`;
+export const PUBLISHED_ARTICLE = `_type == "article" && status == "published" && defined(slug.current) && defined(publishedAt) && dateTime(publishedAt) <= dateTime(now())`;
 const PUBLISHED_PAPER = `_type == "paper" && defined(slug.current) && (status == "published" || publicPipeline == true)`;
 
 const ARTICLE_LIST = `{
-  _id, "slug": slug.current, title, label, lede, publishedAt, updatedAt, featured,
+  _id, "slug": slug.current, title, label, lede, publishedAt, updatedAt, featured, "branch": ${EFFECTIVE_BRANCH},
   "bodyChars": length(pt::text(body)),
   "section": section->${SECTION},
   "hero": select(defined(heroImage.image.asset) => heroImage${TREATED}),
-  ${BYLINES("bylines")}
+  ${BYLINES("bylines")}, ${MEDIUM}, ${CREATIVE_CREDITS}
 }`;
 
 const PAPER_LIST = `{
-  _id, "slug": slug.current, title, abstract, keywords, publishedAt, submittedAt,
+  _id, "slug": slug.current, title, abstract, keywords, publishedAt, submittedAt, "branch": ${EFFECTIVE_BRANCH},
   "published": status == "published",
   "section": section->${SECTION},
-  ${BYLINES("bylines")},
+  ${BYLINES("bylines")}, ${MEDIUM}, ${CREATIVE_CREDITS},
   "trail": statusTrail[]{ step, date, note },
   "versions": versions[]{ number, date, changeNote },
   "reviewerCount": count(*[_type == "review" && paper._ref == ^._id && creditReviewer == true && status == "submitted"]),
@@ -55,20 +62,54 @@ const PAPER_LIST = `{
   "bodyChars": select(status == "published" => length(pt::text(body)))
 }`;
 
+export const ARTICLE_PREVIEW = `{
+  _id, "slug": coalesce(slug.current, "draft"), title, label, lede,
+  "publishedAt": coalesce(publishedAt, _createdAt), updatedAt, featured,
+  "branch": ${EFFECTIVE_BRANCH}, "bodyChars": length(pt::text(body)),
+  "section": section->${SECTION}, "hero": heroImage${TREATED},
+  ${BYLINES("bylines")}, ${MEDIUM}, ${CREATIVE_CREDITS}, "body": body[] ${PT_BLOCK},
+  disclosure, nothingToDisclose, "citationRefs": citations[]._ref, "relatedIds": related[]._ref
+}`;
+
+export const PAPER_PREVIEW = `{
+  _id, "slug": coalesce(slug.current, "draft"), title, "abstract": coalesce(abstract, ""), keywords, publishedAt, submittedAt,
+  "branch": ${EFFECTIVE_BRANCH}, "published": status == "published", "section": section->${SECTION},
+  ${BYLINES("bylines")}, ${MEDIUM}, ${CREATIVE_CREDITS},
+  "trail": statusTrail[]{ step, date, note }, "versions": versions[]{ number, date, changeNote },
+  "pdfUrl": pdf.asset->url, licence, doi, "bodyChars": length(pt::text(body)), "body": body[] ${PT_BLOCK}, "citationRefs": citations[]._ref
+}`;
+
+export const HOME_PROJECTION = `{
+  "leadId": leadStory._ref, "featuredIds": featuredArticles[]._ref, sections, v2Sections,
+  "feature": feature._ref, "originals": originals[]._ref, "publications": publications[]._ref, "collections": collections[]._ref
+}`;
+
+export const CREATIVE_PROJECTION = `"id": _id, "slug": slug.current, title, description, "branch": ${EFFECTIVE_BRANCH},
+  format, publishedAt, featured, tags, "section": section->${SECTION}, "cover": cover${TREATED}, ${MEDIUM}, ${BYLINES("bylines")}, ${CREATIVE_CREDITS}`;
+export const COLLECTION_PROJECTION = `"id": _id, "slug": slug.current, title, identifier, premise, description, releaseDate, ongoing, "cover": cover${TREATED}, ${CREATIVE_CREDITS}`;
+const PUBLIC_CREATIVE = `_type == "creativeWork" && status == "published" && defined(slug.current) && dateTime(publishedAt) <= dateTime(now())`;
+const PUBLIC_COLLECTION = `_type == "collection" && status == "published" && defined(slug.current) && releaseDate <= string(now())[0...10]`;
+const SEO = `"seoTitle": seo.title, "seoDescription": seo.description`;
+export const WORK_DETAILS = `dimensions, duration, captionLanguage, trackInfo, licence, externalUrl, ${SEO},
+  "video": video.asset->url, "audio": audio.asset->url, "captions": captions.asset->url,
+  images[]{_key, caption, "image": artwork${TREATED}}, "body": body[] ${PT_BLOCK}, "transcript": transcript[] ${PT_BLOCK}`;
+export const COLLECTION_DETAILS = `${SEO}, "workIds": works[]._ref, "featuredId": featuredWork._ref,
+  composition, grouping, coverPalette, headline, sectionOrder, "introduction": introduction[] ${PT_BLOCK}, "notes": notes[] ${PT_BLOCK}`;
+
 const GALLERY_PUBLISHABLE = `_type == "galleryItem" && status == "published" && takedownHold != true && defined(file.asset) && defined(alt) && defined(credit) && defined(licence) && defined(verificationNote) && defined(secondReader) && consent.atRiskReviewed == true`;
 
 export const QUERIES = {
   sections: { tags: ["section"], groq: `*[_type == "section" && defined(slug.current)] | order(order asc, name asc) ${SECTION}` },
   people: { tags: ["person"], groq: `*[_type == "person" && active != false && defined(slug.current) && consent.name == true] | order(sortOrder asc, displayName asc) ${PERSON}` },
-  articleList: { tags: ["article", "person", "section"], groq: `*[${PUBLISHED_ARTICLE}] | order(publishedAt desc) ${ARTICLE_LIST}` },
+  articleList: { tags: ["article", "person", "section", "medium"], groq: `*[${PUBLISHED_ARTICLE}] | order(publishedAt desc) ${ARTICLE_LIST}` },
   articleBySlug: {
-    tags: ["article", "person", "section"],
+    tags: ["article", "person", "section", "medium"],
     groq: `*[_type == "article" && status == "published" && publishedAt <= now() && ($slug == slug.current || $slug in slugHistory)][0]{
-      _id, "slug": slug.current, title, label, lede, publishedAt, updatedAt, featured,
+      _id, "slug": slug.current, title, label, lede, publishedAt, updatedAt, featured, "branch": ${EFFECTIVE_BRANCH},
       "bodyChars": length(pt::text(body)),
       "section": section->${SECTION},
       "hero": select(defined(heroImage.image.asset) => heroImage${TREATED}),
-      ${BYLINES("bylines")},
+      ${BYLINES("bylines")}, ${MEDIUM}, ${CREATIVE_CREDITS},
       "body": body[] ${PT_BLOCK},
       disclosure, nothingToDisclose,
       "citationRefs": citations[]._ref,
@@ -77,14 +118,14 @@ export const QUERIES = {
       "secondReader": select(checklist.secondReader->consent.name == true => checklist.secondReader->displayName)
     }`,
   },
-  paperList: { tags: ["paper", "person", "review"], groq: `*[${PUBLISHED_PAPER}] | order(coalesce(submittedAt, publishedAt) asc) ${PAPER_LIST}` },
+  paperList: { tags: ["paper", "person", "review", "medium", "section"], groq: `*[${PUBLISHED_PAPER}] | order(coalesce(submittedAt, publishedAt) asc) ${PAPER_LIST}` },
   paperBySlug: {
-    tags: ["paper", "person", "review"],
+    tags: ["paper", "person", "review", "medium", "section"],
     groq: `*[_type == "paper" && (status == "published" || publicPipeline == true) && ($slug == slug.current || $slug in slugHistory)][0]{
-      _id, "slug": slug.current, title, abstract, keywords, publishedAt, submittedAt,
+      _id, "slug": slug.current, title, abstract, keywords, publishedAt, submittedAt, "branch": ${EFFECTIVE_BRANCH},
       "published": status == "published",
       "section": section->${SECTION},
-      ${BYLINES("bylines")},
+      ${BYLINES("bylines")}, ${MEDIUM}, ${CREATIVE_CREDITS},
       "trail": statusTrail[]{ step, date, note },
       "versions": versions[]{ number, date, changeNote },
       "reviewers": *[_type == "review" && paper._ref == ^._id && creditReviewer == true && status == "submitted"]{
@@ -101,7 +142,9 @@ export const QUERIES = {
   },
   glossary: { tags: ["glossaryTerm"], groq: `*[_type == "glossaryTerm" && defined(slug.current)] | order(term asc){ _id, term, "slug": slug.current, definition, source }` },
   citationsByIds: { tags: ["citation"], groq: `*[_type == "citation" && _id in $ids]{ _id, type, source, pinpoint, url, archivedUrl, accessDate, notAvailableOnline }` },
-  noticesFor: { tags: ["notice"], groq: `*[_type == "notice" && target._ref == $id] | order(date desc){ _id, kind, date, text, showAtTop }` },
+  noticesFor: { tags: ["notice", "person"], groq: `*[_type == "notice" && target._ref == $id] | order(date desc){
+    _id, kind, date, text, showAtTop, amendment, version, "editor": select(responsibleEditor->consent.name == true => responsibleEditor->displayName)
+  }` },
   pageBySlug: {
     tags: ["page"],
     groq: `*[_type == "page" && status == "published" && ($slug == slug.current || $slug in slugHistory)][0]{
@@ -134,7 +177,34 @@ export const QUERIES = {
   },
   homeConfig: {
     tags: ["settings", "article"],
-    groq: `*[_id == "settings"][0].homepage{ "leadId": leadStory._ref, "featuredIds": featuredArticles[]._ref, sections }`,
+    groq: `*[_id == "settings"][0].homepage${HOME_PROJECTION}`,
+  },
+  originalsMediums: {
+    tags: ["medium"],
+    groq: `*[_type == "medium" && visible != false && originalsSection == true && defined(slug.current)] | order(coalesce(order, 100) asc, name asc){
+      "slug": slug.current, name, description
+    }`,
+  },
+  creativeList: {
+    tags: ["creativeWork", "medium", "person", "section"],
+    groq: `*[${PUBLIC_CREATIVE}] | order(publishedAt desc){${CREATIVE_PROJECTION}}`,
+  },
+  creativeDetail: {
+    tags: ["creativeWork", "medium", "person", "section"],
+    groq: `*[${PUBLIC_CREATIVE} && ($slug == slug.current || $slug in slugHistory)][0]{${CREATIVE_PROJECTION}, ${WORK_DETAILS}}`,
+  },
+  collectionList: {
+    tags: ["collection", "person"],
+    groq: `*[${PUBLIC_COLLECTION}] | order(releaseDate desc){${COLLECTION_PROJECTION}}`,
+  },
+  collectionDetail: {
+    tags: ["collection", "person"],
+    groq: `*[${PUBLIC_COLLECTION} && ($slug == slug.current || $slug in slugHistory)][0]{${COLLECTION_PROJECTION}, ${COLLECTION_DETAILS}}`,
+  },
+  indexedWorkIds: {
+    tags: ["article", "paper", "creativeWork", "collection"],
+    groq: `*[(${PUBLIC_CREATIVE} || ${PUBLIC_COLLECTION} || ${PUBLISHED_ARTICLE} || (_type == "paper" && status == "published")) &&
+      (pt::text(body) match $words || pt::text(transcript) match $words || pt::text(introduction) match $words || pt::text(notes) match $words)]._id`,
   },
 } as const;
 

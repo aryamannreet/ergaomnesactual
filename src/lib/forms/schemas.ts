@@ -11,7 +11,8 @@ export const PITCH_MAX_WORDS = 100;
 export const PITCH_MIN_WORDS = 10;
 export const CONTACT_MAX_CHARS = 3000;
 export const CREDIT_MODES = ["real", "pen", "anonymous"] as const;
-export const TRACKS = ["first-piece", "regular", "paper"] as const;
+export const TRACKS = ["first-piece", "regular", "paper", "creative"] as const;
+export const LICENCE_PREFERENCES = ["discuss", "non-exclusive", "cc-by", "cc-by-sa"] as const;
 export const CONTACT_TOPICS = ["general", "press", "correction", "takedown", "gallery"] as const;
 
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g;
@@ -52,6 +53,8 @@ export const pitchSchema = z
     penName: optionalText(60),
     workingTitle: text(3, 140),
     pitchText: text(1, 900, true),
+    workSampleUrl: optionalText(500).refine((value) => !value || URL.canParse(value) && new URL(value).protocol === "https:", "choose"),
+    licencePreference: oneOf(LICENCE_PREFERENCES).optional(),
     rights: consent,
     consent,
     website_url: honeypot,
@@ -81,7 +84,9 @@ export const creditChangeSchema = z
   })
   .transform((v) => ({ ...v, penName: v.creditMode === "pen" ? v.penName : undefined }));
 
-export const newsletterSchema = z.object({ email, consent, website_url: honeypot });
+export const NEWSLETTER_INTERESTS = ["originals", "publications", "both"] as const;
+export type NewsletterInterest = (typeof NEWSLETTER_INTERESTS)[number];
+export const newsletterSchema = z.object({ email, interest: oneOf(NEWSLETTER_INTERESTS), consent, website_url: honeypot });
 
 export const contactSchema = z
   .object({

@@ -25,7 +25,8 @@ const sanityStore: PitchStore = {
     await writeClient().create({
       _id: docId(p.pitchId), _type: "pitch", pitchId: p.pitchId, creditMode: p.creditMode, penName: p.penName,
       track: p.track, workingTitle: p.workingTitle, pitchText: p.pitchText, rightsConfirmed: p.rightsConfirmed,
-      status: "received", receivedAt: new Date().toISOString(),
+      workSampleUrl: p.workSampleUrl, licencePreference: p.licencePreference,
+      branch: "publications", status: "received", receivedAt: new Date().toISOString(),
       ...(p.sectionId ? { section: { _type: "reference", _ref: p.sectionId } } : {}),
     });
   },

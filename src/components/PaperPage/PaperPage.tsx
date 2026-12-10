@@ -12,6 +12,8 @@ import type { SiteTextKey } from "../../lib/text/defaults";
 import { bioLabels, citationLabels, noticeParagraphs } from "../ArticlePage/ArticlePage";
 import { RailContents } from "../ArticlePage/RailClient";
 import { AuthorBio, Byline } from "../AuthorBio/AuthorBio";
+import { CreativeCredits } from "../Branch/Directory";
+import { BRANCH_LABEL } from "../../lib/content/branch";
 import { Citations } from "../Citations/Citations";
 import { MarginSync } from "../Marginalia/MarginSync";
 import { NewsletterBlock } from "../NewsletterBlock/NewsletterBlock";
@@ -51,7 +53,7 @@ export function PaperPage({ paper: p, siteName, t }: { paper: PaperView; siteNam
   return (
     <article className={`page ${styles.page}`}>
       <nav aria-label={t("article.breadcrumb")} className={styles.crumb}>
-        <Link href="/writing?tab=papers">{t("nav.papers")}</Link>
+        <Link href={p.branch === "originals" ? "/originals" : "/publications/papers"}>{BRANCH_LABEL[p.branch]}</Link>
         {p.section && <> / {p.section.name}</>}
       </nav>
 
@@ -97,6 +99,7 @@ export function PaperPage({ paper: p, siteName, t }: { paper: PaperView; siteNam
 
           <div className={styles.single}>
             <Citations citations={p.citations} labels={citationLabels(t, p.citations.length)} />
+            <CreativeCredits credits={p.creativeCredits} />
 
             <section id="reviews" className={styles.section} aria-labelledby="reviews-h">
               <h2 id="reviews-h" className={styles.sectionHead}>{t("paper.reviewsAndVersions")}</h2>
@@ -131,7 +134,10 @@ export function PaperPage({ paper: p, siteName, t }: { paper: PaperView; siteNam
               </div>
               {p.notices.map((n) => (
                 <div key={n._id} className={styles.noticeGap}>
-                  <Notice kind={n.kind} label={t(NOTICE_KEY[n.kind])} date={n.date}>{noticeParagraphs(n.text).map((x, i) => <p key={i}>{x}</p>)}</Notice>
+                  <Notice kind={n.kind} label={t(NOTICE_KEY[n.kind])} date={n.date}>
+                    {noticeParagraphs(n.text).map((x, i) => <p key={i}>{x}</p>)}
+                    {(n.version || n.amendment === "material" || n.editor) && <p className="t-label">{[n.version && `Version ${n.version}`, n.amendment === "material" && "Material amendment", n.editor].filter(Boolean).join(" / ")}</p>}
+                  </Notice>
                 </div>
               ))}
             </section>

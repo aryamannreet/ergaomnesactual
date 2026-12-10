@@ -20,7 +20,7 @@ export type WorkflowStatus = (typeof WORKFLOW)[number];
 export const RESOURCES = [
   "article", "paper", "review", "person", "identity", "glossaryTerm", "citation", "notice",
   "pitch", "wantedTopic", "galleryItem", "correctionRequest", "event", "section", "tickerItem",
-  "page", "siteText", "settings", "redirect", "users",
+  "page", "siteText", "settings", "redirect", "users", "creativeWork", "collection", "medium",
 ] as const;
 export type Resource = (typeof RESOURCES)[number];
 export type Action = "read" | "create" | "edit" | "publish" | "signoff";

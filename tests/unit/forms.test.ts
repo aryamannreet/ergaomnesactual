@@ -73,10 +73,11 @@ describe("credit change", () => {
 
 describe("newsletter and contact", () => {
   it("newsletter needs a valid email and consent", () => {
-    expect(newsletterSchema.safeParse({ email: "a@b.co", consent: true }).success).toBe(true);
-    expect(newsletterSchema.safeParse({ email: "a@b.co", consent: false }).success).toBe(false);
-    expect(newsletterSchema.safeParse({ email: "a@b", consent: true }).success).toBe(false);
-    expect(newsletterSchema.safeParse({ email: "a@b.co\nBcc: x@y.z", consent: true }).success).toBe(false);
+    expect(newsletterSchema.safeParse({ email: "a@b.co", interest: "both", consent: true }).success).toBe(true);
+    expect(newsletterSchema.safeParse({ email: "a@b.co", interest: "originals", consent: false }).success).toBe(false);
+    expect(newsletterSchema.safeParse({ email: "a@b.co", consent: true }).success).toBe(false);
+    expect(newsletterSchema.safeParse({ email: "a@b", interest: "publications", consent: true }).success).toBe(false);
+    expect(newsletterSchema.safeParse({ email: "a@b.co\nBcc: x@y.z", interest: "both", consent: true }).success).toBe(false);
   });
   const contact = (o: Record<string, unknown> = {}) => ({ name: "Reader", email: "r@example.org", topic: "general", message: "Hello there, a question.", consent: true, ...o });
   it("contact validates topic, message length and consent", () => {

@@ -105,7 +105,7 @@
         },
         {
          "n": "4",
-         "text": "Incorporate the work into an identified magazine edition or authorised institutional compilation;"
+         "text": "Incorporate the work into an identified Collection or authorised institutional compilation;"
         },
         {
          "n": "5",
@@ -335,7 +335,7 @@
         },
         {
          "n": "6",
-         "text": "Magazine layouts and editorial compilations;"
+         "text": "Collection layouts and editorial compilations;"
         },
         {
          "n": "7",
@@ -351,14 +351,14 @@
     },
     {
      "num": "12",
-     "title": "Magazine Ownership",
+     "title": "Ownership in Collections",
      "blocks": [
       {
        "k": "ol",
        "items": [
         {
          "n": "1",
-         "text": "Erga Omnes shall secure the rights necessary to publish and preserve each magazine edition as a collective editorial work."
+         "text": "Erga Omnes shall secure the rights necessary to publish and preserve each Collection as a curated body of work."
         },
         {
          "n": "2",
@@ -366,7 +366,7 @@
         },
         {
          "n": "3",
-         "text": "Inclusion within a magazine edition shall not independently transfer ownership of the underlying contribution."
+         "text": "Inclusion within a Collection shall not independently transfer ownership of the underlying contribution."
         },
         {
          "n": "4",

@@ -80,7 +80,7 @@ export function AboutPage({ t }: { t: TextFn }) {
         </div>
       </div>
 
-      <NewsletterBlock heading={t("about.cta.heading")} text={t("about.cta.text")} label={t("about.cta.action")} href="/write-for-us" />
+      <NewsletterBlock heading={t("about.cta.heading")} text={t("about.cta.text")} label={t("about.cta.action")} href="/publications/contribute" />
     </div>
   );
 }

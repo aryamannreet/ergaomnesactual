@@ -22,7 +22,7 @@ describe("public GROQ is an allow-list", () => {
   }
   it("anonymous bylines are never dereferenced in any query that selects bylines", () => {
     for (const [name, q] of Object.entries(QUERIES)) {
-      if (!q.groq.includes("creditMode")) continue;
+      if (!q.groq.includes('"bylines"')) continue;
       expect(q.groq, name).toMatch(/select\(creditMode != "anonymous" => person->/);
     }
   });
@@ -90,17 +90,21 @@ describe("credit resolution", () => {
  */
 describe("route inventory", () => {
   const SPECIAL = /^(page|route|sitemap|robots|opengraph-image|twitter-image|icon|manifest)\.(tsx?|ts)$|\.(xml|txt)$/;
-  const routes = walk(join(ROOT, "src/app"), (p) => SPECIAL.test(p.split("/").pop()!) || /\/(feed|rss|atom)\.xml\//.test(p)).map((p) => rel(p).replace(/^src\/app\//, "")).sort();
+  const routes = walk(join(ROOT, "src/app")).map((p) => rel(p).replace(/^src\/app\//, ""))
+    .filter((p) => SPECIAL.test(p.split("/").pop()!) || /\/(feed|rss|atom)\.xml\//.test(p)).sort();
 
   const PUBLIC_PAGES = [
-    "(site)/[slug]/page.tsx", "(site)/author/[slug]/page.tsx", "(site)/contact/page.tsx", "(site)/gallery/page.tsx", "(site)/glossary/page.tsx",
-    "(site)/about/page.tsx", "(site)/institution/page.tsx", "(site)/institution/[slug]/page.tsx", "(site)/legal/page.tsx", "(site)/kitchen-sink/page.tsx", "(site)/newsletter/page.tsx", "(site)/page.tsx", "(site)/papers/[slug]/page.tsx", "(site)/team/page.tsx",
-    "(site)/write-for-us/page.tsx", "(site)/writing/[slug]/page.tsx", "(site)/writing/page.tsx",
+    "(site)/[slug]/page.tsx", "(site)/author/[slug]/page.tsx", "(site)/contact/page.tsx", "(site)/glossary/page.tsx",
+    "(site)/about/page.tsx", "(site)/institution/page.tsx", "(site)/institution/[slug]/page.tsx", "(site)/legal/page.tsx", "(site)/kitchen-sink/page.tsx", "(site)/newsletter/page.tsx", "(site)/page.tsx", "(site)/papers/[slug]/page.tsx",
+    "(site)/writing/[slug]/page.tsx", "(site)/originals/page.tsx", "(site)/originals/archive/page.tsx", "(site)/originals/[medium]/page.tsx", "(site)/publications/page.tsx",
+    "(site)/publications/articles/page.tsx", "(site)/publications/papers/page.tsx", "(site)/publications/creative/page.tsx",
+    "(site)/publications/creative/gallery/page.tsx", "(site)/publications/team/page.tsx", "(site)/publications/authors/page.tsx", "(site)/publications/contribute/page.tsx",
+    "(site)/collections/page.tsx", "(site)/collections/[slug]/page.tsx", "(site)/works/[slug]/page.tsx", "(site)/search/page.tsx",
   ];
-  const PRIVATE_PAGES = ["(site)/pitch/status/[token]/page.tsx", "studio/[[...tool]]/page.tsx"];
+  const PRIVATE_PAGES = ["(site)/pitch/status/[token]/page.tsx", "(site)/preview/page.tsx", "studio/[[...tool]]/page.tsx"];
   const API = [
     "api/contact/route.ts", "api/identity/audit/route.ts", "api/identity/read/route.ts", "api/newsletter/route.ts", "api/pitch/credit/route.ts",
-    "api/pitch/route.ts", "api/revalidate/route.ts", "api/upload/sanitize/route.ts",
+    "api/pitch/route.ts", "api/revalidate/route.ts", "api/upload/sanitize/route.ts", "api/preview/route.ts",
   ];
   /** Stage 6 surfaces: generated files. The crawl reads /sitemap.xml, /robots.txt, /feed.xml, /og and the og:image URL of every page. */
   const GENERATED = [

@@ -1,6 +1,7 @@
 import type { DocumentActionsResolver, NewDocumentOptionsResolver } from "sanity";
 import { RESOURCES, can, resolveRole, type Resource } from "../src/lib/auth/roles";
 import { SINGLETON_TYPES } from "./schemaTypes";
+import { PreviewAction } from "./plugins/preview-action";
 
 /** Pitch and correction records must stay unpublished drafts so the public, token-less API never returns them. */
 const NEVER_PUBLISH = ["pitch", "correctionRequest"];
@@ -13,7 +14,7 @@ export const documentActions: DocumentActionsResolver = (prev, ctx) => {
   const type = ctx.schemaType;
   if (!isResource(type)) return prev;
   const singleton = (SINGLETON_TYPES as readonly string[]).includes(type);
-  return prev.filter(({ action }) => {
+  const actions = prev.filter(({ action }) => {
     if (!action) return true;
     if (singleton && ["unpublish", "delete", "duplicate"].includes(action)) return false;
     if (action === "publish" && NEVER_PUBLISH.includes(type)) return false;
@@ -22,6 +23,8 @@ export const documentActions: DocumentActionsResolver = (prev, ctx) => {
     if (action === "duplicate") return can(role, "create", type);
     return true;
   });
+  return (role === "admin" || role === "editor-in-chief") && ["article", "paper", "creativeWork", "collection", "settings"].includes(type)
+    ? [...actions, PreviewAction] : actions;
 };
 
 export const newDocumentOptions: NewDocumentOptionsResolver = (prev, ctx) => {

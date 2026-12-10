@@ -4,7 +4,7 @@
  * title, link, date, section, lede and display-name credits. Anonymous pieces use the anonymous label; no
  * email addresses, no real names that are not already public profiles, no body text.
  */
-export type FeedItem = { title: string; url: string; date: string; summary?: string; section?: string; creators: string[] };
+export type FeedItem = { title: string; url: string; date: string; summary?: string; section?: string; branch?: string; creators: string[] };
 export type FeedInput = { title: string; description: string; siteUrl: string; feedUrl: string; items: FeedItem[]; language?: string };
 
 /** XML 1.0 forbids most control characters and the two non-characters U+FFFE and U+FFFF. */
@@ -34,6 +34,7 @@ export function buildRss({ title, description, siteUrl, feedUrl, items, language
     `      <guid isPermaLink="true">${xmlEscape(i.url)}</guid>`,
     `      <pubDate>${rfc822(i.date)}</pubDate>`,
     ...(i.section ? [`      <category>${xmlEscape(i.section)}</category>`] : []),
+    ...(i.branch ? [`      <category>${xmlEscape(i.branch)}</category>`] : []),
     ...(i.creators.length ? [`      <dc:creator>${xmlEscape(i.creators.join(", "))}</dc:creator>`] : []),
     ...(i.summary ? [`      <description>${xmlEscape(i.summary)}</description>`] : []),
     "    </item>",

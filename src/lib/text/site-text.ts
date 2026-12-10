@@ -13,7 +13,8 @@ export function mergeSiteText(records: unknown): Record<SiteTextKey, string> {
   const parsed = recordSchema.safeParse(records);
   if (parsed.success) {
     for (const r of parsed.data) {
-      if (r.key in SITE_TEXT_DEFAULTS && r.value.trim() !== "") merged[r.key] = r.value;
+      const value = r.value.replace(/\s*\[(?:needs\s+)?legal\s+review\]/gi, "").trim();
+      if (r.key in SITE_TEXT_DEFAULTS && value !== "") merged[r.key] = value;
     }
   }
   return merged as Record<SiteTextKey, string>;

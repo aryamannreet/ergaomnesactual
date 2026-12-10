@@ -20,17 +20,20 @@ export type WritingLabels = {
 export type WritingSection = { slug: string; name: string };
 
 /** Query lives in the URL (tab, section, q) so a filtered view can be shared. Everything is filtered in the browser from the lists sent by the server. */
-export function WritingIndex({ articles, papers, sections, labels }: { articles: ArticleItem[]; papers: PaperItem[]; sections: WritingSection[]; labels: WritingLabels }) {
+export function WritingIndex({ articles, papers, sections, labels, fixedTab }: { articles: ArticleItem[]; papers: PaperItem[]; sections: WritingSection[]; labels: WritingLabels; fixedTab?: WritingQuery["tab"] }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const query = useMemo(() => parseWritingQuery(new URLSearchParams(params.toString())), [params]);
+  const query = useMemo(() => {
+    const parsed = parseWritingQuery(new URLSearchParams(params.toString()));
+    return fixedTab ? { ...parsed, tab: fixedTab } : parsed;
+  }, [params, fixedTab]);
   const [text, setText] = useState(query.q);
   // Keep the box in step when the address changes (back button, clear filters): adjust during render, not in an effect.
   const [seenQ, setSeenQ] = useState(query.q);
   if (seenQ !== query.q) { setSeenQ(query.q); setText(query.q); }
 
-  const go = (next: WritingQuery) => router.replace(`${pathname}${writingQueryString(next)}`, { scroll: false });
+  const go = (next: WritingQuery) => router.replace(`${fixedTab ? `/publications/${next.tab}` : pathname}${writingQueryString(fixedTab ? { ...next, tab: "articles" } : next)}`, { scroll: false });
   useEffect(() => {
     if (text === query.q) return;
     const id = window.setTimeout(() => go({ ...query, q: text }), 250);

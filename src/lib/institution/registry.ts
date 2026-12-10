@@ -8,13 +8,13 @@ import ethics from "../../content/institution/ethics.json";
 import manifesto from "../../content/institution/manifesto.json";
 import privacy from "../../content/institution/privacy.json";
 import publication from "../../content/institution/publication.json";
+import { appointments, collectionsFramework, institutionalIdentity, privacyAndTerms, recruitment } from "../../content/institution/frameworks";
 
 /**
  * Institutional instruments (the founding documents, publishing standards and legal policies).
  *
- * The wording of each instrument is carried over unchanged from the founder's PDFs into src/content/institution/*.json.
- * Everything else a reader sees around them (labels, notices, headings) comes from Site text, so this file holds only
- * structure: reference numbers, slugs, grouping, status and cross-references.
+ * Text is kept in src/content/institution. This register supplies stable
+ * reference numbers, slugs, status, authority and version information.
  */
 
 export type GroupKey = "founding" | "publishing" | "legal";
@@ -63,8 +63,15 @@ export type InstrumentMeta = {
 export type Instrument = InstrumentMeta & { content: InstrumentContent };
 
 const FOUNDER = "Office of the Founder";
+const ADOPTION_DATE = "2026-12-10";
 
 const META: InstrumentMeta[] = [
+  {
+    slug: "identity", ref: "EO–001", title: "Institutional Identity", group: "founding", status: "adopted", revision: "1.0", authority: FOUNDER,
+    adoption: { by: FOUNDER, date: ADOPTION_DATE, revision: "1.0" }, effectiveDate: ADOPTION_DATE,
+    summary: "The name, purpose and shared identity of Erga Omnes and its two branches.",
+    related: ["manifesto", "charter", "collections-framework"],
+  },
   {
     slug: "manifesto", ref: "EO–002", title: "Founding Manifesto", group: "founding", status: "adopted", revision: "1.0", authority: FOUNDER, licence: "CC BY-SA 4.0", numbering: "numeral",
     summary: "The philosophical foundations of Erga Omnes.",
@@ -72,20 +79,25 @@ const META: InstrumentMeta[] = [
     related: ["charter", "editorial-code"],
   },
   {
-    slug: "charter", ref: "EO–003", title: "Institutional Charter", group: "founding", introKind: "preamble", status: "pending", revision: "0.1", authority: FOUNDER,
+    slug: "charter", ref: "EO–003", title: "Institutional Charter", group: "founding", introKind: "preamble", status: "pending", revision: "0.2", authority: FOUNDER,
     summary: "The internal governance, distribution of authority and organisational framework of Erga Omnes.",
-    adoption: { by: FOUNDER, date: "Pending", revision: "1.0" },
     related: ["manifesto", "editorial-code", "anonymity"],
   },
   {
-    slug: "editorial-code", ref: "EO–004", title: "Editorial Code", group: "publishing", status: "pending", revision: "0.1", authority: FOUNDER,
+    slug: "editorial-code", ref: "EO–004", title: "Editorial Code", group: "publishing", status: "pending", revision: "0.2", authority: FOUNDER,
     summary: "The principles and standards that govern how work is assessed, developed and published.",
     related: ["publication", "ethics", "charter"],
   },
   {
-    slug: "publication", ref: "EO–005", title: "Publication Procedures", group: "publishing", status: "pending", revision: "0.1", authority: FOUNDER,
+    slug: "publication", ref: "EO–005", title: "Publication Procedures", group: "publishing", status: "pending", revision: "0.2", authority: FOUNDER,
     summary: "How ideas become publications: submission, review, decision, production, correction and reconsideration.",
     related: ["editorial-code", "ethics", "complaints"],
+  },
+  {
+    slug: "collections-framework", ref: "EO–006", title: "Collections Framework", group: "publishing", status: "adopted", revision: "1.0", authority: FOUNDER,
+    adoption: { by: FOUNDER, date: ADOPTION_DATE, revision: "1.0" }, effectiveDate: ADOPTION_DATE,
+    summary: "Composition, curatorial authority, credits and contributor permissions for thematic Collections.",
+    related: ["identity", "publication", "copyright"],
   },
   {
     slug: "ethics", ref: "EO–007", title: "Research and Publication Ethics", group: "publishing", status: "pending", revision: "0.1", authority: FOUNDER,
@@ -93,15 +105,20 @@ const META: InstrumentMeta[] = [
     related: ["editorial-code", "publication", "complaints"],
   },
   {
-    slug: "copyright", ref: "EO–008", title: "Copyright, Intellectual Property and Contributor Rights Policy", group: "legal", status: "pending-legal", revision: "0.1", authority: FOUNDER,
+    slug: "copyright", ref: "EO–008", title: "Copyright, Intellectual Property and Contributor Rights Policy", group: "legal", status: "pending-legal", revision: "0.2", authority: FOUNDER,
     summary: "Who owns what: copyright, publication licensing, authorial rights and the lawful use of third-party material.",
     related: ["agreement", "anonymity", "complaints"],
     quote: { text: "Erga Omnes owns its institutional identity. Contributors own their intellectual expression.", highlight: "Contributors own their intellectual expression." },
   },
   {
-    slug: "agreement", ref: "EO–008–A", title: "Standard Contributor Agreement", group: "legal", introKind: "particulars", status: "draft-legal", revision: "0.1", numbering: "numeral",
+    slug: "agreement", ref: "EO–008–A", title: "Standard Contributor Agreement", group: "legal", introKind: "particulars", status: "draft-legal", revision: "0.2", numbering: "numeral",
     summary: "The agreement between Erga Omnes and each contributor, kept short enough to read before signing.",
     related: ["copyright", "anonymity"],
+  },
+  {
+    slug: "privacy-and-terms", ref: "EO–010", title: "Privacy and Terms Framework", group: "legal", status: "pending-legal", revision: "0.1", authority: FOUNDER,
+    summary: "The framework for the privacy, site-use and complaints instruments.",
+    related: ["privacy", "complaints", "anonymity"],
   },
   {
     slug: "anonymity", ref: "EO–009", title: "Anonymity and Confidentiality Protocol", group: "legal", status: "pending-legal", revision: "0.1", authority: FOUNDER,
@@ -118,10 +135,21 @@ const META: InstrumentMeta[] = [
     summary: "How complaints about copyright, privacy, defamation, disclosure of identities and accuracy are received and decided.",
     related: ["privacy", "copyright", "publication"],
   },
+  {
+    slug: "appointments", ref: "EO–011", title: "Appointments and Recognition", group: "founding", status: "pending", revision: "0.1", authority: FOUNDER,
+    summary: "Appointment records, institutional responsibilities and public recognition.",
+    related: ["charter", "recruitment"],
+  },
+  {
+    slug: "recruitment", ref: "EO–012", title: "Recruitment and Outreach", group: "founding", status: "pending", revision: "0.1", authority: FOUNDER,
+    summary: "Open opportunities, selection criteria and participation.",
+    related: ["manifesto", "appointments"],
+  },
 ];
 
 const CONTENT: Record<string, InstrumentContent> = {
   manifesto, charter, "editorial-code": editorialCode, publication, ethics, copyright, agreement, anonymity, privacy, complaints,
+  identity: institutionalIdentity, "collections-framework": collectionsFramework, "privacy-and-terms": privacyAndTerms, appointments, recruitment,
 } as Record<string, InstrumentContent>;
 
 export const INSTRUMENTS: Instrument[] = META.map((m) => ({ ...m, content: CONTENT[m.slug] }));
@@ -151,22 +179,22 @@ export function neighbours(slug: string): { prev?: Instrument; next?: Instrument
  */
 export type RegisterRow = { ref: string; title: string; slug?: string; indent?: boolean; /** A parent row that only groups the rows beneath it. */ heading?: boolean };
 export const REGISTER: RegisterRow[] = [
-  { ref: "EO–001", title: "Institutional Identity" },
+  { ref: "EO–001", title: "Institutional Identity", slug: "identity" },
   { ref: "EO–002", title: "Founding Manifesto", slug: "manifesto" },
   { ref: "EO–003", title: "Institutional Charter", slug: "charter" },
   { ref: "EO–004", title: "Editorial Code", slug: "editorial-code" },
   { ref: "EO–005", title: "Publication Procedures", slug: "publication" },
-  { ref: "EO–006", title: "Magazine Framework" },
+  { ref: "EO–006", title: "Collections Framework", slug: "collections-framework" },
   { ref: "EO–007", title: "Research and Publication Ethics", slug: "ethics" },
   { ref: "EO–008", title: "Copyright and Contributor Rights", slug: "copyright" },
   { ref: "EO–008–A", title: "Standard Contributor Agreement", slug: "agreement", indent: true },
   { ref: "EO–009", title: "Anonymity and Confidentiality", slug: "anonymity" },
-  { ref: "EO–010", title: "Privacy and Terms", heading: true },
+  { ref: "EO–010", title: "Privacy and Terms Framework", slug: "privacy-and-terms" },
   { ref: "EO–010–A", title: "Privacy Policy", slug: "privacy", indent: true },
   { ref: "EO–010–C", title: "Legal Complaints and Grievance Procedure", slug: "complaints", indent: true },
   { ref: "—", title: "Terms of Use", indent: true },
-  { ref: "EO–011", title: "Appointments and Recognition" },
-  { ref: "EO–012", title: "Recruitment and Outreach" },
+  { ref: "EO–011", title: "Appointments and Recognition", slug: "appointments" },
+  { ref: "EO–012", title: "Recruitment and Outreach", slug: "recruitment" },
 ];
 
 export const instrumentHref = (slug: string) => `/institution/${slug}`;

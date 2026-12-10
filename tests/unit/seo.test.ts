@@ -22,18 +22,18 @@ const article = (credits: Credit[]) => ({
 describe("JSON-LD", () => {
   it("anonymous credits name the publisher and never a person or a link", () => {
     const ld = articleJsonLd(article([anon]), "Erga Omnes");
-    expect(ld.author).toEqual({ "@type": "Organization", name: "Erga Omnes", url: "https://ergaomnes.in/" });
+    expect(ld.author).toEqual({ "@type": "Organization", name: "Erga Omnes", url: "https://ergaomnes.aryamannreet.in/" });
     expect(JSON.stringify(ld)).not.toContain("/author/");
   });
   it("pen and real credits name the public profile and link its author page", () => {
-    expect(authorsFor([named], "Erga Omnes")).toEqual([{ "@type": "Person", name: "Pen Name", url: "https://ergaomnes.in/author/pen-name" }]);
+    expect(authorsFor([named], "Erga Omnes")).toEqual([{ "@type": "Person", name: "Pen Name", url: "https://ergaomnes.aryamannreet.in/author/pen-name" }]);
   });
   it("a mixed byline keeps named authors and adds the publisher once for any number of anonymous credits", () => {
     const list = authorsFor([named, anon, anon], "Erga Omnes");
     expect(list).toHaveLength(2);
   });
   it("an empty byline falls back to the publisher", () => {
-    expect(authorsFor([], "Erga Omnes")).toEqual([{ "@type": "Organization", name: "Erga Omnes", url: "https://ergaomnes.in/" }]);
+    expect(authorsFor([], "Erga Omnes")).toEqual([{ "@type": "Organization", name: "Erga Omnes", url: "https://ergaomnes.aryamannreet.in/" }]);
   });
   it("the serialised text cannot close the script element", () => {
     const text = serializeJsonLd(articleJsonLd(article([named]), "Erga Omnes"));
@@ -57,19 +57,19 @@ describe("JSON-LD", () => {
 });
 
 describe("RSS", () => {
-  const base = { title: "Erga & Omnes", description: "d", siteUrl: "https://ergaomnes.in/", feedUrl: "https://ergaomnes.in/feed.xml" };
+  const base = { title: "Erga & Omnes", description: "d", siteUrl: "https://ergaomnes.aryamannreet.in/", feedUrl: "https://ergaomnes.aryamannreet.in/feed.xml" };
   it("escapes XML and strips forbidden control characters", () => {
     expect(xmlEscape(`a & <b> "c" 'd'\u0000\u0008`)).toBe("a &amp; &lt;b&gt; &quot;c&quot; &apos;d&apos;");
   });
   it("lists articles with the anonymous label as creator and no email addresses", () => {
-    const xml = buildRss({ ...base, items: [{ title: "T <1>", url: "https://ergaomnes.in/writing/t", date: "2026-12-01T09:00:00Z", summary: "S", section: "Law", creators: ["Anonymous contributor"] }] });
+    const xml = buildRss({ ...base, items: [{ title: "T <1>", url: "https://ergaomnes.aryamannreet.in/writing/t", date: "2026-12-01T09:00:00Z", summary: "S", section: "Law", creators: ["Anonymous contributor"] }] });
     expect(xml).toContain("<dc:creator>Anonymous contributor</dc:creator>");
     expect(xml).toContain("<title>T &lt;1&gt;</title>");
     expect(xml).toContain("<pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>");
     expect(xml).not.toMatch(/@/);
   });
   it("drops items with an invalid date instead of emitting a broken feed", () => {
-    const xml = buildRss({ ...base, items: [{ title: "Bad", url: "https://ergaomnes.in/x", date: "not a date", creators: [] }] });
+    const xml = buildRss({ ...base, items: [{ title: "Bad", url: "https://ergaomnes.aryamannreet.in/x", date: "not a date", creators: [] }] });
     expect(xml).not.toContain("<item>");
     expect(xml).not.toContain("lastBuildDate");
   });
@@ -84,7 +84,7 @@ describe("sitemap", () => {
   };
   const urls = buildSitemap(input).map((e) => e.url);
   it("lists public pages, pieces, author pages and custom pages", () => {
-    for (const path of ["/", "/writing", "/writing/a", "/papers/p", "/author/pen-name", "/terms"]) expect(urls).toContain(`https://ergaomnes.in${path === "/" ? "/" : path}`);
+    for (const path of ["/", "/publications", "/writing/a", "/papers/p", "/author/pen-name", "/terms"]) expect(urls).toContain(`https://ergaomnes.aryamannreet.in${path === "/" ? "/" : path}`);
   });
   it("never lists reserved slugs, private areas or the dev page", () => {
     expect(urls.join(" ")).not.toMatch(/\/(studio|api|pitch|preview|kitchen-sink|feed\.xml)/);

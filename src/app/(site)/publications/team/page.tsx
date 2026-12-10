@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
-import { InstrumentLinks } from "../../../components/Institution/InstrumentLinks";
-import { NewsletterBlock } from "../../../components/NewsletterBlock/NewsletterBlock";
-import { TeamPage } from "../../../components/TeamPage/TeamPage";
-import { Tag } from "../../../components/Tag/Tag";
-import { getContributors, getPeople } from "../../../lib/content/repo";
-import { getText } from "../../../lib/text/site-text";
+import { InstrumentLinks } from "../../../../components/Institution/InstrumentLinks";
+import { NewsletterBlock } from "../../../../components/NewsletterBlock/NewsletterBlock";
+import { TeamPage } from "../../../../components/TeamPage/TeamPage";
+import { Tag } from "../../../../components/Tag/Tag";
+import { getContributors, getPeople } from "../../../../lib/content/repo";
+import { getText } from "../../../../lib/text/site-text";
+import { FOUNDER_AUTHOR_ID } from "../../../../lib/content/branch";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getText();
-  return { title: t("team.title"), description: t("team.lede") };
+  return { title: t("team.title"), description: t("team.lede"), alternates: { canonical: "/publications/team" } };
 }
 
 export default async function Team() {
-  const [t, people, { rows, hasAnonymous }] = await Promise.all([getText(), getPeople(), getContributors()]);
-  const tier = (k: string) => people.filter((p) => p.tier === k).sort((a, b) => a.sortOrder - b.sortOrder);
+  const [t, people, { rows, hasAnonymous }] = await Promise.all([getText(), getPeople(), getContributors("publications")]);
+  const tier = (k: string) => people.filter((p) => p.editorialTeam && p._id !== FOUNDER_AUTHOR_ID && p.role && p.tier === k).sort((a, b) => a.sortOrder - b.sortOrder);
   const labels = {
     founding: t("team.founding"), editors: t("team.editors"), advisers: t("team.advisers"), contributors: t("team.contributors"),
     people: t("team.people", { n: "{n}" }), shown: t("team.shown", { n: "{n}" }), all: t("writing.all"), filter: t("team.filter"),
@@ -32,7 +33,7 @@ export default async function Team() {
       </div>
       <TeamPage
         core={tier("core")} editors={tier("editor")} advisers={tier("adviser")} contributors={rows} labels={labels}
-        joinSlot={<NewsletterBlock heading={t("team.joinHeading")} text={t("team.joinText")} label={t("team.joinAction")} href="/write-for-us" />}
+        joinSlot={<NewsletterBlock heading={t("team.joinHeading")} text={t("team.joinText")} label={t("team.joinAction")} href="/publications/contribute" />}
       />
     </div>
   );

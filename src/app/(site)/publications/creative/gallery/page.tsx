@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { ContactForm } from "../../../components/ContactForm/ContactForm";
-import { contactProps } from "../../../components/ContactForm/labels";
-import { LegalNote } from "../../../components/forms/LegalNote";
-import { GalleryWall } from "../../../components/Gallery/GalleryWall";
-import styles from "../../../components/Gallery/Gallery.module.css";
-import { Tag } from "../../../components/Tag/Tag";
-import { getGalleryAll } from "../../../lib/content/repo";
-import { GALLERY_FORMS } from "../../../lib/content/types";
-import { getText } from "../../../lib/text/site-text";
-import { absoluteUrl } from "../../../lib/site-url";
+import { ContactForm } from "../../../../../components/ContactForm/ContactForm";
+import { contactProps } from "../../../../../components/ContactForm/labels";
+import { LegalNote } from "../../../../../components/forms/LegalNote";
+import { GalleryWall } from "../../../../../components/Gallery/GalleryWall";
+import styles from "../../../../../components/Gallery/Gallery.module.css";
+import { Tag } from "../../../../../components/Tag/Tag";
+import { getGalleryAll } from "../../../../../lib/content/repo";
+import { GALLERY_FORMS } from "../../../../../lib/content/types";
+import { getText } from "../../../../../lib/text/site-text";
+import { absoluteUrl } from "../../../../../lib/site-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getText();

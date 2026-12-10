@@ -4,6 +4,7 @@ import { creditNames } from "../../../lib/seo/credit";
 import { getSettings } from "../../../lib/settings/settings";
 import { absoluteUrl } from "../../../lib/site-url";
 import { getText } from "../../../lib/text/site-text";
+import { BRANCH_LABEL } from "../../../lib/content/branch";
 
 /** Articles only. Papers, pitches, people and gallery items are never in the feed. */
 export const revalidate = 3600;
@@ -21,6 +22,7 @@ export async function GET() {
       date: a.publishedAt,
       summary: a.lede,
       section: a.section?.name,
+      branch: BRANCH_LABEL[a.branch],
       creators: creditNames(a.credits, t("credit.anonymous")),
     })),
   });

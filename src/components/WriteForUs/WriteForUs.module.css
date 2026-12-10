@@ -21,3 +21,4 @@
 .privacy h3 { font: var(--text-h4); letter-spacing: var(--tracking-h4); }
 @media (max-width: 960px) { .grid3, .grid5 { grid-template-columns: 1fr; } .hero { padding: var(--space-5) var(--space-4); } }
 @media (max-width: 640px) { .topic { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .hero h1 { font: var(--text-h2) !important; letter-spacing: var(--tracking-h2) !important; } }

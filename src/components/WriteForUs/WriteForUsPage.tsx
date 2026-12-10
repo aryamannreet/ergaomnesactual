@@ -35,7 +35,7 @@ export function WriteForUsPage({ t, settings, sections, topics, canSubmit }: { t
     <div className="page" style={{ paddingBlock: "var(--space-5) var(--space-7)" }}>
       <header className={styles.hero}>
         <span className={styles.promise}>{t("wfu.promise")}</span>
-        <h1>{t("wfu.title")}</h1>
+        <h1>{t("wfu.heroTitle")}</h1>
         <p>{t("wfu.lede")}</p>
         <div><Button href="#pitch" kind="default" size="l" arrow>{t("wfu.cta")}</Button></div>
       </header>

@@ -23,8 +23,9 @@ export default async function Page() {
       </header>
       <NewsletterForm
         errors={errorLabels(t)} formErrors={formErrorLabels(t)}
-        L={{ email: t("newsletter.email"), consent: t("newsletter.consent"), submit: t("newsletter.subscribe"), sending: t("form.sending"), required: t("form.required"), summary: t("form.errorSummary"), honeypot: t("form.honeypotLabel"), privacy: t("newsletter.privacy"), successHeading: t("newsletter.successHeading"), successText: t("newsletter.successText") }}
+        L={{ email: t("newsletter.email"), consent: t("newsletter.consent"), submit: t("newsletter.subscribe"), sending: t("form.sending"), required: t("form.required"), summary: t("form.errorSummary"), honeypot: t("form.honeypotLabel"), privacy: t("newsletter.privacy"), successHeading: t("newsletter.successHeading"), successText: t("newsletter.successText"), interest: t("newsletter.interest"), originals: t("originals.title"), publications: t("publications.title"), both: t("newsletter.both") }}
       />
+      <p style={{ marginTop: "var(--space-4)" }}><a href="https://buttondown.com/login?subscriber=1">{t("newsletter.manage")}</a></p>
       <div style={{ marginTop: "var(--space-4)" }}><LegalNote t={t} /></div>
       <div style={{ marginTop: "var(--space-5)" }}>
         <InstrumentLinks slugs={["manifesto", "privacy"]} heading={t("institution.links.newsletter.heading")} text={t("institution.links.newsletter.text")} />

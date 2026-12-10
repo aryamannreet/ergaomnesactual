@@ -36,7 +36,7 @@ describe("site text", () => {
   });
   it("substitutes placeholders", () => {
     const t = makeText(mergeSiteText([]));
-    expect(t("footer.copyright", { year: 2026, siteName: "Erga Omnes" })).toBe("© 2026 Erga Omnes");
+    expect(t("footer.copyright", { year: 2026, siteName: "Erga Omnes" })).toBe("© 2026 Erga Omnes. Individual works are subject to their respective licences.");
   });
   it("every t('key') used in src exists in the defaults", () => {
     const used = new Set<string>();

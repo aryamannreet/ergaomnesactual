@@ -1,5 +1,7 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { bodyArray } from "./objects";
+import { branchFields } from "./branch";
+import { creditField, mediumField } from "./works";
 import { seoField, slugField, slugHistoryField, workflowFields } from "./shared";
 
 export const article = defineType({
@@ -16,6 +18,9 @@ export const article = defineType({
     defineField({ name: "heroImage", title: "Hero image", type: "treatedImage", group: "content" }),
     bodyArray("body", "Body"),
     defineField({ name: "bylines", title: "Credits", type: "array", of: [defineArrayMember({ type: "byline" })], group: "credits", validation: (Rule) => Rule.required().min(1) }),
+    ...branchFields("publishing"),
+    mediumField("content"),
+    creditField("credits"),
     defineField({ name: "citations", title: "Sources listed in The record", type: "array", group: "credits", of: [defineArrayMember({ type: "reference", to: [{ type: "citation" }] })], description: "Sources cited in the text are added automatically. List extra background sources here." }),
     defineField({ name: "disclosure", title: "Disclosure", type: "text", rows: 2, group: "credits", description: "Any link between the author and the subject." }),
     defineField({ name: "nothingToDisclose", title: "Nothing to disclose", type: "boolean", group: "credits", initialValue: false }),

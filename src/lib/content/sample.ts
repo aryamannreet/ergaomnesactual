@@ -6,6 +6,7 @@
 import { SAMPLE_DOCS, type Doc } from "./fixtures";
 import type { QueryName } from "./queries";
 import { devClaimedTopicIds } from "../pitch/dev-state";
+import { resolveBranch } from "./branch";
 
 type Any = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 const DOCS = SAMPLE_DOCS as Any[];
@@ -48,10 +49,12 @@ const ptOut = (body: Any[] | undefined) =>
 
 const livePublished = (d: Any) => d.status === "published" && d.publishedAt && new Date(d.publishedAt) <= new Date();
 const matchSlug = (d: Any, slug: string) => d.slug?.current === slug || (d.slugHistory ?? []).includes(slug);
+const sampleBranch = (d: Any) => resolveBranch(d.branchOverride, d.principalAuthor?._ref ?? d.bylines?.[0]?.person?._ref);
 
 function articleList(d: Any) {
   return {
     _id: d._id, slug: d.slug.current, title: d.title, label: d.label, lede: d.lede, publishedAt: d.publishedAt, updatedAt: d.updatedAt, featured: d.featured ?? false,
+    branch: sampleBranch(d),
     bodyChars: ptChars(d.body), section: sectionOut(d.section), hero: imageOut(d.heroImage), bylines: bylinesOut(d.bylines),
   };
 }
@@ -64,6 +67,7 @@ function paperList(d: Any) {
   const published = d.status === "published";
   return {
     _id: d._id, slug: d.slug.current, title: d.title, abstract: d.abstract, keywords: d.keywords, publishedAt: d.publishedAt, submittedAt: d.submittedAt, published,
+    branch: sampleBranch(d),
     section: sectionOut(d.section), bylines: bylinesOut(d.bylines), trail: d.statusTrail ?? [], versions: d.versions ?? [],
     reviewerCount: reviewersOf(d._id).length, pdfUrl: null, licence: d.licence, doi: d.doi, bodyChars: published ? ptChars(d.body) : null,
   };

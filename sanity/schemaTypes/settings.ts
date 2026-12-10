@@ -1,4 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { WORK_REFERENCES } from "../../src/lib/content/formats";
+import { HOME_V2_SECTIONS } from "../../src/lib/content/home-sections";
 import { safeHref } from "../../src/lib/safe/href";
 
 const linkValidation = (Rule: import("sanity").StringRule) =>
@@ -40,7 +42,7 @@ export const settings = defineType({
   ],
   fields: [
     defineField({ name: "siteName", title: "Site name", type: "string", group: "general", initialValue: "Erga Omnes", validation: (Rule) => Rule.required() }),
-    defineField({ name: "tagline", title: "Tagline", type: "string", group: "general", initialValue: "Law, thought and action, owed to everyone." }),
+    defineField({ name: "tagline", title: "Tagline", type: "string", group: "general", initialValue: "Thought belongs to no one. Towards all." }),
     defineField({
       name: "defaultTheme",
       title: "Default theme",
@@ -65,6 +67,14 @@ export const settings = defineType({
       type: "object",
       group: "navigation",
       fields: [
+        defineField({ name: "primary", title: "Primary navigation", type: "array", of: [defineArrayMember({ type: "navLink" })], validation: (Rule) => Rule.max(8) }),
+        defineField({ name: "secondary", title: "Publications navigation", type: "array", of: [defineArrayMember({ type: "navLink" })] }),
+        defineField({ name: "footerGroups", title: "Footer link groups", type: "array", of: [defineArrayMember({
+          type: "object", fields: [
+            defineField({ name: "heading", type: "string", validation: (Rule) => Rule.required() }),
+            defineField({ name: "links", type: "array", of: [defineArrayMember({ type: "navLink" })] }),
+          ],
+        })] }),
         defineField({ name: "header", title: "Header menu", type: "array", of: [defineArrayMember({ type: "navLink" })], validation: (Rule) => Rule.max(8) }),
         defineField({ name: "footer", title: "Footer links", type: "array", of: [defineArrayMember({ type: "navLink" })] }),
       ],
@@ -83,6 +93,17 @@ export const settings = defineType({
       group: "homepage",
       description: "Choose what the home page shows. Anything left empty is picked automatically from the newest published pieces.",
       fields: [
+        defineField({ name: "feature", title: "Featured work or Collection", type: "reference", to: [...WORK_REFERENCES, { type: "collection" }] }),
+        defineField({ name: "originals", title: "Featured Originals", type: "array", of: [defineArrayMember({ type: "reference", to: WORK_REFERENCES })], validation: (Rule) => Rule.max(6).unique() }),
+        defineField({ name: "publications", title: "Featured Publications", type: "array", of: [defineArrayMember({ type: "reference", to: WORK_REFERENCES })], validation: (Rule) => Rule.max(6).unique() }),
+        defineField({ name: "collections", title: "Featured Collections", type: "array", of: [defineArrayMember({ type: "reference", to: [{ type: "collection" }] })], validation: (Rule) => Rule.max(6).unique() }),
+        defineField({
+          name: "v2Sections", title: "Homepage sections in display order", type: "array",
+          of: [defineArrayMember({ type: "string" })],
+          options: { list: Object.entries(HOME_V2_SECTIONS).map(([value, title]) => ({ title, value })) },
+          validation: (Rule) => Rule.unique(),
+          description: "Remove a section to hide it. Manage the section text under Site text.",
+        }),
         defineField({ name: "leadStory", title: "Lead story", type: "reference", to: [{ type: "article" }], description: "Leave empty to use the newest featured piece." }),
         defineField({ name: "featuredArticles", title: "Cards under the lead (up to 6)", type: "array", of: [defineArrayMember({ type: "reference", to: [{ type: "article" }] })], validation: (Rule) => Rule.max(6) }),
         defineField({
@@ -94,7 +115,7 @@ export const settings = defineType({
     }),
     defineField({
       name: "writeForUs",
-      title: "Write for us page",
+      title: "Contribution portal",
       type: "object",
       group: "general",
       description: "Leave a list empty to use the built-in wording (editable under Site text, keys starting wfu.). Only promise response times the team can keep.",
@@ -110,14 +131,14 @@ export const settings = defineType({
           of: [defineArrayMember({
             type: "object",
             fields: [
-              defineField({ name: "key", title: "Track", type: "string", options: { list: [{ title: "Your first piece", value: "first-piece" }, { title: "Regular contributor", value: "regular" }, { title: "Paper author", value: "paper" }], layout: "radio" }, validation: (Rule) => Rule.required() }),
+              defineField({ name: "key", title: "Track", type: "string", options: { list: [{ title: "Your first piece", value: "first-piece" }, { title: "Regular contributor", value: "regular" }, { title: "Paper author", value: "paper" }, { title: "Creative contribution", value: "creative" }], layout: "radio" }, validation: (Rule) => Rule.required() }),
               defineField({ name: "title", title: "Title", type: "string", validation: (Rule) => Rule.required() }),
               defineField({ name: "text", title: "Description", type: "text", rows: 2 }),
               defineField({ name: "facts", title: "Three short facts", type: "array", of: [defineArrayMember({ type: "string" })], validation: (Rule) => Rule.max(3) }),
             ],
             preview: { select: { title: "title", subtitle: "key" } },
           })],
-          validation: (Rule) => Rule.max(3),
+          validation: (Rule) => Rule.max(4),
         }),
         defineField({
           name: "steps", title: "How it works (five steps)", type: "array",

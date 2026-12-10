@@ -54,7 +54,7 @@ export default async function Page({ params }: { params: Promise<{ token: string
         <div className={styles.panel} style={{ marginTop: "var(--space-4)" }} role="status">
           <h2 style={{ font: "var(--text-h2)" }}>{pitch.status === "declined" ? t("status.declined") : t("status.withdrawn")}</h2>
           <p>{pitch.status === "declined" ? t("status.declinedText") : t("status.withdrawnText")}</p>
-          {pitch.status === "declined" && <p style={{ marginTop: "var(--space-3)" }}><Link href="/write-for-us">{t("wfu.cta")}</Link></p>}
+          {pitch.status === "declined" && <p style={{ marginTop: "var(--space-3)" }}><Link href="/publications/contribute">{t("wfu.cta")}</Link></p>}
         </div>
       ) : (
         <ol className={styles.tracker} aria-label={t("status.trackerLabel")}>

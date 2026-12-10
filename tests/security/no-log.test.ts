@@ -32,10 +32,10 @@ describe("no logging of personal data", () => {
       expect(s, rel(f)).not.toMatch(/\bcookies\(\)/);
     }
   });
-  it("the Buttondown call sends the address and nothing else", () => {
+  it("the Buttondown call sends the address and selected mailing categories only", () => {
     const s = read(files.find((f) => rel(f).endsWith("email/buttondown.ts"))!);
-    expect(s).toContain("JSON.stringify({ email_address: email, type: \"unactivated\" })");
-    expect(s).not.toMatch(/ip_address|referrer_url|tags:/);
+    expect(s).toContain("JSON.stringify({ email_address: email, type: \"unactivated\", tags })");
+    expect(s).not.toMatch(/ip_address|referrer_url|X-Buttondown-Collision-Behavior/);
   });
   it("staff pitch notices carry no name, email or pitch text", () => {
     const s = read(files.find((f) => rel(f).endsWith("api/pitch/route.ts"))!);

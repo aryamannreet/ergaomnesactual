@@ -14,8 +14,7 @@ import { getText } from "../../../lib/text/site-text";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  // The gate handles origin, rate limit, honeypot (fake success below) and the Turnstile challenge.
-  const g = await gate(request, SITE_URL, { bucket: "pitch", challenge: true, fake: () => ({ ok: true, statusPath: `/pitch/status/${newToken()}` }) });
+  const g = await gate(request, SITE_URL, { bucket: "pitch", challenge: true });
   if ("response" in g) return g.response;
 
   const parsed = pitchSchema.safeParse(g.body);
@@ -27,6 +26,7 @@ export async function POST(request: Request) {
 
   const [settings, t, sections] = await Promise.all([getSettings(), getText(), getSections()]);
   const sectionId = sections.some((s) => s._id === input.sectionId) ? input.sectionId : undefined;
+  if (input.sectionId && !sectionId) return json({ ok: false, code: "invalid", errors: { sectionId: "choose" } }, 422);
   const claimDays = settings.writeForUs.claimDays ?? Number(t("pitch.claimDays"));
 
   const pitchId = newPitchId();
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     await storeIdentity({ pitchId, name: input.name, email: input.email, tokenHash: hashToken(token) });
     await store.create({
       pitchId, creditMode: input.creditMode, penName: input.penName, track: input.track, sectionId,
-      workingTitle: input.workingTitle, pitchText: input.pitchText, rightsConfirmed: true,
+      workingTitle: input.workingTitle, pitchText: input.pitchText, rightsConfirmed: true, workSampleUrl: input.workSampleUrl, licencePreference: input.licencePreference,
     });
   } catch {
     logEvent("pitch.store_failed");

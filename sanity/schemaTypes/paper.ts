@@ -1,5 +1,7 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { bodyArray } from "./objects";
+import { branchFields } from "./branch";
+import { creditField, mediumField } from "./works";
 import { seoField, slugField, slugHistoryField, workflowFields } from "./shared";
 
 const step = defineType({
@@ -32,6 +34,9 @@ export const paper = defineType({
     slugField("title", "content"),
     defineField({ name: "section", title: "Section", type: "reference", to: [{ type: "section" }], group: "content", validation: (Rule) => Rule.required() }),
     defineField({ name: "bylines", title: "Authors", type: "array", of: [defineArrayMember({ type: "byline" })], group: "content", validation: (Rule) => Rule.required().min(1) }),
+    ...branchFields("publishing"),
+    mediumField("content"),
+    creditField("content"),
     defineField({ name: "abstract", title: "Abstract", type: "text", rows: 8, group: "content", validation: (Rule) => Rule.required().max(2000) }),
     defineField({ name: "keywords", title: "Keywords", type: "array", of: [defineArrayMember({ type: "string" })], options: { layout: "tags" }, group: "content" }),
     bodyArray("body", "Body"),
