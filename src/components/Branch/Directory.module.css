@@ -50,8 +50,13 @@
 
 .rows h3 {
   font: var(--text-h3);
+  letter-spacing: var(--tracking-h3);
   overflow-wrap: anywhere;
 }
+
+/* Titles in lists read as headings; the highlight on hover marks them as links. */
+.rows h3 a { color: var(--ink); text-decoration: none; }
+.rows h3 a:hover { background: var(--mark); color: var(--on-mark); }
 
 .media {
   display: grid;
