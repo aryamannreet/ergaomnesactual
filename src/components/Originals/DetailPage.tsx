@@ -143,7 +143,7 @@ export function DetailPage({ detail, href, related, prev, next, t, siteName }: P
       <div className={styles.body}>
         {a.hero && <div className={styles.wide}><TreatedImage image={a.hero} ratio="hero" priority sizes="(min-width: 1200px) 1200px, 100vw" /></div>}
         {a.notices.map((n) => <div key={n._id} className={styles.prose}><Notice kind={n.kind} label={NOTICE_LABEL[n.kind]} date={n.date}>{n.text}</Notice></div>)}
-        <div className={styles.prose}><TableOfContents body={a.body} /><PortableBody body={a.body} analysis={a.analysis} anchorRefs /></div>
+        <div className={styles.prose}><TableOfContents body={a.body} /></div><div className={styles.proseMargin}><PortableBody body={a.body} analysis={a.analysis} labels={{ gloss: t("margin.gloss"), inTheGlossary: t("margin.inTheGlossary") }} anchorRefs /></div>
         {a.citations.length > 0 && <div className={styles.prose}><Citations citations={a.citations} labels={citationLabels(t, a.citations.length)} backLinks /></div>}
         <CreativeCredits credits={a.creativeCredits} />
       </div>
@@ -155,7 +155,7 @@ export function DetailPage({ detail, href, related, prev, next, t, siteName }: P
       <div className={styles.body}>
         <Section title="Abstract"><p>{p.abstract}</p></Section>
         {p.pdfUrl && <p className={styles.prose}><a href={p.pdfUrl} rel="noopener noreferrer">Download the paper (PDF) →</a></p>}
-        <div className={styles.prose}><TableOfContents body={p.body} /><PortableBody body={p.body} analysis={p.analysis} anchorRefs /></div>
+        <div className={styles.prose}><TableOfContents body={p.body} /></div><div className={styles.proseMargin}><PortableBody body={p.body} analysis={p.analysis} labels={{ gloss: t("margin.gloss"), inTheGlossary: t("margin.inTheGlossary") }} anchorRefs /></div>
         {p.citations.length > 0 && <div className={styles.prose}><Citations citations={p.citations} labels={citationLabels(t, p.citations.length)} headingLevel={2} backLinks /></div>}
         <CreativeCredits credits={p.creativeCredits} />
       </div>

@@ -17,6 +17,8 @@
 .rule { border: 0; border-top: var(--stroke-rule) solid var(--rule); }
 .body { display: grid; gap: var(--space-5); min-width: 0; }
 .prose { max-width: 680px; width: 100%; min-width: 0; }
+/* Reading text with a margin column for term cards: 640px text + gap + 320px notes. */
+.proseMargin { max-width: 1040px; width: 100%; min-width: 0; }
 .wide { width: 100%; max-width: var(--page-max); }
 .toc { max-width: 680px; border: var(--stroke-rule) solid var(--rule); background: var(--surface); padding: var(--space-3); }
 .toc ol { padding-left: var(--space-4); display: grid; gap: var(--space-1); }

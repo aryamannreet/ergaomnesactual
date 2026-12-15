@@ -143,7 +143,7 @@ export function PortableBody({ body, analysis, labels, anchorRefs = false }: { b
   };
 
   const groups = group(body);
-  if (!analysis || anchorRefs) return <div className={styles.plain}>{groups.map((g, i) => <div key={i}>{content(g)}</div>)}</div>;
+  if (!analysis) return <div className={styles.plain}>{groups.map((g, i) => <div key={i}>{content(g)}</div>)}</div>;
 
   return (
     <div className={styles.article}>
