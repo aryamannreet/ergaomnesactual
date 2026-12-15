@@ -9,6 +9,10 @@ import {
 } from "../../lib/institution/registry";
 import { groupKind, groupTitle, statusLabel, statusNotice } from "../../lib/institution/labels";
 import type { TextFn } from "../../lib/text/site-text";
+import { RailActions } from "../ArticlePage/RailClient";
+import { shareLabels } from "../ArticlePage/shareLabels";
+import { toBibtex, toPlain, toRis } from "../../lib/content/cite-export";
+import { absoluteUrl } from "../../lib/site-url";
 import styles from "./Institution.module.css";
 
 const NOTICE_KIND: Record<InstrumentStatus, NoticeKind> = {
@@ -93,9 +97,15 @@ function MetaBox({ doc, t }: { doc: Instrument; t: TextFn }) {
  * One institutional instrument, set as the most severe page on the site: ink part bands, numbered articles, a status
  * notice that says plainly whether the text is adopted, pending or still a draft. The wording is the instrument's own.
  */
-export function InstrumentPage({ doc, t }: { doc: Instrument; t: TextFn }) {
+export function InstrumentPage({ doc, t, siteName }: { doc: Instrument; t: TextFn; siteName: string }) {
   const { prev, next } = neighbours(doc.slug);
   const related = doc.related.map((s) => getInstrument(s)).filter((x): x is Instrument => !!x);
+  const when = new Date(doc.effectiveDate ?? "");
+  const citeInput = {
+    slug: doc.slug, title: `${doc.ref} ${doc.title} (revision ${doc.revision})`, authors: [siteName],
+    year: Number.isNaN(when.getTime()) ? "n.d." : String(when.getUTCFullYear()), siteName, url: absoluteUrl(instrumentHref(doc.slug)),
+  };
+  const citeData = { plain: toPlain(citeInput), bibtex: toBibtex(citeInput), ris: toRis(citeInput), fileBase: `erga-omnes-${doc.slug}` };
   const explicitParts = doc.content.parts.some((p) => p.title);
   const toc = explicitParts
     ? doc.content.parts.map((p) => ({ id: partId(p), mark: p.num ?? "", label: p.title ?? "" }))
@@ -134,6 +144,7 @@ export function InstrumentPage({ doc, t }: { doc: Instrument; t: TextFn }) {
               ))}
             </ol>
           </nav>
+          <RailActions title={t("article.useIt")} labels={shareLabels(t)} cite={citeData} url={citeInput.url} shareTitle={`${doc.ref} ${doc.title}`} />
         </aside>
 
         <div className={styles.body}>

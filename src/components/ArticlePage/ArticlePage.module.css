@@ -40,6 +40,12 @@
   background: var(--surface); color: var(--ink); border: var(--stroke-rule) solid var(--rule); border-radius: var(--radius-none);
 }
 .railButton:hover { background: var(--ink); color: var(--ground); }
+.citeWrap { margin-bottom: var(--space-2); }
+.citeWrap .railButton { margin-bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.citeMenu { display: grid; border: var(--stroke-rule) solid var(--rule); border-top: 0; background: var(--surface); }
+.citeItem { text-align: left; cursor: pointer; padding: 10px; font: var(--text-label); font-size: 11px; letter-spacing: var(--tracking-label); text-transform: uppercase; background: transparent; color: var(--ink); border: 0; border-top: var(--stroke-hair) solid var(--rule); }
+.citeItem:first-child { border-top: 0; }
+.citeItem:hover { background: var(--mark); color: var(--on-mark); }
 .railNote { min-height: 1.5em; font: var(--text-caption); color: var(--ink-muted); }
 .content { grid-column: 2; min-width: 0; }
 .single { max-width: 640px; }
@@ -73,4 +79,12 @@
 @media print {
   .rail, .cta { display: none; }
   .layout { display: block; }
+  .page { padding-block: 0; }
+  .head { grid-template-columns: 1fr; margin-top: 8pt; padding-top: 8pt; gap: 8pt; }
+  .title { font-size: 28pt; line-height: 1.05; letter-spacing: -0.5pt; margin: 6pt 0; }
+  .lede { font-size: 12pt; line-height: 1.4; }
+  .bylineRow { margin: 8pt 0 4pt; }
+  .stamp { padding: 6pt; font-size: 8pt; }
+  .hero { margin: 8pt 0 14pt; max-height: 3in; overflow: hidden; }
+  .section { margin-top: 14pt; break-inside: avoid-page; }
 }

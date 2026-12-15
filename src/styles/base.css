@@ -107,3 +107,21 @@ header nav a:nth-child(3) { animation-delay: 120ms; }
 header nav a:nth-child(4) { animation-delay: 180ms; }
 header nav a:nth-child(5) { animation-delay: 240ms; }
 header nav a:nth-child(n+6) { animation-delay: 300ms; }
+
+/* ---------- Print ---------- */
+.print-only { display: none; }
+@page { margin: 18mm 16mm; }
+@media print {
+  /* Chrome that is no use on paper: menu, ticker, footer, theme toggle, buttons, calls to action. */
+  .skip-link, body > header, body > footer, [data-theme-toggle], [data-print="hide"], button { display: none !important; }
+  /* Always ink on white, whichever theme is on screen. */
+  html[data-theme], :root { --ground: #fff; --surface: #fff; --slab: #eee; --ink: #000; --ink-muted: #333; --rule: #000; --red-text: #000; --mark: #fff; --on-mark: #000; }
+  html, body { background: #fff !important; color: #000 !important; }
+  *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; }
+  [data-reveal] { transform: none !important; }
+  .enter *, .page { max-width: none; }
+  .print-only { display: block; margin-bottom: 12pt; padding-bottom: 6pt; border-bottom: 1.5pt solid #000; font: 8pt/1.3 var(--face-mono, monospace); text-transform: uppercase; letter-spacing: 0.08em; }
+  a { color: inherit; text-decoration: underline; }
+  img, svg, figure { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+}

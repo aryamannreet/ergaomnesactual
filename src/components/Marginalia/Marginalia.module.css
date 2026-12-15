@@ -6,6 +6,7 @@
   transition: transform var(--motion-base) var(--ease-weighted), box-shadow var(--motion-base) var(--ease-weighted);
 }
 .note[data-linked="true"], .note:target { transform: translateX(-8px); box-shadow: var(--shadow-red); }
+.note + .note { margin-top: var(--space-2); }
 .note:focus-visible { outline: var(--stroke-heavy) solid var(--focus); outline-offset: var(--stroke-heavy); }
 
 .toggle { display: none; }
@@ -62,4 +63,19 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .note, .term::before { transition: none; }
+}
+
+/* Print: always open, no buttons, compact, never split across a page. */
+@media print {
+  .note { transform: none !important; box-shadow: none !important; border: 0.75pt solid #000 !important; background: #fff !important; padding: 6pt !important; margin: 0 0 6pt !important; break-inside: avoid; }
+  .toggle { display: none !important; }
+  .noteBody { display: block !important; padding: 0 !important; }
+  .glossLabel { font-size: 7pt; margin-bottom: 2pt; color: #000; }
+  .glossTerm { font-size: 10pt; margin-bottom: 2pt; }
+  .glossText { font-size: 8.5pt; line-height: 1.35; }
+  .glossLink { display: none; }
+  .source { display: block !important; margin: 0 0 6pt !important; padding: 4pt 6pt !important; background: #fff !important; border: 0.75pt solid #000 !important; font-size: 8pt; break-inside: avoid; }
+  .term { border-bottom: 0.75pt solid #000; }
+  .term sup, .ref { color: #000; }
+  .term::before { display: none; }
 }

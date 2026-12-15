@@ -9,6 +9,8 @@ import { Notice } from "../Notice/Notice";
 import { PortableBody } from "../PortableBody/PortableBody";
 import { MarginSync } from "../Marginalia/MarginSync";
 import { RailActions, RailContents } from "../ArticlePage/RailClient";
+import { shareLabels } from "../ArticlePage/shareLabels";
+import type { CiteData } from "../ArticlePage/UseIt";
 import type { Analysis } from "../../lib/content/logic";
 import { WorkCard } from "./WorkCard";
 import { AudioPlayer } from "./media/AudioPlayer";
@@ -16,7 +18,7 @@ import { GalleryGrid, type GalleryImage } from "./media/Gallery";
 import { ImageViewer } from "./media/ImageViewer";
 import { ShareCite } from "./media/ShareCite";
 import { VideoPlayer } from "./media/VideoPlayer";
-import { toBibtex, toRis } from "../../lib/content/cite-export";
+import { toBibtex, toPlain, toRis } from "../../lib/content/cite-export";
 import { blockText, headingsOf } from "../../lib/content/logic";
 import type { ImageDTO, PortableBody as Body } from "../../lib/content/types";
 import { formatDate, formatDateLong, isoDate } from "../../lib/format";
@@ -75,17 +77,17 @@ function CaseStudy({ body }: { body: Body }) {
 }
 
 /** Rail (contents and cite/copy/print), reading column and margin notes, the same three columns as a Publications article. */
-function ReadingLayout({ body, analysis, hasCitations, t, citeText, anchorRefs }: { body: Body; analysis: Analysis; hasCitations: boolean; t: TextFn; citeText: string; anchorRefs?: boolean }) {
+function ReadingLayout({ body, analysis, hasCitations, t, cite, url, title, anchorRefs }: { body: Body; analysis: Analysis; hasCitations: boolean; t: TextFn; cite: CiteData; url: string; title: string; anchorRefs?: boolean }) {
   const rail = [
     ...headingsOf(body).filter((h) => h.level === 2).map((h) => ({ id: h.id, label: h.text })),
     ...(hasCitations ? [{ id: "the-record", label: t("record.title") }] : []),
   ];
   return (
     <div className={styles.layout}>
-      <aside className={styles.rail}>
+      <aside className={styles.rail} data-print="hide">
         <div className={styles.railSticky}>
           {rail.length > 0 && <RailContents title={t("article.onThisPage")} items={rail} />}
-          <RailActions title={t("article.useIt")} citeLabel={t("article.cite")} copyLabel={t("article.copyLink")} printLabel={t("article.print")} copiedLabel={t("article.copied")} citeText={citeText} />
+          <RailActions title={t("article.useIt")} labels={shareLabels(t)} cite={cite} url={url} shareTitle={title} />
         </div>
       </aside>
       <div className={styles.content}>
@@ -108,6 +110,9 @@ export function DetailPage({ detail, href, related, prev, next, t, siteName }: P
       ? { title: d.data.title, standfirst: d.data.abstract, date: d.data.publishedAt ?? "", licence: d.data.licence, cover: null as ImageDTO | null, credits: d.data.creativeCredits }
       : { title: d.data.title, standfirst: d.data.description, date: d.data.publishedAt, licence: d.data.licence, cover: d.data.cover, credits: d.data.creativeCredits };
   const collaborators = common.credits.filter((c) => c.name !== AUTHOR.name);
+
+  const cite = { slug: d.kind === "article" ? d.data.canonicalSlug : d.data.slug, title: common.title, authors: [AUTHOR.name], year: common.date ? String(new Date(common.date).getUTCFullYear()) : "", siteName: `${siteName} Originals`, url };
+  const citeData = { plain: toPlain(cite), bibtex: toBibtex(cite), ris: toRis(cite), fileBase: `erga-omnes-${cite.slug}` };
 
   let body: ReactNode = null;
   let ld: ReturnType<typeof workJsonLd>;
@@ -168,7 +173,7 @@ export function DetailPage({ detail, href, related, prev, next, t, siteName }: P
       <div className={styles.body}>
         {a.hero && <div className={styles.wide}><TreatedImage image={a.hero} ratio="hero" priority sizes="(min-width: 1200px) 1200px, 100vw" /></div>}
         {a.notices.map((n) => <div key={n._id} className={styles.prose}><Notice kind={n.kind} label={NOTICE_LABEL[n.kind]} date={n.date}>{n.text}</Notice></div>)}
-        <ReadingLayout body={a.body} analysis={a.analysis} hasCitations={a.citations.length > 0} t={t} citeText={`${AUTHOR.name} (${common.date ? new Date(common.date).getUTCFullYear() : ""}). ${common.title}. ${siteName} Originals. ${url}`} anchorRefs />
+        <ReadingLayout body={a.body} analysis={a.analysis} hasCitations={a.citations.length > 0} t={t} cite={citeData} url={url} title={common.title} anchorRefs />
         {a.citations.length > 0 && <div className={styles.prose}><Citations citations={a.citations} labels={citationLabels(t, a.citations.length)} backLinks /></div>}
         <CreativeCredits credits={a.creativeCredits} />
       </div>
@@ -180,7 +185,7 @@ export function DetailPage({ detail, href, related, prev, next, t, siteName }: P
       <div className={styles.body}>
         <Section title="Abstract"><p>{p.abstract}</p></Section>
         {p.pdfUrl && <p className={styles.prose}><a href={p.pdfUrl} rel="noopener noreferrer">Download the paper (PDF) →</a></p>}
-        <ReadingLayout body={p.body} analysis={p.analysis} hasCitations={p.citations.length > 0} t={t} citeText={`${AUTHOR.name} (${common.date ? new Date(common.date).getUTCFullYear() : ""}). ${common.title}. ${siteName} Originals. ${url}`} anchorRefs />
+        <ReadingLayout body={p.body} analysis={p.analysis} hasCitations={p.citations.length > 0} t={t} cite={citeData} url={url} title={common.title} anchorRefs />
         {p.citations.length > 0 && <div className={styles.prose}><Citations citations={p.citations} labels={citationLabels(t, p.citations.length)} headingLevel={2} backLinks /></div>}
         <CreativeCredits credits={p.creativeCredits} />
       </div>
@@ -188,11 +193,11 @@ export function DetailPage({ detail, href, related, prev, next, t, siteName }: P
     ld = workJsonLd({ title: p.title, description: p.abstract, path: href, date: p.publishedAt, medium: medium.slug });
   }
 
-  const cite = { slug: d.kind === "article" ? d.data.canonicalSlug : d.data.slug, title: common.title, authors: [AUTHOR.name], year: common.date ? String(new Date(common.date).getUTCFullYear()) : "", siteName: `${siteName} Originals`, url };
   const metaLine = [duration ? `Runtime ${formatRuntime(duration)}` : undefined, imageCount ? `${imageCount} images` : undefined].filter(Boolean).join(" / ");
 
   return (
     <article className={`page ${styles.page}`}>
+      <p className="print-only">{siteName} Originals / {url}</p>
       <JsonLd data={ld} />
       <JsonLd data={breadcrumbJsonLd([["Originals", "/originals"], [medium.label, `/originals/${medium.slug}`], [common.title, href]])} />
       <nav className={styles.crumb} aria-label="Breadcrumb">
@@ -217,15 +222,17 @@ export function DetailPage({ detail, href, related, prev, next, t, siteName }: P
       {body}
       <footer className={styles.footer}>
         <p className={styles.licence}>{common.licence || DEFAULT_LICENCE}</p>
-        <div className={styles.actions} role="group" aria-label="Share and cite">
-          <ShareCite url={url} title={common.title} bibtex={toBibtex(cite)} ris={toRis(cite)} fileBase={`erga-omnes-${cite.slug}`} />
-        </div>
+        {d.kind === "creative" && (
+          <div className={styles.actions} role="group" aria-label="Share and cite" data-print="hide">
+            <ShareCite url={url} title={common.title} cite={citeData} labels={shareLabels(t)} />
+          </div>
+        )}
         {related.length > 0 && (
-          <section aria-labelledby="more-in"><h2 id="more-in" className={styles.mono} style={{ marginBottom: "var(--space-3)" }}>More in {medium.label} <span className="visually-hidden">({formatDateLong(common.date)})</span></h2>
+          <section aria-labelledby="more-in" data-print="hide"><h2 id="more-in" className={styles.mono} style={{ marginBottom: "var(--space-3)" }}>More in {medium.label} <span className="visually-hidden">({formatDateLong(common.date)})</span></h2>
             <ul className={styles.more}>{related.map((w, i) => <li key={w.id}><WorkCard work={w} index={i} /></li>)}</ul>
           </section>
         )}
-        <nav className={styles.pager} aria-label="Previous and next work">
+        <nav className={styles.pager} aria-label="Previous and next work" data-print="hide">
           {prev ? <Link className={styles.pagerLink} href={prev.href}><span>← Newer</span>{prev.title}</Link> : <span />}
           {next ? <Link className={styles.pagerLink} href={next.href}><span>Older →</span>{next.title}</Link> : <span />}
         </nav>

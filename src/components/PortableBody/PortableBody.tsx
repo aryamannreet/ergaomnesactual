@@ -6,6 +6,7 @@ import { imageRaw, type PortableBody as Body, type PtBlock, type PtNode } from "
 import { isExternal, safeHref } from "../../lib/safe/href";
 import { PullQuote } from "../PullQuote/PullQuote";
 import { Figure } from "../ImageTreatment/TreatedImage";
+import { MarginFlow } from "../Marginalia/MarginFlow";
 import { GlossNote, SourceTab, marginStyles, type MarginLabels } from "../Marginalia/Marginalia";
 import styles from "./PortableBody.module.css";
 
@@ -146,17 +147,17 @@ export function PortableBody({ body, analysis, labels, anchorRefs = false }: { b
   if (!analysis) return <div className={styles.plain}>{groups.map((g, i) => <div key={i}>{content(g)}</div>)}</div>;
 
   return (
-    <div className={styles.article}>
+    <MarginFlow className={styles.article}>
       {groups.map((g, i) => {
         const inner = content(g);
         const notes = notesFor(g);
         return (
-          <div key={i} className={styles.row}>
+          <div key={i} className={styles.row} data-row="">
             <div className={styles.text}>{inner}</div>
-            {notes.length > 0 && <div className={styles.margin}>{notes}</div>}
+            {notes.length > 0 && <div className={styles.margin} data-margin="">{notes}</div>}
           </div>
         );
       })}
-    </div>
+    </MarginFlow>
   );
 }

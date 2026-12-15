@@ -3,6 +3,9 @@
 .row { display: grid; grid-template-columns: minmax(0, 640px) minmax(240px, 320px); column-gap: var(--space-5); align-items: start; margin-bottom: var(--space-4); }
 .text { min-width: 0; font: var(--text-body); letter-spacing: var(--tracking-body); }
 .margin { min-width: 0; padding-top: 2px; }
+/* MarginFlow lifts the notes out of the row on wide screens and stacks them so a cluster never stretches the paragraph. */
+.article[data-float] .row { position: relative; }
+.article[data-float] .margin { position: absolute; top: 0; right: 0; width: 320px; padding-top: 0; }
 .text > * + *, .plain > * + * { margin-top: var(--space-3); }
 .plain > div + div { margin-top: var(--space-3); }
 
@@ -24,4 +27,15 @@ h3.heading { font: var(--text-h3); letter-spacing: var(--tracking-h3); margin-to
 
 @media (max-width: 999px) {
   .row { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+}
+
+/* Print: the notes stay in a side column with their definitions, in the flow, at a paper-friendly size. */
+@media print {
+  .article, .plain { min-height: 0 !important; }
+  .row { display: grid !important; grid-template-columns: minmax(0, 1fr) 2.2in !important; column-gap: 0.25in !important; margin-bottom: 10pt; break-inside: auto; }
+  .row .margin { position: static !important; width: auto !important; }
+  .text { font-size: 11pt; line-height: 1.45; }
+  .text p { max-width: none; orphans: 3; widows: 3; }
+  .heading { break-after: avoid; margin-top: 16pt; }
+  .text a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; word-break: break-all; }
 }

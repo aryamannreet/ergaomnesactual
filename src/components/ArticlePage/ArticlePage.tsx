@@ -18,6 +18,8 @@ import { Notice, type NoticeKind } from "../Notice/Notice";
 import { PortableBody } from "../PortableBody/PortableBody";
 import { Tag } from "../Tag/Tag";
 import { RailActions, RailContents } from "./RailClient";
+import { shareLabels } from "./shareLabels";
+import { toBibtex, toPlain, toRis } from "../../lib/content/cite-export";
 import styles from "./ArticlePage.module.css";
 
 const NOTICE_KEY: Record<NoticeKind, SiteTextKey> = {
@@ -58,6 +60,9 @@ export function ArticlePage({ article: a, siteName, t }: { article: ArticleView;
     a.termCount > 0 ? t(a.termCount === 1 ? "stamp.termsOne" : "stamp.termsMany", { n: a.termCount }) : null,
   ].filter(Boolean);
 
+  const citeInput = { slug: a.slug, title: a.title, authors: [names], year: String(new Date(a.publishedAt).getUTCFullYear()), siteName, url };
+  const citeData = { plain: toPlain(citeInput), bibtex: toBibtex(citeInput), ris: toRis(citeInput), fileBase: `erga-omnes-${a.slug}` };
+
   const rail = [
     ...headings.filter((h) => h.level === 2).map((h) => ({ id: h.id, label: h.text })),
     { id: "notes", label: t("article.notes") },
@@ -67,6 +72,7 @@ export function ArticlePage({ article: a, siteName, t }: { article: ArticleView;
 
   return (
     <article className={`page ${styles.page}`}>
+      <p className="print-only">{siteName} / {url}</p>
       {topNotices.map((n) => (
         <div key={n._id} className={styles.topNotice}>
           <Notice kind={n.kind} label={t(NOTICE_KEY[n.kind])} date={n.date}>{noticeParagraphs(n.text).map((p, i) => <p key={i}>{p}</p>)}</Notice>
@@ -101,10 +107,7 @@ export function ArticlePage({ article: a, siteName, t }: { article: ArticleView;
         <aside className={styles.rail}>
           <div className={styles.railSticky}>
             <RailContents title={t("article.onThisPage")} items={rail} />
-            <RailActions
-              title={t("article.useIt")} citeLabel={t("article.cite")} copyLabel={t("article.copyLink")} printLabel={t("article.print")} copiedLabel={t("article.copied")}
-              citeText={`${names} (${new Date(a.publishedAt).getUTCFullYear()}). ${a.title}. ${siteName}. ${url}`}
-            />
+            <RailActions title={t("article.useIt")} labels={shareLabels(t)} cite={citeData} url={url} shareTitle={a.title} />
           </div>
         </aside>
 
@@ -156,7 +159,7 @@ export function ArticlePage({ article: a, siteName, t }: { article: ArticleView;
       </div>
 
       {a.related.length > 0 && (
-        <section className={styles.related} aria-labelledby="related-h">
+        <section className={styles.related} aria-labelledby="related-h" data-print="hide">
           <h2 id="related-h" className={styles.sectionHead}>{t("article.related")}</h2>
           <div className={styles.cards}>
             {a.related.map((r) => <ArticleCard key={r.id} article={r} labels={cardLabels(t, { label: r.label, minutes: r.minutes })} />)}
@@ -164,7 +167,7 @@ export function ArticlePage({ article: a, siteName, t }: { article: ArticleView;
         </section>
       )}
 
-      <div className={styles.cta}>
+      <div className={styles.cta} data-print="hide">
         <NewsletterBlock heading={t("newsletter.heading")} text={t("newsletter.text")} label={t("newsletter.subscribe")} />
       </div>
       <p className="visually-hidden">{joinMeta([a.title, names])}</p>

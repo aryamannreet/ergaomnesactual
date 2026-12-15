@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import styles from "./ArticlePage.module.css";
+import { CiteMenu, ShareButton, useNote, type CiteData, type UseItLabels } from "./UseIt";
 
 /** Contents list in the rail. The section being read gets the yellow mark fill. */
 export function RailContents({ title, items }: { title: string; items: { id: string; label: string }[] }) {
@@ -38,24 +39,15 @@ export function RailContents({ title, items }: { title: string; items: { id: str
   );
 }
 
-/** Cite copies a plain-text citation; Copy link copies the address; Print opens the print dialog. */
-export function RailActions({ title, citeLabel, copyLabel, printLabel, copiedLabel, citeText }: { title: string; citeLabel: string; copyLabel: string; printLabel: string; copiedLabel: string; citeText: string }) {
-  const [note, setNote] = useState("");
-  const copy = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setNote(copiedLabel);
-      window.setTimeout(() => setNote(""), 2500);
-    } catch {
-      setNote("");
-    }
-  };
+/** Use it: Cite (a menu of text, BibTeX and RIS), Share (share sheet, or copy link) and Print. */
+export function RailActions({ title, labels, cite, url, shareTitle }: { title: string; labels: UseItLabels; cite: CiteData; url: string; shareTitle: string }) {
+  const [note, setNote] = useNote();
   return (
-    <div>
+    <div data-print="hide">
       <h2 className={styles.railHead}>{title}</h2>
-      <button type="button" className={styles.railButton} onClick={() => copy(citeText)}>{citeLabel}</button>
-      <button type="button" className={styles.railButton} onClick={() => copy(window.location.href.split("#")[0])}>{copyLabel}</button>
-      <button type="button" className={styles.railButton} onClick={() => window.print()}>{printLabel}</button>
+      <CiteMenu cite={cite} labels={labels} onNote={setNote} classes={{ wrap: styles.citeWrap, button: styles.railButton, menu: styles.citeMenu, item: styles.citeItem }} />
+      <ShareButton url={url} title={shareTitle} labels={labels} className={styles.railButton} onNote={setNote} />
+      <button type="button" className={styles.railButton} onClick={() => window.print()}>{labels.print}</button>
       <p className={styles.railNote} role="status" aria-live="polite">{note}</p>
     </div>
   );

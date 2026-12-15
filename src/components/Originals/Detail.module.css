@@ -59,3 +59,5 @@
   .caseText, .caseMedia { grid-column: 1 / -1; order: 0 !important; }
   .pagerLink { max-width: 100%; width: 100%; }
 }
+
+@media print { .layout { display: block; } }

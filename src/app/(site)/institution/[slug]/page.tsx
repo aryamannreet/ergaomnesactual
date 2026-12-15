@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GroupHub } from "../../../../components/Institution/Directory";
+import { getSettings } from "../../../../lib/settings/settings";
 import { InstrumentPage } from "../../../../components/Institution/InstrumentPage";
 import { GROUPS, INSTRUMENTS, getInstrument, isGroupKey } from "../../../../lib/institution/registry";
 import { groupText, groupTitle } from "../../../../lib/institution/labels";
@@ -26,9 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function InstitutionSlug({ params }: Props) {
   const { slug } = await params;
-  const t = await getText();
+  const [t, settings] = await Promise.all([getText(), getSettings()]);
   if (isGroupKey(slug)) return <GroupHub group={slug} t={t} />;
   const d = getInstrument(slug);
   if (!d) notFound();
-  return <InstrumentPage doc={d} t={t} />;
+  return <InstrumentPage doc={d} t={t} siteName={settings.siteName} />;
 }
