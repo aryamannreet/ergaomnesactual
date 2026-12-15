@@ -11,7 +11,7 @@ export type ArticleCardLabels = { label: string; minutes: string; anonymous: str
 export function ArticleCard({ article, lead = false, labels }: { article: ArticleItem; lead?: boolean; labels: ArticleCardLabels }) {
   const meta = joinMeta([formatDate(article.publishedAt), labels.minutes, creditLine(article.credits, labels.anonymous)]);
   return (
-    <Link href={article.href} className={`${styles.card} ${lead ? styles.lead : ""}`}>
+    <Link href={article.href} data-reveal="" className={`${styles.card} ${lead ? styles.lead : ""}`}>
       <TreatedImage
         image={article.hero}
         ratio="card"

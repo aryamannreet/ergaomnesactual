@@ -78,7 +78,7 @@ export function ArticlePage({ article: a, siteName, t }: { article: ArticleView;
         {a.section && <> / <Link href={`/writing?section=${encodeURIComponent(a.section.slug)}`}>{a.section.name}</Link></>}
       </nav>
 
-      <header className={styles.head}>
+      <header className={styles.head} data-seq="">
         <div className={styles.headMain}>
           <Tag kind={a.label}>{t(LABEL_KEY[a.label])}</Tag>
           <h1 className={styles.title}>{a.title}</h1>

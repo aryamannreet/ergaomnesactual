@@ -6,13 +6,13 @@ import styles from "./Masthead.module.css";
 
 export type TickerItemView = { text: string; href: string | null };
 
-export function Ticker({ items, keyword, region, pauseLabel, playLabel }: { items: TickerItemView[]; keyword: string; region: string; pauseLabel: string; playLabel: string }) {
+export function Ticker({ items, region, pauseLabel, playLabel }: { items: TickerItemView[]; region: string; pauseLabel: string; playLabel: string }) {
   const [paused, setPaused] = useState(false);
   if (items.length === 0) return null;
 
   const row = (interactive: boolean) =>
     items.map((i, n) => {
-      const inner = (<><b>{keyword}</b>{i.text}</>);
+      const inner = (<><i className={styles.square} aria-hidden="true" />{i.text}</>);
       if (interactive && i.href) {
         return <a key={n} href={i.href} className={styles.item} {...(isExternal(i.href) ? { rel: "noopener noreferrer" } : {})}>{inner}</a>;
       }

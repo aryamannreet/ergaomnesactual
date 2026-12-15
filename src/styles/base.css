@@ -81,3 +81,29 @@ h1, h2 { overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   .t-display-xl, .t-display, h1 { font-size: clamp(40px, 13vw, 64px) !important; line-height: 1.05 !important; letter-spacing: -1px !important; }
 }
+
+/* ---------- Motion (design/motion.md) ---------- */
+@keyframes rise { from { transform: translateY(32px); } to { transform: none; } }
+@keyframes rise-card { from { transform: translateY(24px); } to { transform: none; } }
+@keyframes rule-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Page entrance: the first few blocks of every page settle in reading order, 80ms apart (never longer than 1.2s).
+   Headers that carry their own sequence (data-seq) are left alone. Transform only: content is readable at once. */
+.enter > * > :nth-child(-n+6):not([data-seq]) { animation: rise 480ms var(--ease-settle, cubic-bezier(.16, 1, .3, 1)) both; }
+.enter > * > :nth-child(2):not([data-seq]) { animation-delay: 80ms; }
+.enter > * > :nth-child(3):not([data-seq]) { animation-delay: 160ms; }
+.enter > * > :nth-child(4):not([data-seq]) { animation-delay: 240ms; }
+.enter > * > :nth-child(5):not([data-seq]) { animation-delay: 320ms; }
+.enter > * > :nth-child(6):not([data-seq]) { animation-delay: 400ms; }
+
+/* Scroll reveal (ScrollReveal.tsx): waits slightly low, settles once when first seen. */
+[data-reveal="wait"] { transform: translateY(24px); }
+[data-reveal="in"] { animation: rise-card 480ms var(--ease-settle, cubic-bezier(.16, 1, .3, 1)) var(--reveal-delay, 0ms) both; }
+
+/* Masthead on first load: the nav settles in left to right. The header persists across pages, so this plays once. */
+header nav a { animation: rise 480ms var(--ease-settle, cubic-bezier(.16, 1, .3, 1)) both; }
+header nav a:nth-child(2) { animation-delay: 60ms; }
+header nav a:nth-child(3) { animation-delay: 120ms; }
+header nav a:nth-child(4) { animation-delay: 180ms; }
+header nav a:nth-child(5) { animation-delay: 240ms; }
+header nav a:nth-child(n+6) { animation-delay: 300ms; }

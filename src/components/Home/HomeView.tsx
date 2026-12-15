@@ -61,11 +61,11 @@ export async function HomeView({ preview }: { preview?: PreviewScope }) {
     ),
     branches: (
       <section key="branches" aria-label={t("home.branches")} className={styles.branches}>
-        <div className={styles.branch}>
+        <div data-reveal="" className={styles.branch}>
           <h2 className={styles.branchTitle}><Link className={styles.branchLink} href="/originals">{t("originals.title")} <span className={styles.branchArrow} aria-hidden="true">→</span></Link></h2>
           <p className={styles.branchText}>{t("originals.intro")}</p>
         </div>
-        <div className={styles.branch}>
+        <div data-reveal="" className={styles.branch}>
           <h2 className={styles.branchTitle}><Link className={styles.branchLink} href="/publications">{t("publications.title")} <span className={styles.branchArrow} aria-hidden="true">→</span></Link></h2>
           <p className={styles.branchText}>{t("publications.intro")}</p>
         </div>

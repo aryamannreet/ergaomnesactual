@@ -17,8 +17,17 @@
 .rule { border: 0; border-top: var(--stroke-rule) solid var(--rule); }
 .body { display: grid; gap: var(--space-5); min-width: 0; }
 .prose { max-width: 680px; width: 100%; min-width: 0; }
-/* Reading text with a margin column for term cards: 640px text + gap + 320px notes. */
-.proseMargin { max-width: 1040px; width: 100%; min-width: 0; }
+/* Reading layout for articles and papers: rail, reading column, margin (same as Publications). */
+.layout { display: grid; grid-template-columns: 160px minmax(0, 1fr); column-gap: var(--space-5); align-items: start; width: 100%; max-width: var(--page-max); }
+.rail { grid-column: 1; align-self: stretch; }
+.railSticky { position: sticky; top: var(--space-4); }
+.content { grid-column: 2; min-width: 0; }
+@media (max-width: 999px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .rail, .content { grid-column: 1; }
+  .rail { margin-bottom: var(--space-4); }
+  .railSticky { position: static; }
+}
 .wide { width: 100%; max-width: var(--page-max); }
 .toc { max-width: 680px; border: var(--stroke-rule) solid var(--rule); background: var(--surface); padding: var(--space-3); }
 .toc ol { padding-left: var(--space-4); display: grid; gap: var(--space-1); }

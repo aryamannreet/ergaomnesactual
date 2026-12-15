@@ -7,6 +7,9 @@ import { Citations } from "../Citations/Citations";
 import { TreatedImage } from "../ImageTreatment/TreatedImage";
 import { Notice } from "../Notice/Notice";
 import { PortableBody } from "../PortableBody/PortableBody";
+import { MarginSync } from "../Marginalia/MarginSync";
+import { RailActions, RailContents } from "../ArticlePage/RailClient";
+import type { Analysis } from "../../lib/content/logic";
 import { WorkCard } from "./WorkCard";
 import { AudioPlayer } from "./media/AudioPlayer";
 import { GalleryGrid, type GalleryImage } from "./media/Gallery";
@@ -67,6 +70,28 @@ function CaseStudy({ body }: { body: Body }) {
           {s.media.length > 0 && <div className={styles.caseMedia}><PortableBody body={s.media} /></div>}
         </div>
       ))}
+    </div>
+  );
+}
+
+/** Rail (contents and cite/copy/print), reading column and margin notes, the same three columns as a Publications article. */
+function ReadingLayout({ body, analysis, hasCitations, t, citeText, anchorRefs }: { body: Body; analysis: Analysis; hasCitations: boolean; t: TextFn; citeText: string; anchorRefs?: boolean }) {
+  const rail = [
+    ...headingsOf(body).filter((h) => h.level === 2).map((h) => ({ id: h.id, label: h.text })),
+    ...(hasCitations ? [{ id: "the-record", label: t("record.title") }] : []),
+  ];
+  return (
+    <div className={styles.layout}>
+      <aside className={styles.rail}>
+        <div className={styles.railSticky}>
+          {rail.length > 0 && <RailContents title={t("article.onThisPage")} items={rail} />}
+          <RailActions title={t("article.useIt")} citeLabel={t("article.cite")} copyLabel={t("article.copyLink")} printLabel={t("article.print")} copiedLabel={t("article.copied")} citeText={citeText} />
+        </div>
+      </aside>
+      <div className={styles.content}>
+        <MarginSync />
+        <PortableBody body={body} analysis={analysis} labels={{ gloss: t("margin.gloss"), inTheGlossary: t("margin.inTheGlossary") }} anchorRefs={anchorRefs} />
+      </div>
     </div>
   );
 }
@@ -143,7 +168,7 @@ export function DetailPage({ detail, href, related, prev, next, t, siteName }: P
       <div className={styles.body}>
         {a.hero && <div className={styles.wide}><TreatedImage image={a.hero} ratio="hero" priority sizes="(min-width: 1200px) 1200px, 100vw" /></div>}
         {a.notices.map((n) => <div key={n._id} className={styles.prose}><Notice kind={n.kind} label={NOTICE_LABEL[n.kind]} date={n.date}>{n.text}</Notice></div>)}
-        <div className={styles.prose}><TableOfContents body={a.body} /></div><div className={styles.proseMargin}><PortableBody body={a.body} analysis={a.analysis} labels={{ gloss: t("margin.gloss"), inTheGlossary: t("margin.inTheGlossary") }} anchorRefs /></div>
+        <ReadingLayout body={a.body} analysis={a.analysis} hasCitations={a.citations.length > 0} t={t} citeText={`${AUTHOR.name} (${common.date ? new Date(common.date).getUTCFullYear() : ""}). ${common.title}. ${siteName} Originals. ${url}`} anchorRefs />
         {a.citations.length > 0 && <div className={styles.prose}><Citations citations={a.citations} labels={citationLabels(t, a.citations.length)} backLinks /></div>}
         <CreativeCredits credits={a.creativeCredits} />
       </div>
@@ -155,7 +180,7 @@ export function DetailPage({ detail, href, related, prev, next, t, siteName }: P
       <div className={styles.body}>
         <Section title="Abstract"><p>{p.abstract}</p></Section>
         {p.pdfUrl && <p className={styles.prose}><a href={p.pdfUrl} rel="noopener noreferrer">Download the paper (PDF) →</a></p>}
-        <div className={styles.prose}><TableOfContents body={p.body} /></div><div className={styles.proseMargin}><PortableBody body={p.body} analysis={p.analysis} labels={{ gloss: t("margin.gloss"), inTheGlossary: t("margin.inTheGlossary") }} anchorRefs /></div>
+        <ReadingLayout body={p.body} analysis={p.analysis} hasCitations={p.citations.length > 0} t={t} citeText={`${AUTHOR.name} (${common.date ? new Date(common.date).getUTCFullYear() : ""}). ${common.title}. ${siteName} Originals. ${url}`} anchorRefs />
         {p.citations.length > 0 && <div className={styles.prose}><Citations citations={p.citations} labels={citationLabels(t, p.citations.length)} headingLevel={2} backLinks /></div>}
         <CreativeCredits credits={p.creativeCredits} />
       </div>

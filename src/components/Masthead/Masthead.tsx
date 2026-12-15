@@ -4,7 +4,7 @@ import { NavLinks, type NavItem } from "./NavLinks";
 import { Ticker, type TickerItemView } from "./Ticker";
 import styles from "./Masthead.module.css";
 
-export type MastheadLabels = { home: string; nav: string; tickerRegion: string; tickerKeyword: string; pause: string; play: string };
+export type MastheadLabels = { home: string; nav: string; tickerRegion: string; pause: string; play: string };
 
 export function Masthead({ siteName, nav, ticker, labels }: { siteName: string; nav: NavItem[]; ticker: TickerItemView[]; labels: MastheadLabels }) {
   return (
@@ -16,7 +16,7 @@ export function Masthead({ siteName, nav, ticker, labels }: { siteName: string; 
         </Link>
         <NavLinks items={nav} label={labels.nav} />
       </div>
-      <Ticker items={ticker} keyword={labels.tickerKeyword} region={labels.tickerRegion} pauseLabel={labels.pause} playLabel={labels.play} />
+      <Ticker items={ticker} region={labels.tickerRegion} pauseLabel={labels.pause} playLabel={labels.play} />
     </header>
   );
 }

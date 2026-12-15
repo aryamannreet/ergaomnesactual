@@ -1,0 +1,11 @@
+/* The red cut. Only transform animates; the block rests off-screen to the left, covers, then leaves to the right. */
+.cut {
+  position: fixed; inset: 0; z-index: 1000; pointer-events: none;
+  background: var(--red);
+  transform: translateX(-101%);
+  transition: none;
+}
+.cut[data-phase="in"] { transform: translateX(0); transition: transform 320ms cubic-bezier(.7, 0, .2, 1); pointer-events: auto; }
+.cut[data-phase="hold"] { transform: translateX(0); pointer-events: auto; }
+.cut[data-phase="out"] { transform: translateX(101%); transition: transform 320ms cubic-bezier(.7, 0, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .cut { display: none; } }

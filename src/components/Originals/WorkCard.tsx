@@ -42,7 +42,7 @@ export function WorkCard({ work: w, index, variant }: { work: OriginalCard; inde
   switch (v) {
     case "photography":
       return (
-        <article className={styles.card}>
+        <article data-reveal="" className={styles.card}>
           <div className={styles.cardMedia}><Cover w={w} ratio="card" treatment="mono" /></div>
           <Title w={w} />
           <p className={styles.meta}>{meta([year(w), w.place, w.imageCount && `${w.imageCount} images`])}</p>
@@ -50,7 +50,7 @@ export function WorkCard({ work: w, index, variant }: { work: OriginalCard; inde
       );
     case "visual-art":
       return (
-        <article className={styles.card}>
+        <article data-reveal="" className={styles.card}>
           <div className={styles.cardMedia}><Cover w={w} ratio="card" treatment="halftone" /></div>
           <Title w={w} />
           <p className={styles.meta}>{meta([year(w), w.discipline, w.dimensions])}</p>
@@ -58,7 +58,7 @@ export function WorkCard({ work: w, index, variant }: { work: OriginalCard; inde
       );
     case "design":
       return (
-        <article className={styles.card}>
+        <article data-reveal="" className={styles.card}>
           <div className={styles.cardMedia}><Cover w={w} ratio="card" treatment="mono" /></div>
           <Title w={w} />
           <p className={styles.meta}>{meta([year(w), w.discipline])}</p>
@@ -66,7 +66,7 @@ export function WorkCard({ work: w, index, variant }: { work: OriginalCard; inde
       );
     case "film":
       return (
-        <article className={styles.card}>
+        <article data-reveal="" className={styles.card}>
           <div className={`${styles.cardMedia} ${styles.mediaWrap}`}>
             <Cover w={w} ratio="hero" treatment="mono" />
             <span className={styles.play} aria-hidden="true" />
@@ -96,7 +96,7 @@ export function WorkCard({ work: w, index, variant }: { work: OriginalCard; inde
     case "writing":
     default:
       return (
-        <article className={styles.card}>
+        <article data-reveal="" className={styles.card}>
           <div className={styles.tags}><MediumTag medium={w.medium} /><span className={styles.meta} aria-hidden="true">{n}</span></div>
           <Title w={w} />
           {w.standfirst && <p>{w.standfirst}</p>}

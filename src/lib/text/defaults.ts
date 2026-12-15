@@ -10,7 +10,6 @@ export const SITE_TEXT_DEFAULTS = {
   "a11y.socialLinks": "Social links",
   "a11y.tickerRegion": "Citation ticker",
   "a11y.homeLink": "Erga Omnes, home",
-  "ticker.keyword": "CITE",
   "ticker.pause": "Pause ticker",
   "ticker.play": "Play ticker",
   "theme.label": "Theme",

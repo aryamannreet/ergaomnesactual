@@ -10,6 +10,7 @@ import { getTicker } from "../../lib/ticker";
 import { Masthead } from "../../components/Masthead/Masthead";
 import { Footer } from "../../components/Footer/Footer";
 import { ThemeToggle } from "../../components/ThemeToggle/ThemeToggle";
+import { RedCut } from "../../components/Motion/RedCut";
 import { FormText } from "../../components/forms/FormText";
 
 const display = Archivo_Black({ weight: "400", subsets: ["latin"], variable: "--face-display", display: "swap" });
@@ -45,11 +46,12 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           siteName={s.siteName}
           nav={s.header}
           ticker={ticker}
-          labels={{ home: t("a11y.homeLink"), nav: t("a11y.mainNavigation"), tickerRegion: t("a11y.tickerRegion"), tickerKeyword: t("ticker.keyword"), pause: t("ticker.pause"), play: t("ticker.play") }}
+          labels={{ home: t("a11y.homeLink"), nav: t("a11y.mainNavigation"), tickerRegion: t("a11y.tickerRegion"), pause: t("ticker.pause"), play: t("ticker.play") }}
         />
         <FormText challenge={{ label: t("form.challenge.label"), loading: t("form.challenge.loading"), failed: t("form.challenge.failed"), expired: t("form.challenge.expired") }}>
           <main id="main" tabIndex={-1}>{children}</main>
         </FormText>
+        <RedCut />
         <Footer
           siteName={s.siteName}
           tagline={s.tagline}
